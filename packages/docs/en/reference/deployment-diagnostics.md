@@ -1,11 +1,11 @@
 # Deployment diagnostics and browser reports
 
-`@micro-framework/deployment-diagnostics` scans resources before release and collects browser policy reports. It does not change Runtime states or Realm/ShadowRoot boundaries.
+`@island-chain/deployment-diagnostics` scans resources before release and collects browser policy reports. It does not change Runtime states or Realm/ShadowRoot boundaries.
 
 ## Pre-release scanning
 
 ```ts
-import { scanDeployment } from "@micro-framework/deployment-diagnostics";
+import { scanDeployment } from "@island-chain/deployment-diagnostics";
 
 const result = await scanDeployment({
   hostUrl: "https://shell.example.com/",
@@ -36,7 +36,7 @@ Integrity metadata is required for entries, manifests, and resources by default.
 ## CORS configuration helper
 
 ```ts
-import { createCorsConfigurationPlan } from "@micro-framework/deployment-diagnostics";
+import { createCorsConfigurationPlan } from "@island-chain/deployment-diagnostics";
 
 const cors = createCorsConfigurationPlan({
   hostOrigins: [
@@ -58,7 +58,7 @@ The helper rejects wildcards, origin paths/queries, non-HTTP(S) origins, and inv
 ## Page policy reports
 
 ```ts
-import { installBrowserReportCollector } from "@micro-framework/deployment-diagnostics";
+import { installBrowserReportCollector } from "@island-chain/deployment-diagnostics";
 
 const collector = installBrowserReportCollector(window, {
   maxReports: 200,

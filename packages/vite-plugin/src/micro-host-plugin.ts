@@ -25,7 +25,7 @@ export function microHost(options: MicroHostPluginOptions = {}): Plugin {
   let assetsDir = "assets";
   let building = false;
   const realmDocumentFile = options.realmDocumentFile ?? "__micro_frame__/realm.html";
-  const realmDocument = '<!doctype html><html><head><meta charset="utf-8"><title>Micro Frame Realm</title></head><body></body></html>';
+  const realmDocument = '<!doctype html><html><head><meta charset="utf-8"><title>IslandChain Realm</title></head><body></body></html>';
   return {
     name: "micro-frame:host-bootstrap",
     configureServer(server) {
@@ -42,11 +42,11 @@ export function microHost(options: MicroHostPluginOptions = {}): Plugin {
     async buildStart() {
       if (!building) return;
       this.emitFile({ type: "asset", fileName: realmDocumentFile, source: realmDocument });
-      const bootstrapModule = options.bootstrapModule ?? "@micro-framework/realm-host/realm-bootstrap";
+      const bootstrapModule = options.bootstrapModule ?? "@island-chain/realm-host/realm-bootstrap";
       const resolved = await this.resolve(bootstrapModule, fileURLToPath(import.meta.url));
       if (!resolved) {
         this.error(
-          `Unable to resolve the Micro Frame Realm bootstrap module: ${bootstrapModule}`,
+          `Unable to resolve the IslandChain Realm bootstrap module: ${bootstrapModule}`,
         );
         return;
       }
@@ -57,10 +57,10 @@ export function microHost(options: MicroHostPluginOptions = {}): Plugin {
       });
       if (options.offlineCache) {
         const configuration = typeof options.offlineCache === "object" ? options.offlineCache : {};
-        const workerModule = configuration.workerModule ?? "@micro-framework/offline-cache/worker";
+        const workerModule = configuration.workerModule ?? "@island-chain/offline-cache/worker";
         const offlineWorker = await this.resolve(workerModule, fileURLToPath(import.meta.url));
         if (!offlineWorker) {
-          this.error(`Unable to resolve the Micro Frame offline worker module: ${workerModule}`);
+          this.error(`Unable to resolve the IslandChain offline worker module: ${workerModule}`);
           return;
         }
         this.emitFile({

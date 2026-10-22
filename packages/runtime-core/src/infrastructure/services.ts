@@ -1,4 +1,4 @@
-import type { RuntimeEvents, RuntimeServices } from "@micro-framework/contracts";
+import type { RuntimeEvents, RuntimeServices } from "@island-chain/contracts";
 
 export class ServiceRegistry implements RuntimeServices {
   readonly #services = new Map<string, unknown>();

@@ -22,7 +22,7 @@ DOM Guard does not falsify ownerDocument or prevent deliberate use of same-origi
 ## ESLint rules
 
 ```js
-import microFrame from "@micro-framework/dom-guard/eslint";
+import microFrame from "@island-chain/dom-guard/eslint";
 
 export default [{
   plugins: { "micro-frame": microFrame },

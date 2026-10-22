@@ -1,4 +1,4 @@
-import type { AppStatus, LifecycleEvent, RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { AppStatus, LifecycleEvent, RuntimeErrorEvent } from "@island-chain/contracts";
 
 export interface DevtoolsSubscription<T> {
   subscribe(listener: (value: T) => void): () => void;

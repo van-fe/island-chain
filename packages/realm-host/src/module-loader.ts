@@ -1,4 +1,4 @@
-import type { AppLifecycle } from "@micro-framework/contracts";
+import type { AppLifecycle } from "@island-chain/contracts";
 import { normalizeLifecycle } from "./lifecycle-discovery";
 
 export interface RealmBootstrapRequest {

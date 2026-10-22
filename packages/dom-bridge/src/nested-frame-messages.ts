@@ -1,4 +1,4 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
+import type { DomSurface } from "@island-chain/dom-surface";
 
 /** A visible iframe's native parent is the rendering window; route its reply to its app Realm. */
 export function installNestedFrameMessages(frameWindow: Window, hostWindow: Window, surface: DomSurface): () => void {

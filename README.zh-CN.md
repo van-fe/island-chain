@@ -1,4 +1,4 @@
-# Micro Framework
+# IslandChain
 
 [English](README.md) | **简体中文**
 
@@ -6,7 +6,7 @@
 
 在线文档已部署到 GitHub Pages，后续推送到 `main` 会自动更新。
 
-当前版本：**0.1.0**。[npm 发布工作流](.github/workflows/npm.yml) 在发布匹配版本的 GitHub Release 后发布 `@micro-framework/*`。手动运行默认 dry-run，留空 tag 可验证分支；实际发布前配置 `npm` environment 的 `NPM_TOKEN` 或 Trusted Publisher。详见[发布配置](packages/docs/reference/release-readiness.md)。
+当前版本：**0.1.0**。[npm 发布工作流](.github/workflows/npm.yml) 在发布匹配版本的 GitHub Release 后发布 `@island-chain/*`。手动运行默认 dry-run，留空 tag 可验证分支；实际发布前配置 `npm` environment 的 `NPM_TOKEN` 或 Trusted Publisher。详见[发布配置](packages/docs/reference/release-readiness.md)。
 
 一个面向现代浏览器的微前端运行时。每个微应用实例在独立、同源、不可见的 iframe Realm 中执行 JavaScript，并把可视 DOM 与 CSS 渲染到应用自己的 ShadowRoot。
 
@@ -62,7 +62,7 @@ bun run benchmark
 ## 原生 Runtime API
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   concurrency: "multiple",
@@ -104,8 +104,8 @@ await handle.dispose();
 需要兼容时，在加载应用前显式配置与 Runtime 同版本的可选包：
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { installDocumentWrite } from "@micro-framework/document-write";
+import { createRuntime } from "@island-chain/runtime";
+import { installDocumentWrite } from "@island-chain/document-write";
 
 const runtime = createRuntime({
   documentBridge: { documentWrite: installDocumentWrite },
@@ -120,7 +120,7 @@ const runtime = createRuntime({
 原生 ESM 入口直接导出生命周期：
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 export function bootstrap(props: AppProps) {
   window.applicationBootstrapped = true;
@@ -139,14 +139,14 @@ export function unmount() {
 
 HTML Entry 可以包含模板、样式以及一个外部 ESM 生命周期入口。相对模板资源与 CSS `url()` 会基于入口地址转成绝对 URL。
 
-React、Vue 3、Vue 2、Vanilla 的适配器分别位于 `@micro-framework/adapter-react`、`@micro-framework/adapter-vue`、`@micro-framework/adapter-vue2`、`@micro-framework/adapter-vanilla`。Portal、Teleport 和 `append-to-body` 默认通过桥接后的 `document.body` 覆盖宿主视口，同时 DOM 与样式仍归当前 ShadowRoot 所有；开发者显式传入容器时，弹层按该容器定位。示例矩阵覆盖 Ant Design、Element Plus、Element UI、Quill、Monaco Editor、Apache ECharts、Leaflet 与 MapLibre GL。
+React、Vue 3、Vue 2、Vanilla 的适配器分别位于 `@island-chain/adapter-react`、`@island-chain/adapter-vue`、`@island-chain/adapter-vue2`、`@island-chain/adapter-vanilla`。Portal、Teleport 和 `append-to-body` 默认通过桥接后的 `document.body` 覆盖宿主视口，同时 DOM 与样式仍归当前 ShadowRoot 所有；开发者显式传入容器时，弹层按该容器定位。示例矩阵覆盖 Ant Design、Element Plus、Element UI、Quill、Monaco Editor、Apache ECharts、Leaflet 与 MapLibre GL。
 
 ## 兼容 API
 
 主包同时导出熟悉的注册与控制函数：
 
 ```ts
-import { registerMicroApps, start } from "@micro-framework/runtime";
+import { registerMicroApps, start } from "@island-chain/runtime";
 
 registerMicroApps([
   {
@@ -170,7 +170,7 @@ await start({ prefetch: true, singular: false });
 和异常后仍完整执行的销毁链变成统一 Runtime 合同。现有系统运行稳定、没有明确隔离或治理问题时，不建议仅为换框架
 迁移；判断标准和本轮优化证据见[从 qiankun 迁移](packages/docs/migration/from-qiankun.md)。
 
-`@micro-framework/migration-tools` 可以转换 qiankun/wujie 配置，并通过 TypeScript AST 扫描宿主逃逸、旧全局协议、
+`@island-chain/migration-tools` 可以转换 qiankun/wujie 配置，并通过 TypeScript AST 扫描宿主逃逸、旧全局协议、
 Web Storage、动态代码和 Service Worker 等迁移风险。codemod 只改写已证明兼容的 qiankun 命名导入，不执行待迁移源码。
 
 ```bash

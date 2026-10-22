@@ -10,7 +10,7 @@ export default defineConfig({
       fileName: () => "index.js",
     },
     rolldownOptions: {
-      external: ["vue", "@micro-framework/contracts"],
+      external: ["vue", "@island-chain/contracts"],
     },
   },
 });

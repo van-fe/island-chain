@@ -12,7 +12,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["@micro-framework/adapter-react", "@micro-framework/runtime"],
+    exclude: ["@island-chain/adapter-react", "@island-chain/runtime"],
   },
   server: {
     host: "127.0.0.1",

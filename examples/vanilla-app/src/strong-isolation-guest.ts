@@ -1,4 +1,4 @@
-import { installStrongIsolationGuest } from "@micro-framework/strong-isolation";
+import { installStrongIsolationGuest } from "@island-chain/strong-isolation";
 
 interface GuestProps {
   title: string;

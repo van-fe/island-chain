@@ -1,4 +1,4 @@
-import type { Store } from "@micro-framework/contracts";
+import type { Store } from "@island-chain/contracts";
 
 function snapshot<T>(value: T): T {
   return typeof structuredClone === "function" ? structuredClone(value) : value;

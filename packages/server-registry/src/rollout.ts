@@ -1,4 +1,4 @@
-import type { AppEntry } from "@micro-framework/contracts";
+import type { AppEntry } from "@island-chain/contracts";
 
 export interface RolloutContext {
   readonly userId?: string;

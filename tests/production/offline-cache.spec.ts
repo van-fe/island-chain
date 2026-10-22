@@ -1,5 +1,5 @@
 import { expect, test } from "../e2e/browser-process-fixture";
-import type { MicroRuntime } from "@micro-framework/runtime";
+import type { MicroRuntime } from "@island-chain/runtime";
 import { collectBuiltModuleGraph } from "./built-module-graph";
 
 declare global {

@@ -10,7 +10,7 @@ export default defineConfig({
       fileName: () => "index.js",
     },
     rolldownOptions: {
-      external: ["react", "react-dom/client", "@micro-framework/contracts"],
+      external: ["react", "react-dom/client", "@island-chain/contracts"],
     },
   },
 });

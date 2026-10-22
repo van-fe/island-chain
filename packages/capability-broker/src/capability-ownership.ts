@@ -1,4 +1,4 @@
-import type { CapabilityName } from "@micro-framework/contracts";
+import type { CapabilityName } from "@island-chain/contracts";
 
 export const capabilityOwners = {
   "environment.features": "data",

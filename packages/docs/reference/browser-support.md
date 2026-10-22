@@ -46,7 +46,7 @@ Navigation API、URLPattern、View Transitions、Trusted Types 和 Reporting API
 - iframe 原型修改不进入宿主或其他应用；
 - 同一模块 URL 在两个实例中拥有各自的模块状态；
 - Document 查询定向到当前 ShadowRoot；
-- 显式启用 `@micro-framework/document-write` 后，`document.write/writeln` 拆分 HTML、内联/嵌套 classic 脚本、相对外部依赖顺序与资源解析；
+- 显式启用 `@island-chain/document-write` 后，`document.write/writeln` 拆分 HTML、内联/嵌套 classic 脚本、相对外部依赖顺序与资源解析；
   应用级 `open/close`、独立子 iframe 原生写入、并发实例隔离、失败与销毁取消。此项新增合同已覆盖三引擎，
   真实 Safari 专项证据尚未补齐；内联 module 只保证原生异步调度，不保证加载完成时其副作用已就绪。
 - CSS 选择器不污染宿主；
@@ -101,7 +101,7 @@ Navigation API、URLPattern、View Transitions、Trusted Types 和 Reporting API
 
 - 文档级 CSS Token 桥接支持内联 `<style>`、同源或 CSSOM 可读的 CORS `<link>`；跨域且无 CORS 的样式表受浏览器安全策略限制，框架不能读取并提取其中的 `:root/html/body` Token。
 - HTML Entry 已覆盖 classic blocking/async/defer、多个外部 module、数据脚本和 `nomodule`。
-  `document.write/writeln` 默认禁用，显式启用 `@micro-framework/document-write` 后使用应用级流式兼容桥；外部脚本不能阻塞当前调用栈，入口模板已预先解析，未闭合
+  `document.write/writeln` 默认禁用，显式启用 `@island-chain/document-write` 后使用应用级流式兼容桥；外部脚本不能阻塞当前调用栈，入口模板已预先解析，未闭合
   写入标签不能包裹后续静态入口节点，写入脚本的 `async` 时序不承诺与导航解析器相同。详见
   [Document Bridge](/reference/document-bridge#document-write-兼容)。写入的内联 module 使用原生异步调度；即使没有依赖或
   top-level await，也不保证其副作用在写入流或入口加载完成前就绪。后续脚本或生命周期依赖的 module 应使用外部 URL。

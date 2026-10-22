@@ -1,5 +1,5 @@
 import { html, type DefaultTreeAdapterTypes as Ast } from "parse5";
-import type { DocumentWriteContext, DocumentWriteController } from "@micro-framework/contracts";
+import type { DocumentWriteContext, DocumentWriteController } from "@island-chain/contracts";
 import { DocumentWriteParser } from "./document-write-parser";
 import { createWriteTree } from "./document-write-tree";
 import { isExecutableWrittenScript, prepareWrittenScript, type WrittenScriptExecution } from "./document-write-script";

@@ -2,7 +2,7 @@ import {
   installBrowserReportCollector,
   scanDeployment,
   type BrowserPolicyReport,
-} from "@micro-framework/deployment-diagnostics";
+} from "@island-chain/deployment-diagnostics";
 import { afterEach, describe, expect, it } from "vitest";
 
 const frames = new Set<HTMLIFrameElement>();

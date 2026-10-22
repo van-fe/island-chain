@@ -3,7 +3,7 @@ import type {
   AppEntry,
   AppRegistration,
   StartOptions,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import {
   finalizeMigrationPlan,
   type MigrationDiagnostic,

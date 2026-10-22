@@ -18,7 +18,7 @@ const manifests = new Map<string, { directory: string; manifest: PackageManifest
 for (const directory of packageDirectories) {
   try {
     const manifest = JSON.parse(await readFile(join(directory, "package.json"), "utf8")) as PackageManifest;
-    if (manifest.name?.startsWith("@micro-framework/")) manifests.set(manifest.name, { directory, manifest });
+    if (manifest.name?.startsWith("@island-chain/")) manifests.set(manifest.name, { directory, manifest });
   } catch { /* non-package directory */ }
 }
 
@@ -48,7 +48,7 @@ for (const [name, { directory, manifest }] of manifests) {
     const lineCount = content.split(/\r?\n/).length;
     if (lineCount > 300) warnings.push(`${relative(root, file)} has ${lineCount} lines; review its responsibilities.`);
     if (file.endsWith("/src/index.ts") && lineCount > 140) warnings.push(`${relative(root, file)} is a large public entrypoint.`);
-    for (const match of content.matchAll(/from\s+["'](@micro-framework\/[^"']+)["']/g)) {
+    for (const match of content.matchAll(/from\s+["'](@island-chain\/[^"']+)["']/g)) {
       const specifier = match[1]!;
       const parts = specifier.split("/");
       const importedPackage = parts.slice(0, 2).join("/");

@@ -31,13 +31,13 @@
 - iframe 内原生 ESM Entry。
 - HTML Entry 的模板、数据脚本、style/link、相对 URL、blocking/async/defer classic、内联 module side effect、
   多外部 module 与 ESM 生命周期导出解析；`nomodule` 在现代 Realm 中跳过。
-- 可选 `@micro-framework/document-write`（默认不启用）提供 `document.write/writeln` 应用级流式兼容：保留拆分写入、普通 HTML 节点身份、相对资源、内联与嵌套
+- 可选 `@island-chain/document-write`（默认不启用）提供 `document.write/writeln` 应用级流式兼容：保留拆分写入、普通 HTML 节点身份、相对资源、内联与嵌套
   classic 脚本；写入的外部 classic 依赖完成后继续后续入口脚本，错误与销毁取消进入现有加载路径。
   `open/write/close` 只替换应用 head/body，独立编辑器或打印 iframe 保留原生 Document；脚本保持 iframe Realm
   隔离。内联 module 原生异步执行，其副作用不保证在写入流或入口加载完成前就绪。
 - Asset Resolver 使用 CSS value AST 与 srcset tokenizer，覆盖单 URL/URL 列表属性、`srcset`/`imagesrcset`
   （含 data URL 逗号）、SVG `xlink:href`、内联 style、CSS `url()` 与 `image-set()`；绝对/opaque URL 保持原值。
-- `@micro-framework/shared-resolver` 使用标准 SemVer 生成每实例 `imports`/`scopes`，并在 iframe 内任何 ESM 执行前安装 Import Map 与声明的共享依赖、带完整性要求的入口 `modulepreload`。
+- `@island-chain/shared-resolver` 使用标准 SemVer 生成每实例 `imports`/`scopes`，并在 iframe 内任何 ESM 执行前安装 Import Map 与声明的共享依赖、带完整性要求的入口 `modulepreload`。
 - React 19 + Ant Design、Vue 3 + Element Plus、Vue 2 + Element UI、Vanilla 示例；默认全局视口弹层与显式容器语义；三套组件库均验证 Tooltip 与 Dropdown/Menu 的定位、交互和销毁。
 - Quill 2.0.3、Monaco Editor 0.56.0、Apache ECharts 6.1.0、Leaflet 1.9.4、MapLibre GL 6.6.0 与 Three.js 0.185.1
   组合应用；三引擎验证真实键盘编辑、JSON 语言 Worker 诊断、图表更新、地图 Popup/平移、本地 GeoJSON
@@ -103,13 +103,13 @@
 - Vite 宿主构建插件自动发布 `realm-bootstrap.js`；微应用生产构建强制保留生命周期入口 exports，均有
   实际 Vite production build 回归测试。
 - 兼容注册、启动、手动加载、预取、全局状态、错误订阅、fallback 和首次挂载回调。
-- `@micro-framework/migration-tools`：覆盖 qiankun/wujie 配置规划、JS/JSX/TS/TSX 与 Vue SFC
+- `@island-chain/migration-tools`：覆盖 qiankun/wujie 配置规划、JS/JSX/TS/TSX 与 Vue SFC
   script/template/style 源码扫描，以及仅限安全 qiankun 命名导入的一次性 codemod，不执行待迁移源码。
-- `@micro-framework/cli`：发布诊断、递归源码扫描/可选写回，以及 Vanilla、React、Vue 3、Vue 2 的
+- `@island-chain/cli`：发布诊断、递归源码扫描/可选写回，以及 Vanilla、React、Vue 3、Vue 2 的
   Vite + 外部 ESM 生命周期应用模板；可执行产物保留 Node shebang。
 - CLI 本地应用注册中心与白名单资源代理：默认仅回环绑定、GET/HEAD/OPTIONS、开发期 CORS 响应，
   不提供开放代理，也不把开发配置冒充生产响应头。
-- `@micro-framework/devtools`：只读 Runtime Inspector、有界可序列化时间线、多 Runtime 浏览器发现 Hook，
+- `@island-chain/devtools`：只读 Runtime Inspector、有界可序列化时间线、多 Runtime 浏览器发现 Hook，
   以及自身 ShadowRoot 内的可访问页内状态/错误面板；销毁后移除订阅、DOM 和自有全局 Hook。
 - DevTools 网络瀑布：标准 PerformanceResourceTiming 有界采集、请求筛选/清空、耗时条和缓存提示，不读取正文、
   Cookie 或业务 Header。

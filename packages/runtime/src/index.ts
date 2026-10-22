@@ -1,9 +1,9 @@
-import type { RuntimeOptions } from "@micro-framework/contracts";
-import { MicroRuntime } from "@micro-framework/runtime-core";
+import type { RuntimeOptions } from "@island-chain/contracts";
+import { MicroRuntime } from "@island-chain/runtime-core";
 
-export type * from "@micro-framework/contracts";
-export * from "@micro-framework/compat-api";
-export { MicroRuntime, createStore } from "@micro-framework/runtime-core";
+export type * from "@island-chain/contracts";
+export * from "@island-chain/compat-api";
+export { MicroRuntime, createStore } from "@island-chain/runtime-core";
 
 export function createRuntime(options: RuntimeOptions = {}): MicroRuntime {
   return new MicroRuntime(options);

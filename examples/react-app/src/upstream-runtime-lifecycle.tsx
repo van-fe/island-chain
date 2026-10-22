@@ -1,7 +1,7 @@
 import { createRoot, type Root } from "react-dom/client";
 import { useState } from "react";
 import { Modal } from "antd";
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 import "antd/dist/reset.css";
 
 interface RegressionProps {

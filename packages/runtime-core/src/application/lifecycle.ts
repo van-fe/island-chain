@@ -1,5 +1,5 @@
 import { runControlledOperation } from "./controlled-operation";
-import type { AppProps, Lifecycle } from "@micro-framework/contracts";
+import type { AppProps, Lifecycle } from "@island-chain/contracts";
 
 export interface LifecycleRunOptions {
   phase: string;

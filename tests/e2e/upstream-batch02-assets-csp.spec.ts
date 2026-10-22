@@ -1,4 +1,4 @@
-import type { MicroRuntime } from "@micro-framework/runtime";
+import type { MicroRuntime } from "@island-chain/runtime";
 import { test, expect, isolateBrowserProcess } from "./browser-process-fixture";
 
 isolateBrowserProcess(import.meta.url);

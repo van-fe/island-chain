@@ -5,8 +5,8 @@ Adapters connect framework renderers to `props.container`; they do not change th
 ## React
 
 ```tsx
-import { createReactLifecycle } from "@micro-framework/adapter-react";
-import type { AppProps } from "@micro-framework/runtime";
+import { createReactLifecycle } from "@island-chain/adapter-react";
+import type { AppProps } from "@island-chain/runtime";
 import { App } from "./App";
 
 interface BusinessProps {
@@ -36,7 +36,7 @@ Components do not need special modal open/unmount logic for ShadowRoot. DOM Brid
 ## Vue
 
 ```ts
-import { createVueLifecycle } from "@micro-framework/adapter-vue";
+import { createVueLifecycle } from "@island-chain/adapter-vue";
 import App from "./App.vue";
 
 const lifecycle = createVueLifecycle<{ title: string }>({
@@ -55,7 +55,7 @@ Access Runtime from a component:
 
 ```vue
 <script setup lang="ts">
-import { useMicroRuntime } from "@micro-framework/adapter-vue";
+import { useMicroRuntime } from "@island-chain/adapter-vue";
 
 defineProps<{ title: string }>();
 const runtime = useMicroRuntime();
@@ -78,10 +78,10 @@ Element Plus Dialog/Drawer teleport to the bridged `document.body` and cover the
 
 ## Vue 2
 
-Vue 2 uses `@micro-framework/adapter-vue2` without sharing a runtime singleton or adapter state with Vue 3:
+Vue 2 uses `@island-chain/adapter-vue2` without sharing a runtime singleton or adapter state with Vue 3:
 
 ```ts
-import { createVue2Lifecycle } from "@micro-framework/adapter-vue2";
+import { createVue2Lifecycle } from "@island-chain/adapter-vue2";
 import ElementUI from "element-ui";
 import App from "./App";
 
@@ -105,7 +105,7 @@ The adapter updates business props through reactive root state, calls `$destroy(
 ## Vanilla
 
 ```ts
-import { createVanillaLifecycle } from "@micro-framework/adapter-vanilla";
+import { createVanillaLifecycle } from "@island-chain/adapter-vanilla";
 
 const lifecycle = createVanillaLifecycle<{ title: string }>({
   render(props) {

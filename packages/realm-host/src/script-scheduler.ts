@@ -1,4 +1,4 @@
-import type { ResolvedScript } from "@micro-framework/entry-resolver";
+import type { ResolvedScript } from "@island-chain/entry-resolver";
 
 export interface ScheduledScriptResult<Result> {
   readonly index: number;

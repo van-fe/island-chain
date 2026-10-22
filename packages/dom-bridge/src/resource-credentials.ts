@@ -1,4 +1,4 @@
-import type { AppRequestCredentials } from "@micro-framework/contracts";
+import type { AppRequestCredentials } from "@island-chain/contracts";
 
 /** Set request defaults before src/href can initiate fetching; explicit CORS always wins. */
 export function applyResourceCredentials<T extends Node>(node: T, credentials?: AppRequestCredentials): T {

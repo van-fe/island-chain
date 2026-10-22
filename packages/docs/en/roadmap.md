@@ -1,4 +1,4 @@
-# Micro Framework roadmap
+# IslandChain roadmap
 
 The Phase 0–6 core is implemented and undergoing real-device and external-production validation. This English roadmap describes the accepted direction and links to detailed English contracts; historical implementation counts are recorded separately in [status](/en/reference/implementation-status).
 

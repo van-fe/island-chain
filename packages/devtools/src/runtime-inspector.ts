@@ -1,4 +1,4 @@
-import type { LifecycleEvent, RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { LifecycleEvent, RuntimeErrorEvent } from "@island-chain/contracts";
 import type {
   InspectableRuntime,
   RuntimeInspector,

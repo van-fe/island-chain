@@ -1,4 +1,4 @@
-import type { ModuleCrossOrigin } from "@micro-framework/contracts";
+import type { ModuleCrossOrigin } from "@island-chain/contracts";
 
 export interface ResolvedImportMap {
   readonly imports: Readonly<Record<string, string>>;

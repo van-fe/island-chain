@@ -1,6 +1,6 @@
-import { installDocumentWrite } from "@micro-framework/document-write";
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface } from "@micro-framework/dom-surface";
+import { installDocumentWrite } from "@island-chain/document-write";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface } from "@island-chain/dom-surface";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 type WriteWindow = Window & typeof globalThis & {

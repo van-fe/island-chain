@@ -1,4 +1,4 @@
-import { BrowserCapabilityBroker } from "@micro-framework/capability-broker";
+import { BrowserCapabilityBroker } from "@island-chain/capability-broker";
 import { userEvent } from "vitest/browser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

@@ -13,9 +13,9 @@ export class MicroHostWebpackPlugin {
     compiler.hooks.thisCompilation.tap("MicroHostWebpackPlugin", (compilation) => {
       compilation.hooks.processAssets.tapPromise({ name: "MicroHostWebpackPlugin", stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL }, async () => {
         compilation.emitAsset(this.options.realmDocumentFile ?? "__micro_frame__/realm.html", new compiler.webpack.sources.RawSource(
-          '<!doctype html><html><head><meta charset="utf-8"><title>Micro Frame Realm</title></head><body></body></html>',
+          '<!doctype html><html><head><meta charset="utf-8"><title>IslandChain Realm</title></head><body></body></html>',
         ));
-        const file = createRequire(import.meta.url).resolve("@micro-framework/realm-host/realm-bootstrap");
+        const file = createRequire(import.meta.url).resolve("@island-chain/realm-host/realm-bootstrap");
         const filename = this.options.bootstrapFile ?? "realm-bootstrap.js";
         compilation.fileDependencies.add(file);
         compilation.fileDependencies.add(`${file}.map`);

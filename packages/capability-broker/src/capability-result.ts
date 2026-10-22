@@ -1,4 +1,4 @@
-import type { CapabilityErrorCode, CapabilityResult } from "@micro-framework/contracts";
+import type { CapabilityErrorCode, CapabilityResult } from "@island-chain/contracts";
 
 export function failure(
   code: CapabilityErrorCode,

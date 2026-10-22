@@ -26,9 +26,9 @@ export function mountDevtoolsPanel(
   style.textContent = STYLES;
   const panel = document.createElement("section");
   panel.setAttribute("role", "region");
-  panel.setAttribute("aria-label", options.title ?? "Micro Frame DevTools");
+  panel.setAttribute("aria-label", options.title ?? "IslandChain DevTools");
   const title = document.createElement("h2");
-  title.textContent = options.title ?? "Micro Frame DevTools";
+  title.textContent = options.title ?? "IslandChain DevTools";
   const summary = document.createElement("div");
   summary.className = "summary";
   const applications = document.createElement("ul");
@@ -50,7 +50,7 @@ export function mountDevtoolsPanel(
   networkControls.append(networkFilter, clearNetwork);
   const toggle = document.createElement("button");
   toggle.type = "button";
-  toggle.textContent = "Micro Frame";
+  toggle.textContent = "IslandChain";
   toggle.dataset.action = "toggle-panel";
   toggle.setAttribute("aria-expanded", String(Boolean(options.initiallyOpen)));
   toggle.addEventListener("click", () => {

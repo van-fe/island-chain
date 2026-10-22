@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-react",
+  "name": "@island-chain/example-react",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -11,8 +11,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/adapter-react": "workspace:*",
-    "@micro-framework/runtime": "workspace:*",
+    "@island-chain/adapter-react": "workspace:*",
+    "@island-chain/runtime": "workspace:*",
     "antd": "6.6.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"

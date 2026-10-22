@@ -1,4 +1,4 @@
-import { createRuntime, type AppHandle, type MicroRuntime } from "@micro-framework/runtime";
+import { createRuntime, type AppHandle, type MicroRuntime } from "@island-chain/runtime";
 
 declare global {
   interface Window {

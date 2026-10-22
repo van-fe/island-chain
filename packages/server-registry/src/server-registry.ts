@@ -7,7 +7,7 @@ import type {
   SharedDependencyCatalog,
   SharedDependencyRequirements,
   StrongIsolationOptions,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 
 export const serverRegistryProtocol = "micro-frame:server-registry:v1" as const;
 

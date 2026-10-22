@@ -1,4 +1,4 @@
-import type { ResolvedScript } from "@micro-framework/entry-resolver";
+import type { ResolvedScript } from "@island-chain/entry-resolver";
 import { describe, expect, it } from "vitest";
 import { scheduleHtmlEntryScripts } from "./script-scheduler";
 

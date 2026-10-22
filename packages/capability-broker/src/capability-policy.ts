@@ -1,4 +1,4 @@
-import type { CapabilityName } from "@micro-framework/contracts";
+import type { CapabilityName } from "@island-chain/contracts";
 
 interface PermissionsPolicyLike {
   allowsFeature(feature: string, origin?: string): boolean;

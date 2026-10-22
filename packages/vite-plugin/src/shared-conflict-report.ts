@@ -1,4 +1,4 @@
-import type { ApplicationResourceManifest } from "@micro-framework/contracts";
+import type { ApplicationResourceManifest } from "@island-chain/contracts";
 import { intersects, validRange } from "semver";
 
 export interface SharedRequirementRecord {

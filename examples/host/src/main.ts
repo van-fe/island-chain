@@ -1,4 +1,4 @@
-import { createRuntime, type MicroRuntime } from "@micro-framework/runtime";
+import { createRuntime, type MicroRuntime } from "@island-chain/runtime";
 import { demoEntries, demoRealm, demoSharedUrl } from "./demo-entries";
 import {
   translate,
@@ -100,7 +100,7 @@ window.addEventListener("load", publishEmbeddedHeight, { once: true });
 
 // Explicit opt-in for the streaming compatibility demonstration.
 const documentWrite = new URLSearchParams(location.search).get("documentWrite") === "true"
-  ? (await import("@micro-framework/document-write")).installDocumentWrite
+  ? (await import("@island-chain/document-write")).installDocumentWrite
   : undefined;
 const runtime = createRuntime({
   ...demoRealm,
@@ -119,7 +119,7 @@ const runtime = createRuntime({
     },
   },
   sharedDependencies: {
-    "@micro-framework/demo-shared": [{
+    "@island-chain/demo-shared": [{
       version: "1.0.0",
       url: demoSharedUrl,
     }],
@@ -147,7 +147,7 @@ runtime.registerApps([
     container: "#vanilla-slot",
     activeWhen: alwaysActive,
     sharedDependencies: {
-      imports: { "@micro-framework/demo-shared": "^1.0.0" },
+      imports: { "@island-chain/demo-shared": "^1.0.0" },
     },
     props: {
       title: "Orders application",

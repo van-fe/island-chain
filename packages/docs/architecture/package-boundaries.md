@@ -98,5 +98,5 @@ bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
 
 ## 可选 document.write 兼容
 
-`@micro-framework/document-write` 仅依赖 `contracts` 与 `parse5`，通过 `DocumentWriteInstaller` 端口由宿主注入。
+`@island-chain/document-write` 仅依赖 `contracts` 与 `parse5`，通过 `DocumentWriteInstaller` 端口由宿主注入。
 `dom-bridge`、`realm-host` 与 `runtime-core` 只引用类型契约，默认不导入可选实现；资源凭据与 DOM 跟踪由 bridge 提供回调，避免可选包向上依赖 Runtime。

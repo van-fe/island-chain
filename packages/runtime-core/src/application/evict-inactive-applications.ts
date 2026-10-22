@@ -1,4 +1,4 @@
-import type { RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { RuntimeErrorEvent } from "@island-chain/contracts";
 import type { AppController } from "./app-controller";
 
 export async function evictInactiveApplications(

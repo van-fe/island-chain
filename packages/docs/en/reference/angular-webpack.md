@@ -1,9 +1,9 @@
 # Angular and Webpack
 
-`@micro-framework/adapter-angular` provides mount/update/unmount for AOT standalone components, with Angular 22.1.5 and zoneless change detection. Code executes in the per-instance iframe and renders into its ShadowRoot.
+`@island-chain/adapter-angular` provides mount/update/unmount for AOT standalone components, with Angular 22.1.5 and zoneless change detection. Code executes in the per-instance iframe and renders into its ShadowRoot.
 
 ```ts
-import { createAngularLifecycle } from "@micro-framework/adapter-angular";
+import { createAngularLifecycle } from "@island-chain/adapter-angular";
 const lifecycle = createAngularLifecycle({
   component: OrdersComponent,
   inputs: (props) => ({ title: props.title }),
@@ -18,7 +18,7 @@ examples/angular-app includes ngc, Vite/Babel linker, and Webpack linker configu
 ## Webpack 5 native ESM output
 
 ```js
-import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@micro-framework/webpack-plugin";
+import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@island-chain/webpack-plugin";
 export default {
   entry: { "micro-entry": "./compiled/lifecycle.js" },
   experiments: { outputModule: true },

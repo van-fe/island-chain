@@ -1,4 +1,4 @@
-import type { ActiveWhen } from "@micro-framework/contracts";
+import type { ActiveWhen } from "@island-chain/contracts";
 
 export type RoutingMode = "history" | "hash";
 

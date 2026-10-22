@@ -1,4 +1,4 @@
-import type { AppRequestCredentials } from "@micro-framework/contracts";
+import type { AppRequestCredentials } from "@island-chain/contracts";
 
 export function resourceCrossOrigin(
   element: HTMLScriptElement | HTMLLinkElement,

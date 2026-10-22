@@ -1,4 +1,4 @@
-import type { RuntimeEvents, RuntimeServices } from "@micro-framework/contracts";
+import type { RuntimeEvents, RuntimeServices } from "@island-chain/contracts";
 import type { ClientMessage, HostMessage, SerializedError } from "./protocol";
 import { serializeError } from "./protocol";
 

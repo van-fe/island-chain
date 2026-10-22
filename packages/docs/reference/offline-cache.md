@@ -1,6 +1,6 @@
 # 宿主统一离线缓存
 
-`@micro-framework/offline-cache` 由宿主唯一注册 Service Worker，并以应用名和版本管理生产资源。微应用 iframe
+`@island-chain/offline-cache` 由宿主唯一注册 Service Worker，并以应用名和版本管理生产资源。微应用 iframe
 内的 `navigator.serviceWorker.register()` 仍由 DOM Guard 阻断，避免多个应用争夺同一 Origin 的 Service Worker
 scope 和 Cache Storage。
 
@@ -9,7 +9,7 @@ scope 和 Cache Storage。
 宿主使用 Vite 时开启离线 Worker 产物：
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -23,7 +23,7 @@ export default defineConfig({
 ## 缓存应用版本
 
 ```ts
-import { createOfflineCacheManager } from "@micro-framework/offline-cache";
+import { createOfflineCacheManager } from "@island-chain/offline-cache";
 
 const offline = await createOfflineCacheManager({
   allowedOrigins: [
@@ -55,8 +55,8 @@ await offline.cacheApplication({
 若 Runtime 使用自定义 `realmDocumentUrl`，缓存管理器必须使用同一地址：
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { createOfflineCacheManager } from "@micro-framework/offline-cache";
+import { createRuntime } from "@island-chain/runtime";
+import { createOfflineCacheManager } from "@island-chain/offline-cache";
 
 const realmDocumentUrl = "/shell/realm.html";
 const runtime = createRuntime({ realmDocumentUrl });

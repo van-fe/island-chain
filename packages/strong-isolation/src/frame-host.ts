@@ -3,7 +3,7 @@ import type {
   AppLifecycle,
   AppProps,
   StrongIsolationOptions,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import {
   strongIsolationProtocol,
   type StrongIsolationErrorMessage,

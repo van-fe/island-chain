@@ -2,7 +2,7 @@ import type {
   SharedDependencyCatalog,
   SharedDependencyRequirements,
   SharedDependencySource,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import { maxSatisfying, valid, validRange } from "semver";
 import {
   SharedDependencyResolutionError,

@@ -27,7 +27,7 @@ Common projects can change their import source first, then progressively adopt n
 
 ## Recommended sequence
 
-1. Change runtime imports to `@micro-framework/runtime`, preserving registration fields and lifecycle exports.
+1. Change runtime imports to `@island-chain/runtime`, preserving registration fields and lifecycle exports.
 2. Configure entry CORS and prefer external ESM lifecycle entries.
 3. Remove reliance on host globals, `parent.document`, and host DOM structure.
 4. Use the application's bridged `document.body` for default global overlays; specify a positioned container for local overlays.
@@ -40,7 +40,7 @@ Disabling Realm isolation, replacing Shadow DOM with selector rewriting, reading
 
 `examples/compatibility-host` provides a runnable migration example with Chromium, Firefox, and WebKit contract coverage.
 
-`document.write/writeln` is disabled by default. Explicit `@micro-framework/document-write` installation provides level B compatibility: an application stream sends HTML to ShadowRoot and scripts to its iframe, with subsequent entry scripts waiting for written external scripts. `open/close` operate on the application surface; independent child documents stay native. Full parser timing and synchronous external-script results require application-level evaluation. See [Document Bridge](/en/reference/document-bridge#document-write-compatibility).
+`document.write/writeln` is disabled by default. Explicit `@island-chain/document-write` installation provides level B compatibility: an application stream sends HTML to ShadowRoot and scripts to its iframe, with subsequent entry scripts waiting for written external scripts. `open/close` operate on the application surface; independent child documents stay native. Full parser timing and synchronous external-script results require application-level evaluation. See [Document Bridge](/en/reference/document-bridge#document-write-compatibility).
 
 ## Migration by source
 

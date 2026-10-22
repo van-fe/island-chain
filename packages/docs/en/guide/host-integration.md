@@ -3,7 +3,7 @@
 ## Vite development and production
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -20,7 +20,7 @@ Other servers must provide an empty `200 text/html` response and must not fall b
 ## Create a Runtime
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   preload: "idle",

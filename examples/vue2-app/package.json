@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-vue2",
+  "name": "@island-chain/example-vue2",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/adapter-vue2": "workspace:*",
+    "@island-chain/adapter-vue2": "workspace:*",
     "element-ui": "2.15.14",
     "vue": "2.7.16",
     "vue-router": "3.6.5"

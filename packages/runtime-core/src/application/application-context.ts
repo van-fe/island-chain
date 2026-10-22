@@ -1,7 +1,7 @@
-import type { AppProps, RuntimeStorage, RuntimeServices, RuntimeEvents, RuntimeCapabilities } from "@micro-framework/contracts";
-import { BrowserCapabilityBroker } from "@micro-framework/capability-broker";
-import { createRuntimeChannel } from "@micro-framework/channel";
-import type { DomSurface } from "@micro-framework/dom-surface";
+import type { AppProps, RuntimeStorage, RuntimeServices, RuntimeEvents, RuntimeCapabilities } from "@island-chain/contracts";
+import { BrowserCapabilityBroker } from "@island-chain/capability-broker";
+import { createRuntimeChannel } from "@island-chain/channel";
+import type { DomSurface } from "@island-chain/dom-surface";
 import type { ManagedResourceScope } from "../infrastructure/resource-scope";
 import type { ApplicationRuntimePort } from "./runtime-port";
 

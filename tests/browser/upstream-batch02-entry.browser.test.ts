@@ -1,4 +1,4 @@
-import { MicroRuntime } from "@micro-framework/runtime-core";
+import { MicroRuntime } from "@island-chain/runtime-core";
 import { describe, expect, it, vi } from "vitest";
 import { addEntryCleanup, entryApplication, entryOrigin } from "./upstream-batch02-entry-fixture";
 

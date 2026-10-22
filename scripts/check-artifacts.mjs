@@ -19,7 +19,7 @@ const packages = await workspacePackages();
 const workspaceManifests = new Map(packages.map(({ manifest }) => [manifest.name, manifest]));
 const checkedDependencies = new Set();
 function checkDefaultDependencies(name) {
-  assert(!["@micro-framework/document-write", "parse5"].includes(name),
+  assert(!["@island-chain/document-write", "parse5"].includes(name),
     `Default Runtime must not depend on ${name}`);
   if (checkedDependencies.has(name)) return;
   checkedDependencies.add(name);
@@ -29,7 +29,7 @@ function checkDefaultDependencies(name) {
     checkDefaultDependencies(dependency);
   }
 }
-checkDefaultDependencies("@micro-framework/runtime");
+checkDefaultDependencies("@island-chain/runtime");
 for (const { directory, manifest } of packages) {
   for (const target of targets(manifest.exports)) await access(resolve(directory, target));
   for (const file of await files(resolve(directory, "dist"))) {

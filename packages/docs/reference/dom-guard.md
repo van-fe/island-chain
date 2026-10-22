@@ -29,7 +29,7 @@ DOM Guard 不伪造 `ownerDocument`，也不能阻止可信代码刻意通过同
 ## ESLint 规则
 
 ```js
-import microFrame from "@micro-framework/dom-guard/eslint";
+import microFrame from "@island-chain/dom-guard/eslint";
 
 export default [{
   plugins: { "micro-frame": microFrame },

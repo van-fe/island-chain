@@ -11,7 +11,7 @@ export default defineConfig({
     dedupe: ["vue"],
   },
   optimizeDeps: {
-    exclude: ["@micro-framework/adapter-vue2"],
+    exclude: ["@island-chain/adapter-vue2"],
   },
   server: {
     host: "127.0.0.1",

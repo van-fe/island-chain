@@ -5,6 +5,6 @@ export default defineConfig({
     target: "es2022",
     sourcemap: true,
     lib: { entry: "src/index.ts", formats: ["es"], fileName: () => "index.js" },
-    rolldownOptions: { external: ["vite", /^node:/, /^@micro-framework\//] },
+    rolldownOptions: { external: ["vite", /^node:/, /^@island-chain\//] },
   },
 });

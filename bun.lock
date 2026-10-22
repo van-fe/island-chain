@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@micro-framework/workspace",
+      "name": "@island-chain/workspace",
       "devDependencies": {
         "@emotion/css": "11.13.5",
         "@playwright/test": "1.62.1",
@@ -20,22 +20,22 @@
       },
     },
     "examples/angular-app": {
-      "name": "@micro-framework/example-angular",
+      "name": "@island-chain/example-angular",
       "version": "0.1.0",
       "dependencies": {
         "@angular/common": "22.1.5",
         "@angular/core": "22.1.5",
         "@angular/platform-browser": "22.1.5",
-        "@micro-framework/adapter-angular": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/adapter-angular": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
         "rxjs": "7.8.2",
       },
       "devDependencies": {
         "@angular/compiler": "22.1.5",
         "@angular/compiler-cli": "22.1.5",
         "@babel/core": "8.0.1",
-        "@micro-framework/vite-plugin": "workspace:*",
-        "@micro-framework/webpack-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
+        "@island-chain/webpack-plugin": "workspace:*",
         "typescript": "6.0.3",
         "vite": "8.2.2",
         "webpack": "5.110.3",
@@ -43,25 +43,25 @@
       },
     },
     "examples/compatibility-host": {
-      "name": "@micro-framework/example-compatibility-host",
+      "name": "@island-chain/example-compatibility-host",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
       },
       "devDependencies": {
-        "@micro-framework/vite-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
         "typescript": "6.0.3",
         "vite": "8.2.2",
       },
     },
     "examples/component-matrix-app": {
-      "name": "@micro-framework/example-component-matrix",
+      "name": "@island-chain/example-component-matrix",
       "version": "0.1.0",
       "dependencies": {
         "@antv/x6": "3.1.8",
-        "@micro-framework/adapter-vanilla": "workspace:*",
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/adapter-vanilla": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
         "ant-design-vue": "4.2.6",
         "bpmn-js": "3.5.0",
         "echarts": "6.1.0",
@@ -81,7 +81,7 @@
         "vue2": "npm:vue@2.7.16",
       },
       "devDependencies": {
-        "@micro-framework/vite-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
         "@types/leaflet": "1.9.22",
         "@types/react": "19.2.18",
         "@types/react-dom": "19.2.5",
@@ -91,25 +91,25 @@
       },
     },
     "examples/host": {
-      "name": "@micro-framework/example-host",
+      "name": "@island-chain/example-host",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/document-write": "workspace:*",
-        "@micro-framework/offline-cache": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/document-write": "workspace:*",
+        "@island-chain/offline-cache": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
       },
       "devDependencies": {
-        "@micro-framework/vite-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
         "typescript": "6.0.3",
         "vite": "8.2.2",
       },
     },
     "examples/react-app": {
-      "name": "@micro-framework/example-react",
+      "name": "@island-chain/example-react",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/adapter-react": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/adapter-react": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
         "antd": "6.6.2",
         "react": "19.2.8",
         "react-dom": "19.2.8",
@@ -123,18 +123,18 @@
       },
     },
     "examples/ssr-host": {
-      "name": "@micro-framework/example-ssr-host",
+      "name": "@island-chain/example-ssr-host",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/adapter-react": "workspace:*",
-        "@micro-framework/adapter-vue": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/adapter-react": "workspace:*",
+        "@island-chain/adapter-vue": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
         "react": "19.2.8",
         "react-dom": "19.2.8",
         "vue": "3.5.42",
       },
       "devDependencies": {
-        "@micro-framework/vite-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
         "@types/react": "19.2.18",
         "@types/react-dom": "19.2.5",
         "typescript": "6.0.3",
@@ -142,24 +142,24 @@
       },
     },
     "examples/vanilla-app": {
-      "name": "@micro-framework/example-vanilla",
+      "name": "@island-chain/example-vanilla",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/adapter-vanilla": "workspace:*",
-        "@micro-framework/strong-isolation": "workspace:*",
+        "@island-chain/adapter-vanilla": "workspace:*",
+        "@island-chain/strong-isolation": "workspace:*",
       },
       "devDependencies": {
-        "@micro-framework/vite-plugin": "workspace:*",
+        "@island-chain/vite-plugin": "workspace:*",
         "typescript": "6.0.3",
         "vite": "8.2.2",
       },
     },
     "examples/vue-app": {
-      "name": "@micro-framework/example-vue",
+      "name": "@island-chain/example-vue",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/adapter-vue": "workspace:*",
-        "@micro-framework/runtime": "workspace:*",
+        "@island-chain/adapter-vue": "workspace:*",
+        "@island-chain/runtime": "workspace:*",
         "axios": "1.12.2",
         "element-plus": "2.14.5",
         "vue": "3.5.42",
@@ -174,10 +174,10 @@
       },
     },
     "examples/vue2-app": {
-      "name": "@micro-framework/example-vue2",
+      "name": "@island-chain/example-vue2",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/adapter-vue2": "workspace:*",
+        "@island-chain/adapter-vue2": "workspace:*",
         "element-ui": "2.15.14",
         "vue": "2.7.16",
         "vue-router": "3.6.5",
@@ -188,10 +188,10 @@
       },
     },
     "packages/adapter-angular": {
-      "name": "@micro-framework/adapter-angular",
+      "name": "@island-chain/adapter-angular",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "@angular/common": "22.1.5",
@@ -207,10 +207,10 @@
       },
     },
     "packages/adapter-react": {
-      "name": "@micro-framework/adapter-react",
+      "name": "@island-chain/adapter-react",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "@types/react": "19.2.18",
@@ -226,10 +226,10 @@
       },
     },
     "packages/adapter-vanilla": {
-      "name": "@micro-framework/adapter-vanilla",
+      "name": "@island-chain/adapter-vanilla",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -237,10 +237,10 @@
       },
     },
     "packages/adapter-vue": {
-      "name": "@micro-framework/adapter-vue",
+      "name": "@island-chain/adapter-vue",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -252,10 +252,10 @@
       },
     },
     "packages/adapter-vue2": {
-      "name": "@micro-framework/adapter-vue2",
+      "name": "@island-chain/adapter-vue2",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -267,10 +267,10 @@
       },
     },
     "packages/capability-broker": {
-      "name": "@micro-framework/capability-broker",
+      "name": "@island-chain/capability-broker",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -278,10 +278,10 @@
       },
     },
     "packages/channel": {
-      "name": "@micro-framework/channel",
+      "name": "@island-chain/channel",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -289,14 +289,14 @@
       },
     },
     "packages/cli": {
-      "name": "@micro-framework/cli",
+      "name": "@island-chain/cli",
       "version": "0.1.0",
       "bin": {
         "micro-frame": "./dist/cli.js",
       },
       "dependencies": {
-        "@micro-framework/deployment-diagnostics": "workspace:*",
-        "@micro-framework/migration-tools": "workspace:*",
+        "@island-chain/deployment-diagnostics": "workspace:*",
+        "@island-chain/migration-tools": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "24.3.0",
@@ -305,11 +305,11 @@
       },
     },
     "packages/compat-api": {
-      "name": "@micro-framework/compat-api",
+      "name": "@island-chain/compat-api",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/runtime-core": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/runtime-core": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -317,7 +317,7 @@
       },
     },
     "packages/contracts": {
-      "name": "@micro-framework/contracts",
+      "name": "@island-chain/contracts",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "6.0.3",
@@ -325,10 +325,10 @@
       },
     },
     "packages/deployment-diagnostics": {
-      "name": "@micro-framework/deployment-diagnostics",
+      "name": "@island-chain/deployment-diagnostics",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -336,10 +336,10 @@
       },
     },
     "packages/devtools": {
-      "name": "@micro-framework/devtools",
+      "name": "@island-chain/devtools",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -347,7 +347,7 @@
       },
     },
     "packages/docs": {
-      "name": "@micro-framework/docs",
+      "name": "@island-chain/docs",
       "version": "0.1.0",
       "devDependencies": {
         "vitepress": "1.6.4",
@@ -355,10 +355,10 @@
       },
     },
     "packages/document-write": {
-      "name": "@micro-framework/document-write",
+      "name": "@island-chain/document-write",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
         "parse5": "7.3.0",
       },
       "devDependencies": {
@@ -367,12 +367,12 @@
       },
     },
     "packages/dom-bridge": {
-      "name": "@micro-framework/dom-bridge",
+      "name": "@island-chain/dom-bridge",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/dom-surface": "workspace:*",
-        "@micro-framework/visual-bridge": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/dom-surface": "workspace:*",
+        "@island-chain/visual-bridge": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -380,10 +380,10 @@
       },
     },
     "packages/dom-guard": {
-      "name": "@micro-framework/dom-guard",
+      "name": "@island-chain/dom-guard",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -391,7 +391,7 @@
       },
     },
     "packages/dom-surface": {
-      "name": "@micro-framework/dom-surface",
+      "name": "@island-chain/dom-surface",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "6.0.3",
@@ -399,10 +399,10 @@
       },
     },
     "packages/entry-resolver": {
-      "name": "@micro-framework/entry-resolver",
+      "name": "@island-chain/entry-resolver",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
         "postcss-value-parser": "4.2.0",
       },
       "devDependencies": {
@@ -411,10 +411,10 @@
       },
     },
     "packages/migration-tools": {
-      "name": "@micro-framework/migration-tools",
+      "name": "@island-chain/migration-tools",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
         "@vue/compiler-dom": "3.5.42",
         "@vue/compiler-sfc": "3.5.42",
         "postcss": "8.5.26",
@@ -430,7 +430,7 @@
       },
     },
     "packages/offline-cache": {
-      "name": "@micro-framework/offline-cache",
+      "name": "@island-chain/offline-cache",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "6.0.3",
@@ -438,15 +438,15 @@
       },
     },
     "packages/realm-host": {
-      "name": "@micro-framework/realm-host",
+      "name": "@island-chain/realm-host",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/dom-bridge": "workspace:*",
-        "@micro-framework/dom-guard": "workspace:*",
-        "@micro-framework/dom-surface": "workspace:*",
-        "@micro-framework/entry-resolver": "workspace:*",
-        "@micro-framework/shared-resolver": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/dom-bridge": "workspace:*",
+        "@island-chain/dom-guard": "workspace:*",
+        "@island-chain/dom-surface": "workspace:*",
+        "@island-chain/entry-resolver": "workspace:*",
+        "@island-chain/shared-resolver": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -454,12 +454,12 @@
       },
     },
     "packages/runtime": {
-      "name": "@micro-framework/runtime",
+      "name": "@island-chain/runtime",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/compat-api": "workspace:*",
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/runtime-core": "workspace:*",
+        "@island-chain/compat-api": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/runtime-core": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -467,17 +467,17 @@
       },
     },
     "packages/runtime-core": {
-      "name": "@micro-framework/runtime-core",
+      "name": "@island-chain/runtime-core",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/capability-broker": "workspace:*",
-        "@micro-framework/channel": "workspace:*",
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/dom-surface": "workspace:*",
-        "@micro-framework/entry-resolver": "workspace:*",
-        "@micro-framework/realm-host": "workspace:*",
-        "@micro-framework/storage": "workspace:*",
-        "@micro-framework/strong-isolation": "workspace:*",
+        "@island-chain/capability-broker": "workspace:*",
+        "@island-chain/channel": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/dom-surface": "workspace:*",
+        "@island-chain/entry-resolver": "workspace:*",
+        "@island-chain/realm-host": "workspace:*",
+        "@island-chain/storage": "workspace:*",
+        "@island-chain/strong-isolation": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -485,10 +485,10 @@
       },
     },
     "packages/server-registry": {
-      "name": "@micro-framework/server-registry",
+      "name": "@island-chain/server-registry",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -496,10 +496,10 @@
       },
     },
     "packages/shared-resolver": {
-      "name": "@micro-framework/shared-resolver",
+      "name": "@island-chain/shared-resolver",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
         "semver": "7.8.5",
       },
       "devDependencies": {
@@ -509,10 +509,10 @@
       },
     },
     "packages/ssr": {
-      "name": "@micro-framework/ssr",
+      "name": "@island-chain/ssr",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/dom-surface": "workspace:*",
+        "@island-chain/dom-surface": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -520,10 +520,10 @@
       },
     },
     "packages/storage": {
-      "name": "@micro-framework/storage",
+      "name": "@island-chain/storage",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -531,10 +531,10 @@
       },
     },
     "packages/strong-isolation": {
-      "name": "@micro-framework/strong-isolation",
+      "name": "@island-chain/strong-isolation",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
       },
       "devDependencies": {
         "typescript": "6.0.3",
@@ -542,7 +542,7 @@
       },
     },
     "packages/visual-bridge": {
-      "name": "@micro-framework/visual-bridge",
+      "name": "@island-chain/visual-bridge",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "6.0.3",
@@ -550,12 +550,12 @@
       },
     },
     "packages/vite-plugin": {
-      "name": "@micro-framework/vite-plugin",
+      "name": "@island-chain/vite-plugin",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/offline-cache": "workspace:*",
-        "@micro-framework/realm-host": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/offline-cache": "workspace:*",
+        "@island-chain/realm-host": "workspace:*",
         "semver": "7.8.5",
       },
       "devDependencies": {
@@ -569,11 +569,11 @@
       },
     },
     "packages/webpack-plugin": {
-      "name": "@micro-framework/webpack-plugin",
+      "name": "@island-chain/webpack-plugin",
       "version": "0.1.0",
       "dependencies": {
-        "@micro-framework/contracts": "workspace:*",
-        "@micro-framework/realm-host": "workspace:*",
+        "@island-chain/contracts": "workspace:*",
+        "@island-chain/realm-host": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "24.3.0",
@@ -820,85 +820,85 @@
 
     "@maplibre/vt-pbf": ["@maplibre/vt-pbf@4.3.2", "", { "dependencies": { "@mapbox/point-geometry": "^1.1.0", "@types/geojson": "^7946.0.16", "pbf": "^5.1.0" } }, "sha512-j6p0AdjvAR19Z3XaCysle7A4ZSo08tYOzxD0Y9NQylwPAkwJJeYub5b2eVucdeDh7erhv69DahoLOevDRERRUw=="],
 
-    "@micro-framework/adapter-angular": ["@micro-framework/adapter-angular@workspace:packages/adapter-angular"],
+    "@island-chain/adapter-angular": ["@island-chain/adapter-angular@workspace:packages/adapter-angular"],
 
-    "@micro-framework/adapter-react": ["@micro-framework/adapter-react@workspace:packages/adapter-react"],
+    "@island-chain/adapter-react": ["@island-chain/adapter-react@workspace:packages/adapter-react"],
 
-    "@micro-framework/adapter-vanilla": ["@micro-framework/adapter-vanilla@workspace:packages/adapter-vanilla"],
+    "@island-chain/adapter-vanilla": ["@island-chain/adapter-vanilla@workspace:packages/adapter-vanilla"],
 
-    "@micro-framework/adapter-vue": ["@micro-framework/adapter-vue@workspace:packages/adapter-vue"],
+    "@island-chain/adapter-vue": ["@island-chain/adapter-vue@workspace:packages/adapter-vue"],
 
-    "@micro-framework/adapter-vue2": ["@micro-framework/adapter-vue2@workspace:packages/adapter-vue2"],
+    "@island-chain/adapter-vue2": ["@island-chain/adapter-vue2@workspace:packages/adapter-vue2"],
 
-    "@micro-framework/capability-broker": ["@micro-framework/capability-broker@workspace:packages/capability-broker"],
+    "@island-chain/capability-broker": ["@island-chain/capability-broker@workspace:packages/capability-broker"],
 
-    "@micro-framework/channel": ["@micro-framework/channel@workspace:packages/channel"],
+    "@island-chain/channel": ["@island-chain/channel@workspace:packages/channel"],
 
-    "@micro-framework/cli": ["@micro-framework/cli@workspace:packages/cli"],
+    "@island-chain/cli": ["@island-chain/cli@workspace:packages/cli"],
 
-    "@micro-framework/compat-api": ["@micro-framework/compat-api@workspace:packages/compat-api"],
+    "@island-chain/compat-api": ["@island-chain/compat-api@workspace:packages/compat-api"],
 
-    "@micro-framework/contracts": ["@micro-framework/contracts@workspace:packages/contracts"],
+    "@island-chain/contracts": ["@island-chain/contracts@workspace:packages/contracts"],
 
-    "@micro-framework/deployment-diagnostics": ["@micro-framework/deployment-diagnostics@workspace:packages/deployment-diagnostics"],
+    "@island-chain/deployment-diagnostics": ["@island-chain/deployment-diagnostics@workspace:packages/deployment-diagnostics"],
 
-    "@micro-framework/devtools": ["@micro-framework/devtools@workspace:packages/devtools"],
+    "@island-chain/devtools": ["@island-chain/devtools@workspace:packages/devtools"],
 
-    "@micro-framework/docs": ["@micro-framework/docs@workspace:packages/docs"],
+    "@island-chain/docs": ["@island-chain/docs@workspace:packages/docs"],
 
-    "@micro-framework/document-write": ["@micro-framework/document-write@workspace:packages/document-write"],
+    "@island-chain/document-write": ["@island-chain/document-write@workspace:packages/document-write"],
 
-    "@micro-framework/dom-bridge": ["@micro-framework/dom-bridge@workspace:packages/dom-bridge"],
+    "@island-chain/dom-bridge": ["@island-chain/dom-bridge@workspace:packages/dom-bridge"],
 
-    "@micro-framework/dom-guard": ["@micro-framework/dom-guard@workspace:packages/dom-guard"],
+    "@island-chain/dom-guard": ["@island-chain/dom-guard@workspace:packages/dom-guard"],
 
-    "@micro-framework/dom-surface": ["@micro-framework/dom-surface@workspace:packages/dom-surface"],
+    "@island-chain/dom-surface": ["@island-chain/dom-surface@workspace:packages/dom-surface"],
 
-    "@micro-framework/entry-resolver": ["@micro-framework/entry-resolver@workspace:packages/entry-resolver"],
+    "@island-chain/entry-resolver": ["@island-chain/entry-resolver@workspace:packages/entry-resolver"],
 
-    "@micro-framework/example-angular": ["@micro-framework/example-angular@workspace:examples/angular-app"],
+    "@island-chain/example-angular": ["@island-chain/example-angular@workspace:examples/angular-app"],
 
-    "@micro-framework/example-compatibility-host": ["@micro-framework/example-compatibility-host@workspace:examples/compatibility-host"],
+    "@island-chain/example-compatibility-host": ["@island-chain/example-compatibility-host@workspace:examples/compatibility-host"],
 
-    "@micro-framework/example-component-matrix": ["@micro-framework/example-component-matrix@workspace:examples/component-matrix-app"],
+    "@island-chain/example-component-matrix": ["@island-chain/example-component-matrix@workspace:examples/component-matrix-app"],
 
-    "@micro-framework/example-host": ["@micro-framework/example-host@workspace:examples/host"],
+    "@island-chain/example-host": ["@island-chain/example-host@workspace:examples/host"],
 
-    "@micro-framework/example-react": ["@micro-framework/example-react@workspace:examples/react-app"],
+    "@island-chain/example-react": ["@island-chain/example-react@workspace:examples/react-app"],
 
-    "@micro-framework/example-ssr-host": ["@micro-framework/example-ssr-host@workspace:examples/ssr-host"],
+    "@island-chain/example-ssr-host": ["@island-chain/example-ssr-host@workspace:examples/ssr-host"],
 
-    "@micro-framework/example-vanilla": ["@micro-framework/example-vanilla@workspace:examples/vanilla-app"],
+    "@island-chain/example-vanilla": ["@island-chain/example-vanilla@workspace:examples/vanilla-app"],
 
-    "@micro-framework/example-vue": ["@micro-framework/example-vue@workspace:examples/vue-app"],
+    "@island-chain/example-vue": ["@island-chain/example-vue@workspace:examples/vue-app"],
 
-    "@micro-framework/example-vue2": ["@micro-framework/example-vue2@workspace:examples/vue2-app"],
+    "@island-chain/example-vue2": ["@island-chain/example-vue2@workspace:examples/vue2-app"],
 
-    "@micro-framework/migration-tools": ["@micro-framework/migration-tools@workspace:packages/migration-tools"],
+    "@island-chain/migration-tools": ["@island-chain/migration-tools@workspace:packages/migration-tools"],
 
-    "@micro-framework/offline-cache": ["@micro-framework/offline-cache@workspace:packages/offline-cache"],
+    "@island-chain/offline-cache": ["@island-chain/offline-cache@workspace:packages/offline-cache"],
 
-    "@micro-framework/realm-host": ["@micro-framework/realm-host@workspace:packages/realm-host"],
+    "@island-chain/realm-host": ["@island-chain/realm-host@workspace:packages/realm-host"],
 
-    "@micro-framework/runtime": ["@micro-framework/runtime@workspace:packages/runtime"],
+    "@island-chain/runtime": ["@island-chain/runtime@workspace:packages/runtime"],
 
-    "@micro-framework/runtime-core": ["@micro-framework/runtime-core@workspace:packages/runtime-core"],
+    "@island-chain/runtime-core": ["@island-chain/runtime-core@workspace:packages/runtime-core"],
 
-    "@micro-framework/server-registry": ["@micro-framework/server-registry@workspace:packages/server-registry"],
+    "@island-chain/server-registry": ["@island-chain/server-registry@workspace:packages/server-registry"],
 
-    "@micro-framework/shared-resolver": ["@micro-framework/shared-resolver@workspace:packages/shared-resolver"],
+    "@island-chain/shared-resolver": ["@island-chain/shared-resolver@workspace:packages/shared-resolver"],
 
-    "@micro-framework/ssr": ["@micro-framework/ssr@workspace:packages/ssr"],
+    "@island-chain/ssr": ["@island-chain/ssr@workspace:packages/ssr"],
 
-    "@micro-framework/storage": ["@micro-framework/storage@workspace:packages/storage"],
+    "@island-chain/storage": ["@island-chain/storage@workspace:packages/storage"],
 
-    "@micro-framework/strong-isolation": ["@micro-framework/strong-isolation@workspace:packages/strong-isolation"],
+    "@island-chain/strong-isolation": ["@island-chain/strong-isolation@workspace:packages/strong-isolation"],
 
-    "@micro-framework/visual-bridge": ["@micro-framework/visual-bridge@workspace:packages/visual-bridge"],
+    "@island-chain/visual-bridge": ["@island-chain/visual-bridge@workspace:packages/visual-bridge"],
 
-    "@micro-framework/vite-plugin": ["@micro-framework/vite-plugin@workspace:packages/vite-plugin"],
+    "@island-chain/vite-plugin": ["@island-chain/vite-plugin@workspace:packages/vite-plugin"],
 
-    "@micro-framework/webpack-plugin": ["@micro-framework/webpack-plugin@workspace:packages/webpack-plugin"],
+    "@island-chain/webpack-plugin": ["@island-chain/webpack-plugin@workspace:packages/webpack-plugin"],
 
     "@napi-rs/lzma-linux-x64-gnu": ["@napi-rs/lzma-linux-x64-gnu@1.5.1", "", { "os": "linux", "cpu": "x64" }, "sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ=="],
 
@@ -2416,11 +2416,11 @@
 
     "@isaacs/cliui/wrap-ansi": ["wrap-ansi@8.1.0", "", { "dependencies": { "ansi-styles": "^6.1.0", "string-width": "^5.0.1", "strip-ansi": "^7.0.1" } }, "sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ=="],
 
-    "@micro-framework/adapter-vue2/vue": ["vue@2.7.16", "", { "dependencies": { "@vue/compiler-sfc": "2.7.16", "csstype": "^3.1.0" } }, "sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw=="],
+    "@island-chain/adapter-vue2/vue": ["vue@2.7.16", "", { "dependencies": { "@vue/compiler-sfc": "2.7.16", "csstype": "^3.1.0" } }, "sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw=="],
 
-    "@micro-framework/example-vue2/vue": ["vue@2.7.16", "", { "dependencies": { "@vue/compiler-sfc": "2.7.16", "csstype": "^3.1.0" } }, "sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw=="],
+    "@island-chain/example-vue2/vue": ["vue@2.7.16", "", { "dependencies": { "@vue/compiler-sfc": "2.7.16", "csstype": "^3.1.0" } }, "sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw=="],
 
-    "@micro-framework/example-vue2/vue-router": ["vue-router@3.6.5", "", {}, "sha512-VYXZQLtjuvKxxcshuRAwjHnciqZVoXAjTjcqBTz4rKc8qih9g9pI3hbDjmqXaHdgL3v8pV6P8Z335XvHzESxLQ=="],
+    "@island-chain/example-vue2/vue-router": ["vue-router@3.6.5", "", {}, "sha512-VYXZQLtjuvKxxcshuRAwjHnciqZVoXAjTjcqBTz4rKc8qih9g9pI3hbDjmqXaHdgL3v8pV6P8Z335XvHzESxLQ=="],
 
     "@puppeteer/browsers/yargs": ["yargs@17.7.3", "", { "dependencies": { "cliui": "^8.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "require-directory": "^2.1.1", "string-width": "^4.2.3", "y18n": "^5.0.5", "yargs-parser": "^21.1.1" } }, "sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g=="],
 
@@ -2568,9 +2568,9 @@
 
     "@isaacs/cliui/string-width/emoji-regex": ["emoji-regex@9.2.2", "", {}, "sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc": ["@vue/compiler-sfc@2.7.16", "", { "dependencies": { "@babel/parser": "^7.23.5", "postcss": "^8.4.14", "source-map": "^0.6.1" }, "optionalDependencies": { "prettier": "^1.18.2 || ^2.0.0" } }, "sha512-KWhJ9k5nXuNtygPU7+t1rX6baZeqOYLEforUPjgNDBnLicfHCoi48H87Q8XyLZOrNNsmhuwKqtpDQWjEFe6Ekg=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc": ["@vue/compiler-sfc@2.7.16", "", { "dependencies": { "@babel/parser": "^7.23.5", "postcss": "^8.4.14", "source-map": "^0.6.1" }, "optionalDependencies": { "prettier": "^1.18.2 || ^2.0.0" } }, "sha512-KWhJ9k5nXuNtygPU7+t1rX6baZeqOYLEforUPjgNDBnLicfHCoi48H87Q8XyLZOrNNsmhuwKqtpDQWjEFe6Ekg=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc": ["@vue/compiler-sfc@2.7.16", "", { "dependencies": { "@babel/parser": "^7.23.5", "postcss": "^8.4.14", "source-map": "^0.6.1" }, "optionalDependencies": { "prettier": "^1.18.2 || ^2.0.0" } }, "sha512-KWhJ9k5nXuNtygPU7+t1rX6baZeqOYLEforUPjgNDBnLicfHCoi48H87Q8XyLZOrNNsmhuwKqtpDQWjEFe6Ekg=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc": ["@vue/compiler-sfc@2.7.16", "", { "dependencies": { "@babel/parser": "^7.23.5", "postcss": "^8.4.14", "source-map": "^0.6.1" }, "optionalDependencies": { "prettier": "^1.18.2 || ^2.0.0" } }, "sha512-KWhJ9k5nXuNtygPU7+t1rX6baZeqOYLEforUPjgNDBnLicfHCoi48H87Q8XyLZOrNNsmhuwKqtpDQWjEFe6Ekg=="],
 
     "@puppeteer/browsers/yargs/cliui": ["cliui@8.0.1", "", { "dependencies": { "string-width": "^4.2.0", "strip-ansi": "^6.0.1", "wrap-ansi": "^7.0.0" } }, "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ=="],
 
@@ -2630,13 +2630,13 @@
 
     "@babel/helper-module-imports/@babel/traverse/@babel/code-frame/js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser": ["@babel/parser@7.29.8", "", { "dependencies": { "@babel/types": "^7.29.8" }, "bin": "./bin/babel-parser.js" }, "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser": ["@babel/parser@7.29.8", "", { "dependencies": { "@babel/types": "^7.29.8" }, "bin": "./bin/babel-parser.js" }, "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc/source-map": ["source-map@0.6.1", "", {}, "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc/source-map": ["source-map@0.6.1", "", {}, "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc/@babel/parser": ["@babel/parser@7.29.8", "", { "dependencies": { "@babel/types": "^7.29.8" }, "bin": "./bin/babel-parser.js" }, "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc/@babel/parser": ["@babel/parser@7.29.8", "", { "dependencies": { "@babel/types": "^7.29.8" }, "bin": "./bin/babel-parser.js" }, "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc/source-map": ["source-map@0.6.1", "", {}, "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc/source-map": ["source-map@0.6.1", "", {}, "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g=="],
 
     "@puppeteer/browsers/yargs/cliui/strip-ansi": ["strip-ansi@6.0.1", "", { "dependencies": { "ansi-regex": "^5.0.1" } }, "sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A=="],
 
@@ -2664,9 +2664,9 @@
 
     "vue2/@vue/compiler-sfc/@babel/parser/@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types": ["@babel/types@7.29.8", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg=="],
 
     "@puppeteer/browsers/yargs/cliui/strip-ansi/ansi-regex": ["ansi-regex@5.0.1", "", {}, "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ=="],
 
@@ -2680,13 +2680,13 @@
 
     "vue2/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
 
-    "@micro-framework/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
+    "@island-chain/adapter-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
 
-    "@micro-framework/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
+    "@island-chain/example-vue2/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
 
     "element-ui/vue/@vue/compiler-sfc/@babel/parser/@babel/types/@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
 

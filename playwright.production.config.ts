@@ -34,13 +34,13 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-vanilla preview --host 127.0.0.1 --port 4274 --strictPort",
+      command: "bun run --filter @island-chain/example-vanilla preview --host 127.0.0.1 --port 4274 --strictPort",
       port: 4274,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-host preview --host 127.0.0.1 --port 4273 --strictPort",
+      command: "bun run --filter @island-chain/example-host preview --host 127.0.0.1 --port 4273 --strictPort",
       port: 4273,
       reuseExistingServer: false,
       timeout: 120_000,

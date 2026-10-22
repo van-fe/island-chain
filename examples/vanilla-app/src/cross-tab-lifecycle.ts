@@ -1,4 +1,4 @@
-import { createVanillaLifecycle } from "@micro-framework/adapter-vanilla";
+import { createVanillaLifecycle } from "@island-chain/adapter-vanilla";
 
 interface CrossTabPayload {
   readonly source: string;

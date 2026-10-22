@@ -64,7 +64,7 @@ An arrow points from a dependency toward a consumer. Lower layers never import a
 
 ## Boundary rules
 
-- Cross-package imports use only `@micro-framework/package-name`, never file paths below the export root.
+- Cross-package imports use only `@island-chain/package-name`, never file paths below the export root.
 - Shared types belong in `contracts`; shared stateful utilities belong in the package that owns their lifecycle. Do not create a miscellaneous dumping-ground package.
 - Browser globals must be obtained from the relevant Document/Window, not assumed from the module's ambient Realm.
 - Package-private helpers stay private until two independent consumers need a stable contract.

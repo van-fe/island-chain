@@ -3,7 +3,7 @@
 ## Vite 开发与生产构建
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -22,7 +22,7 @@ export default defineConfig({
 ## 创建 Runtime
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   preload: "idle",

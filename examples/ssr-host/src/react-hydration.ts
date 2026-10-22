@@ -1,5 +1,5 @@
 import { createElement, useState } from "react";
-import { createReactLifecycle } from "@micro-framework/adapter-react";
+import { createReactLifecycle } from "@island-chain/adapter-react";
 
 function Orders({ title }: { title: string }) {
   const [count, setCount] = useState(5);

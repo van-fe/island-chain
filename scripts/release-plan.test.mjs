@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { publicationOrder, releaseVersion, releaseRequest } from "./release-plan.mjs";
 
 const pkg = (name, dependencies = {}) => ({ manifest: {
-  name: `@micro-framework/${name}`, version: "0.0.1", dependencies,
+  name: `@island-chain/${name}`, version: "0.0.1", dependencies,
 } });
 
 test("requires exact tag, aligned versions and the approved scope", () => {
@@ -12,12 +12,15 @@ test("requires exact tag, aligned versions and the approved scope", () => {
   assert.throws(() => releaseVersion([pkg("runtime")], "0.0.1", "main"));
   assert.throws(() => releaseVersion([pkg("runtime")], "0.0.2", "v0.0.2"));
   assert.throws(() => releaseVersion([{ manifest: { name: "@other/runtime", version: "0.0.1" } }], "0.0.1", "v0.0.1"));
+  assert.throws(() => releaseVersion([{
+    manifest: { name: "@micro-framework/runtime", version: "0.0.1" },
+  }], "0.0.1", "v0.0.1"), /Unexpected scope/);
 });
 
 test("publishes shared dependencies before dependants without duplicates", () => {
   const ordered = publicationOrder([
-    pkg("runtime", { "@micro-framework/core": "workspace:*" }),
-    pkg("adapter", { "@micro-framework/core": "workspace:*", react: "^19" }),
+    pkg("runtime", { "@island-chain/core": "workspace:*" }),
+    pkg("adapter", { "@island-chain/core": "workspace:*", react: "^19" }),
     pkg("core"),
   ]);
   assert.deepEqual(ordered.map(({ manifest }) => manifest.name.split("/")[1]), ["core", "runtime", "adapter"]);
@@ -26,18 +29,18 @@ test("publishes shared dependencies before dependants without duplicates", () =>
 test("rejects missing workspaces and circular release dependencies", () => {
   assert.throws(() => publicationOrder([pkg("runtime", { missing: "workspace:*" })]));
   assert.throws(() => publicationOrder([
-    pkg("a", { "@micro-framework/b": "workspace:*" }),
-    pkg("b", { "@micro-framework/a": "workspace:*" }),
+    pkg("a", { "@island-chain/b": "workspace:*" }),
+    pkg("b", { "@island-chain/a": "workspace:*" }),
   ]));
 });
 
 test("branch dry-runs infer the current version but publication requires a matching tag", () => {
-  const packages = [{ manifest: { name: "@micro-framework/runtime", version: "0.1.0" } }];
+  const packages = [{ manifest: { name: "@island-chain/runtime", version: "0.1.0" } }];
   assert.deepEqual(releaseRequest(packages, "0.1.0", "", true), { releaseTag: "v0.1.0", distTag: "latest" });
   assert.deepEqual(releaseRequest(packages, "0.1.0", "v0.1.0"), { releaseTag: "v0.1.0", distTag: "latest" });
   assert.throws(() => releaseRequest(packages, "0.1.0", "", false), /tag is required/);
   assert.throws(() => releaseRequest(packages, "0.1.0", "v0.0.1", true), /must match/);
   assert.throws(() => releaseRequest([...packages, {
-    manifest: { name: "@micro-framework/docs", version: "0.0.1" },
+    manifest: { name: "@island-chain/docs", version: "0.0.1" },
   }], "0.1.0", "v0.1.0"), /Version mismatch/);
 });

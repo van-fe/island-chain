@@ -1,4 +1,4 @@
-import type { AppLifecycle } from "@micro-framework/contracts";
+import type { AppLifecycle } from "@island-chain/contracts";
 
 export function normalizeLifecycle(candidate: unknown): AppLifecycle {
   const lifecycle = findLifecycle(candidate);

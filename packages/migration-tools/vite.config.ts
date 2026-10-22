@@ -7,7 +7,7 @@ export default defineConfig({
     lib: { entry: "src/index.ts", formats: ["es"], fileName: () => "index.js" },
     rolldownOptions: {
       external: [
-        /^@micro-framework\//,
+        /^@island-chain\//,
         "@vue/compiler-dom",
         "@vue/compiler-sfc",
         "postcss",

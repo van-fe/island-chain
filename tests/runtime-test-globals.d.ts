@@ -2,7 +2,7 @@ export {};
 
 declare global {
   interface Window {
-    __createMicroFrameBenchmarkRuntime__?: typeof import("@micro-framework/runtime").createRuntime;
+    __createMicroFrameBenchmarkRuntime__?: typeof import("@island-chain/runtime").createRuntime;
     __microFrameRuntime__?: {
       registerApps(applications: Array<Record<string, unknown>>): void;
       prewarmApps(names?: readonly string[]): Promise<void>;

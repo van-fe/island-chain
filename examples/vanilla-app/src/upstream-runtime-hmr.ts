@@ -1,4 +1,4 @@
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 import "./upstream-runtime-hmr.css";
 
 export function mount(props: AppProps): void {

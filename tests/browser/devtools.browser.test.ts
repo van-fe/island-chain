@@ -1,4 +1,4 @@
-import type { LifecycleEvent, RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { LifecycleEvent, RuntimeErrorEvent } from "@island-chain/contracts";
 import {
   createNetworkWaterfall,
   createRuntimeTelemetry,
@@ -8,8 +8,8 @@ import {
   runtimeDevtoolsGlobal,
   type DevtoolsSubscription,
   type RuntimeDevtoolsHook,
-} from "@micro-framework/devtools";
-import { MicroRuntime } from "@micro-framework/runtime-core";
+} from "@island-chain/devtools";
+import { MicroRuntime } from "@island-chain/runtime-core";
 import { userEvent } from "vitest/browser";
 import { afterEach, describe, expect, it } from "vitest";
 

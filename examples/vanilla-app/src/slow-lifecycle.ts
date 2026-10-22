@@ -1,4 +1,4 @@
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 declare global {
   interface Window {

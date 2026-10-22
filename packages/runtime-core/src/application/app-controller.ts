@@ -6,12 +6,12 @@ import type {
   AppRegistration,
   AppStatus,
   LifecycleEvent,
-} from "@micro-framework/contracts";
-import { createDomSurface, resolveContainer, type DomSurface } from "@micro-framework/dom-surface";
-import { RealmHost } from "@micro-framework/realm-host";
-import { installBrowserResourceNamespace } from "@micro-framework/storage";
-import { StrongIsolationFrameHost } from "@micro-framework/strong-isolation";
-import { installRealmClipboardReadText } from "@micro-framework/capability-broker";
+} from "@island-chain/contracts";
+import { createDomSurface, resolveContainer, type DomSurface } from "@island-chain/dom-surface";
+import { RealmHost } from "@island-chain/realm-host";
+import { installBrowserResourceNamespace } from "@island-chain/storage";
+import { StrongIsolationFrameHost } from "@island-chain/strong-isolation";
+import { installRealmClipboardReadText } from "@island-chain/capability-broker";
 import { ManagedResourceScope } from "../infrastructure/resource-scope";
 import { createAbortError, isAbortError, runLifecycle } from "./lifecycle";
 import type { ApplicationRuntimePort } from "./runtime-port";

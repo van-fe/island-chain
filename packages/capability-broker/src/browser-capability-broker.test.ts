@@ -1,4 +1,4 @@
-import type { CapabilityName } from "@micro-framework/contracts";
+import type { CapabilityName } from "@island-chain/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { BrowserCapabilityBroker } from "./browser-capability-broker";
 

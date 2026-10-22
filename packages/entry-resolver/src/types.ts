@@ -1,4 +1,4 @@
-import type { ApplicationResourceManifest, AppRequestCredentials } from "@micro-framework/contracts";
+import type { ApplicationResourceManifest, AppRequestCredentials } from "@island-chain/contracts";
 
 export interface ResolvedResourceManifest {
   readonly url: string;

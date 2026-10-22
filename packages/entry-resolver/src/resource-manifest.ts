@@ -1,4 +1,4 @@
-import type { AppEntry, ApplicationResourceManifest, AppRequestCredentials } from "@micro-framework/contracts";
+import type { AppEntry, ApplicationResourceManifest, AppRequestCredentials } from "@island-chain/contracts";
 import type { ResolvedResourceManifest } from "./types";
 
 type ManifestReference = NonNullable<Exclude<AppEntry, string>["manifest"]>;

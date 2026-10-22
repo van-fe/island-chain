@@ -1,6 +1,6 @@
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface } from "@micro-framework/dom-surface";
-import { rewriteCssUrls } from "@micro-framework/entry-resolver";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface } from "@island-chain/dom-surface";
+import { rewriteCssUrls } from "@island-chain/entry-resolver";
 
 export const domCleanups: Array<() => void> = [];
 

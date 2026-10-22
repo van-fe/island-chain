@@ -13,10 +13,10 @@ import type {
   RuntimeServices,
   RuntimeStorage,
   SharedDependencyCatalog,
-} from "@micro-framework/contracts";
-import type { RuntimeEventHost, RuntimeServiceHost } from "@micro-framework/channel";
-import type { ResolvedBrowserResourceNamespaceOptions } from "@micro-framework/storage";
-import type { ResolvedEntryCache } from "@micro-framework/entry-resolver";
+} from "@island-chain/contracts";
+import type { RuntimeEventHost, RuntimeServiceHost } from "@island-chain/channel";
+import type { ResolvedBrowserResourceNamespaceOptions } from "@island-chain/storage";
+import type { ResolvedEntryCache } from "@island-chain/entry-resolver";
 
 export interface ApplicationRuntimePort {
   readonly bootstrapUrl?: string;

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createCorsConfigurationPlan } from "@micro-framework/deployment-diagnostics";
+import { createCorsConfigurationPlan } from "@island-chain/deployment-diagnostics";
 import { runCli, type CliIO } from "./run-cli";
 import { createApplicationTemplate } from "./templates";
 
@@ -37,7 +37,7 @@ describe("micro-frame CLI", () => {
       const template = createApplicationTemplate({ name: `orders-${framework}`, framework });
       expect(template.files["vite.config.ts"]).toContain("microApplication");
       expect(Object.keys(template.files).some((path) => path.startsWith("src/lifecycle."))).toBe(true);
-      expect(template.files["package.json"]).toContain(`@micro-framework/adapter-${framework}`);
+      expect(template.files["package.json"]).toContain(`@island-chain/adapter-${framework}`);
     }
   });
 
@@ -58,10 +58,10 @@ describe("micro-frame CLI", () => {
     const io = testIO(cwd);
     expect(await runCli(["create", "orders", "--framework", "vue", "--framework-version", "1.2.3-beta.1", "--registry", "https://registry.example.test/"], io)).toBe(0);
     const manifest = JSON.parse(await readFile(join(cwd, "orders/package.json"), "utf8"));
-    expect(manifest.dependencies["@micro-framework/runtime"]).toBe("1.2.3-beta.1");
-    expect(manifest.dependencies["@micro-framework/adapter-vue"]).toBe("1.2.3-beta.1");
-    expect(manifest.devDependencies["@micro-framework/vite-plugin"]).toBe("1.2.3-beta.1");
-    expect(await readFile(join(cwd, "orders/bunfig.toml"), "utf8")).toContain('"@micro-framework" = "https://registry.example.test/"');
+    expect(manifest.dependencies["@island-chain/runtime"]).toBe("1.2.3-beta.1");
+    expect(manifest.dependencies["@island-chain/adapter-vue"]).toBe("1.2.3-beta.1");
+    expect(manifest.devDependencies["@island-chain/vite-plugin"]).toBe("1.2.3-beta.1");
+    expect(await readFile(join(cwd, "orders/bunfig.toml"), "utf8")).toContain('"@island-chain" = "https://registry.example.test/"');
   });
 
   it.each([
@@ -82,7 +82,7 @@ describe("micro-frame CLI", () => {
 
     const exitCode = await runCli(["scan-source", "host.ts", "--write"], io);
     expect({ exitCode, errors: io.errors }).toEqual({ exitCode: 0, errors: [] });
-    expect(await readFile(file, "utf8")).toContain(`from "${"@micro-framework/compat-api"}"`);
+    expect(await readFile(file, "utf8")).toContain(`from "${"@island-chain/compat-api"}"`);
     expect(io.output.some((line) => line === "UPDATED host.ts")).toBe(true);
   });
 
@@ -100,7 +100,7 @@ import { registerMicroApps } from "qiankun";
     const exitCode = await runCli(["scan-source", "src", "--write"], io);
     const output = await readFile(file, "utf8");
     expect({ exitCode, errors: io.errors }).toEqual({ exitCode: 0, errors: [] });
-    expect(output).toContain(`from "${"@micro-framework/compat-api"}"`);
+    expect(output).toContain(`from "${"@island-chain/compat-api"}"`);
     expect(output).toContain("qiankun remains ordinary template text");
     expect(io.output).toContain("UPDATED src/App.vue");
   });

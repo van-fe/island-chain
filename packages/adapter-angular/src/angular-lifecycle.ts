@@ -1,6 +1,6 @@
 import { createComponent, provideZonelessChangeDetection, type ApplicationRef, type ComponentRef, type EnvironmentProviders, type Provider, type Type } from "@angular/core";
 import { createApplication } from "@angular/platform-browser";
-import type { AppProps, LifecycleFunction } from "@micro-framework/contracts";
+import type { AppProps, LifecycleFunction } from "@island-chain/contracts";
 
 export interface AngularLifecycleOptions<Component, Props extends object> {
   readonly component: Type<Component>;

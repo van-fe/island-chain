@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@micro-framework/webpack-plugin";
+import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@island-chain/webpack-plugin";
 export default {
   mode: "production", entry: { "micro-entry": "./.compiled/lifecycle.js" },
   experiments: { outputModule: true },

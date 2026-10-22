@@ -1,4 +1,4 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
+import type { DomSurface } from "@island-chain/dom-surface";
 
 /** Collections expose application nodes, never the surface's infrastructure nodes. */
 function collection<T extends NodeListOf<Element> | HTMLCollectionOf<Element>>(

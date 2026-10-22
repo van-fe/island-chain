@@ -1,6 +1,6 @@
 import { createApp, defineComponent, h, onMounted, type App } from 'vue';
 import { createRouter, createWebHashHistory, RouterView, type Router } from 'vue-router';
-import type { AppProps } from '@micro-framework/contracts';
+import type { AppProps } from '@island-chain/contracts';
 
 type Props = AppProps<{ route: string; redirectOnMount?: boolean }>;
 let app: App | undefined;

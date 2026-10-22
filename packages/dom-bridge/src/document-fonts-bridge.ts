@@ -1,4 +1,4 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
+import type { DomSurface } from "@island-chain/dom-surface";
 
 /** Keep the iframe's native FontFaceSet while resolving CSS faces in the visible Document. */
 export function installDocumentFonts(frameDocument: Document, surface: DomSurface): void {

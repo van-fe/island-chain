@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/webpack-plugin",
+  "name": "@island-chain/webpack-plugin",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -27,7 +27,7 @@
     "vite": "8.2.2"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/realm-host": "workspace:*"
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/realm-host": "workspace:*"
   }
 }

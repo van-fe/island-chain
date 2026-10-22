@@ -1,6 +1,6 @@
 # 迁移工具
 
-`@micro-framework/migration-tools` 是无副作用的配置与源码迁移工具。它不会访问 DOM、请求入口、创建 Runtime，
+`@island-chain/migration-tools` 是无副作用的配置与源码迁移工具。它不会访问 DOM、请求入口、创建 Runtime，
 也不会执行旧配置或待迁移源码。源码分析使用 TypeScript、Vue SFC/template 与 PostCSS 语法树。
 
 当前提供：
@@ -115,7 +115,7 @@ plugins、attrs 和 degrade 仍会阻断。
 import {
   codemodMigrationSource,
   scanMigrationSource,
-} from "@micro-framework/migration-tools";
+} from "@island-chain/migration-tools";
 
 const scan = scanMigrationSource({
   filePath: "src/host.ts",
@@ -145,7 +145,7 @@ import {
   assertMigrationReady,
   formatMigrationDiagnostics,
   planQiankunMigration,
-} from "@micro-framework/migration-tools";
+} from "@island-chain/migration-tools";
 
 const plan = planQiankunMigration(migrationInput);
 

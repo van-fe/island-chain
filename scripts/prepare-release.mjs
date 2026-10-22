@@ -18,7 +18,7 @@ const staging = await mkdtemp(resolve(tmpdir(), "micro-frame-pack-"));
 const artifacts = [];
 try {
   for (const { directory, manifest } of packages) {
-    const name = manifest.name.replace("@micro-framework/", "");
+    const name = manifest.name.replace("@island-chain/", "");
     const destination = resolve(staging, name);
     await mkdir(destination);
     await cp(resolve(directory, "dist"), resolve(destination, "dist"), { recursive: true });

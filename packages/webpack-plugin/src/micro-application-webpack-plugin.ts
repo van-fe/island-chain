@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Compiler, Chunk } from "webpack";
-import type { ApplicationResourceManifest, SharedDependencyRequirements } from "@micro-framework/contracts";
+import type { ApplicationResourceManifest, SharedDependencyRequirements } from "@island-chain/contracts";
 
 export interface MicroApplicationWebpackOptions {
   readonly name: string;

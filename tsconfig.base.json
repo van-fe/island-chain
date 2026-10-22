@@ -10,94 +10,94 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@micro-framework/adapter-react": [
+      "@island-chain/adapter-react": [
         "./packages/adapter-react/src/index.ts"
       ],
-      "@micro-framework/adapter-vanilla": [
+      "@island-chain/adapter-vanilla": [
         "./packages/adapter-vanilla/src/index.ts"
       ],
-      "@micro-framework/adapter-vue": [
+      "@island-chain/adapter-vue": [
         "./packages/adapter-vue/src/index.ts"
       ],
-      "@micro-framework/adapter-vue2": [
+      "@island-chain/adapter-vue2": [
         "./packages/adapter-vue2/src/index.ts"
       ],
-      "@micro-framework/capability-broker": [
+      "@island-chain/capability-broker": [
         "./packages/capability-broker/src/index.ts"
       ],
-      "@micro-framework/channel": [
+      "@island-chain/channel": [
         "./packages/channel/src/index.ts"
       ],
-      "@micro-framework/cli": [
+      "@island-chain/cli": [
         "./packages/cli/src/index.ts"
       ],
-      "@micro-framework/compat-api": [
+      "@island-chain/compat-api": [
         "./packages/compat-api/src/index.ts"
       ],
-      "@micro-framework/contracts": [
+      "@island-chain/contracts": [
         "./packages/contracts/src/index.ts"
       ],
-      "@micro-framework/deployment-diagnostics": [
+      "@island-chain/deployment-diagnostics": [
         "./packages/deployment-diagnostics/src/index.ts"
       ],
-      "@micro-framework/devtools": [
+      "@island-chain/devtools": [
         "./packages/devtools/src/index.ts"
       ],
-      "@micro-framework/dom-bridge": [
+      "@island-chain/dom-bridge": [
         "./packages/dom-bridge/src/index.ts"
       ],
-      "@micro-framework/dom-guard": [
+      "@island-chain/dom-guard": [
         "./packages/dom-guard/src/index.ts"
       ],
-      "@micro-framework/dom-surface": [
+      "@island-chain/dom-surface": [
         "./packages/dom-surface/src/index.ts"
       ],
-      "@micro-framework/entry-resolver": [
+      "@island-chain/entry-resolver": [
         "./packages/entry-resolver/src/index.ts"
       ],
-      "@micro-framework/migration-tools": [
+      "@island-chain/migration-tools": [
         "./packages/migration-tools/src/index.ts"
       ],
-      "@micro-framework/offline-cache": [
+      "@island-chain/offline-cache": [
         "./packages/offline-cache/src/index.ts"
       ],
-      "@micro-framework/realm-host": [
+      "@island-chain/realm-host": [
         "./packages/realm-host/src/index.ts"
       ],
-      "@micro-framework/runtime": [
+      "@island-chain/runtime": [
         "./packages/runtime/src/index.ts"
       ],
-      "@micro-framework/runtime-core": [
+      "@island-chain/runtime-core": [
         "./packages/runtime-core/src/index.ts"
       ],
-      "@micro-framework/shared-resolver": [
+      "@island-chain/shared-resolver": [
         "./packages/shared-resolver/src/index.ts"
       ],
-      "@micro-framework/server-registry": [
+      "@island-chain/server-registry": [
         "./packages/server-registry/src/index.ts"
       ],
-      "@micro-framework/ssr": [
+      "@island-chain/ssr": [
         "./packages/ssr/src/index.ts"
       ],
-      "@micro-framework/storage": [
+      "@island-chain/storage": [
         "./packages/storage/src/index.ts"
       ],
-      "@micro-framework/strong-isolation": [
+      "@island-chain/strong-isolation": [
         "./packages/strong-isolation/src/index.ts"
       ],
-      "@micro-framework/visual-bridge": [
+      "@island-chain/visual-bridge": [
         "./packages/visual-bridge/src/index.ts"
       ],
-      "@micro-framework/vite-plugin": [
+      "@island-chain/vite-plugin": [
         "./packages/vite-plugin/src/index.ts"
       ],
-      "@micro-framework/adapter-angular": [
+      "@island-chain/adapter-angular": [
         "./packages/adapter-angular/src/index.ts"
       ],
-      "@micro-framework/webpack-plugin": [
+      "@island-chain/webpack-plugin": [
         "./packages/webpack-plugin/src/index.ts"
       ],
-      "@micro-framework/document-write": [
+      "@island-chain/document-write": [
         "./packages/document-write/src/index.ts"
       ]
     },

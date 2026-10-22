@@ -1,4 +1,4 @@
-import type { CapabilityResult } from "@micro-framework/contracts";
+import type { CapabilityResult } from "@island-chain/contracts";
 import type { NotificationConstructor, PaymentRequestConstructor } from "./browser-api-types";
 import type { ResourceCapabilityName } from "./capability-ownership";
 import { failure } from "./capability-result";

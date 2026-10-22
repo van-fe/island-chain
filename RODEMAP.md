@@ -412,10 +412,10 @@ Capability Broker 必须在宿主用户事件链路中执行需要瞬时用户�
 
 ### 5.1 宿主 Runtime
 
-框架以 Runtime 实例作为公开入口。下面的包名只是路线图占位符，正式命名前不构成发布承诺：
+IslandChain 以 Runtime 实例作为公开入口，npm 包统一使用 `@island-chain/*`。下面展示规划中的 API；具体支持范围以当前实现与文档为准：
 
 ```ts
-import { createRuntime } from "@framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   routing: { mode: "history" },
@@ -489,7 +489,7 @@ import {
   prefetchApps,
   initGlobalState,
   addGlobalUncaughtErrorHandler,
-} from "@framework/runtime";
+} from "@island-chain/runtime";
 
 registerMicroApps(
   [
@@ -557,7 +557,7 @@ start({ prefetch: true, singular: false });
 | 沙箱和样式隔离选项 | B | 接受可识别配置，但底层始终升级为 Realm + Shadow 隔离 |
 | 宿主全局变量读取、DOM 越界查询和隐式原型共享 | C | 给出具体调用位置和替代 API，不伪造成功 |
 | 依赖同步共享对象身份的通信 | C | 建议改为 Store、Event 或类型化 Service |
-| `document.write/writeln` 动态 HTML 与脚本 | B | 默认禁用；显式安装 `@micro-framework/document-write` 后，应用级流式写入 ShadowRoot、iframe 原生脚本执行、后续入口脚本等待外部依赖；`open/close` 只影响应用 surface，完整原生解析器时序需专项验收 |
+| `document.write/writeln` 动态 HTML 与脚本 | B | 默认禁用；显式安装 `@island-chain/document-write` 后，应用级流式写入 ShadowRoot、iframe 原生脚本执行、后续入口脚本等待外部依赖；`open/close` 只影响应用 surface，完整原生解析器时序需专项验收 |
 
 兼容契约必须在 Chromium、Firefox、WebKit 和真实 Safari 上运行；每个兼容 API 都要覆盖正常返回、异常、取消、重复调用、快速路由切换和销毁后的行为。
 
@@ -573,7 +573,7 @@ start({ prefetch: true, singular: false });
 - 构建插件可以生成 `ResolvedAppDescriptor` 以跳过 HTML 解析、提前给出资源完整性和预加载提示，但该结构是内部格式，可以随框架版本演进。
 
 入口解析必须保留 HTML 语义中的脚本顺序、`async`、`defer`、模块脚本和 `<base>` 行为。`document.write/writeln`
-默认禁用；显式启用 `@micro-framework/document-write` 后通过应用级流式兼容桥处理普通 HTML、拆分写入和 iframe 内脚本执行，调度器等待写入的外部依赖后继续后续入口
+默认禁用；显式启用 `@island-chain/document-write` 后通过应用级流式兼容桥处理普通 HTML、拆分写入和 iframe 内脚本执行，调度器等待写入的外部依赖后继续后续入口
 脚本；`open/close` 不重建执行中的 Realm。独立子 iframe Document 保留原生能力。该桥不等价于完整原生 HTML
 解析器，不能同步阻塞当前 JavaScript 调用栈等待外部脚本；迁移扫描以 review 提示真实业务时序验收。
 

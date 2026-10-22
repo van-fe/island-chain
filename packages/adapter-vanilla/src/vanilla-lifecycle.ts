@@ -1,4 +1,4 @@
-import type { AppProps, LifecycleFunction, MaybePromise } from "@micro-framework/contracts";
+import type { AppProps, LifecycleFunction, MaybePromise } from "@island-chain/contracts";
 
 export interface VanillaLifecycle<Props extends object> {
   bootstrap?: LifecycleFunction<Props>;

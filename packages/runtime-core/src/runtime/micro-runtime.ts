@@ -16,12 +16,12 @@ import type {
   RuntimeOptions,
   SharedDependencyCatalog,
   StartOptions,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import {
   createApplicationStorage,
   resolveBrowserResourceNamespaceOptions,
   type ResolvedBrowserResourceNamespaceOptions,
-} from "@micro-framework/storage";
+} from "@island-chain/storage";
 import { evictInactiveApplications } from "../application/evict-inactive-applications";
 import { AppController } from "../application/app-controller";
 import { runControlledOperation } from "../application/controlled-operation";
@@ -29,7 +29,7 @@ import { toArray } from "../application/lifecycle";
 import { Emitter } from "../infrastructure/emitter";
 import { EventBus, ServiceRegistry } from "../infrastructure/services";
 import { LoadCircuitBreaker } from "../loading/load-circuit-breaker";
-import { ResolvedEntryCache } from "@micro-framework/entry-resolver";
+import { ResolvedEntryCache } from "@island-chain/entry-resolver";
 import { ApplicationPreloader } from "../loading/application-preloader";
 import { AutomaticPreloadCoordinator } from "../loading/automatic-preload-coordinator";
 import { matchesRoute, routePath, type RoutingMode } from "../routing/matches-route";

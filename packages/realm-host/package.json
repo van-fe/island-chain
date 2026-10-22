@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/realm-host",
+  "name": "@island-chain/realm-host",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -16,12 +16,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/dom-bridge": "workspace:*",
-    "@micro-framework/dom-guard": "workspace:*",
-    "@micro-framework/dom-surface": "workspace:*",
-    "@micro-framework/entry-resolver": "workspace:*",
-    "@micro-framework/shared-resolver": "workspace:*"
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/dom-bridge": "workspace:*",
+    "@island-chain/dom-guard": "workspace:*",
+    "@island-chain/dom-surface": "workspace:*",
+    "@island-chain/entry-resolver": "workspace:*",
+    "@island-chain/shared-resolver": "workspace:*"
   },
   "devDependencies": { "typescript": "6.0.3", "vite": "8.2.2" }
 }

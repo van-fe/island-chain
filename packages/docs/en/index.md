@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: Micro Framework
+  name: IslandChain
   text: Micro-frontends with real Realm isolation
   tagline: Each instance executes JavaScript in its own iframe Realm and renders DOM and CSS inside its own ShadowRoot. Keep familiar web development practices while containing accidental global pollution in trusted internal applications.
   actions:
@@ -34,7 +34,7 @@ features:
 
 ## Design boundary
 
-Micro Framework isolates **accidental pollution from trusted internal applications**. Same-origin iframes can deliberately access `parent`, `top`, or host nodes, so this is not a security container for unknown malicious code. Use a visible sandbox iframe on a different origin and a serialized messaging protocol for untrusted code.
+IslandChain isolates **accidental pollution from trusted internal applications**. Same-origin iframes can deliberately access `parent`, `top`, or host nodes, so this is not a security container for unknown malicious code. Use a visible sandbox iframe on a different origin and a serialized messaging protocol for untrusted code.
 
 ## Current milestone
 

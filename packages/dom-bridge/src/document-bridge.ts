@@ -5,9 +5,9 @@ import type {
   DocumentWriteContext,
   DocumentWriteController,
   DocumentWriteInstaller,
-} from "@micro-framework/contracts";
-import type { DomSurface } from "@micro-framework/dom-surface";
-import { installVisualBridge } from "@micro-framework/visual-bridge";
+} from "@island-chain/contracts";
+import type { DomSurface } from "@island-chain/dom-surface";
+import { installVisualBridge } from "@island-chain/visual-bridge";
 import { installCrossRealmInstanceCompatibility } from "./cross-realm-instance-compatibility";
 import { installDocumentBridgePlugins } from "./document-bridge-plugins";
 import { installUnbridgedDocumentApiDiagnostics } from "./unbridged-document-api-diagnostics";

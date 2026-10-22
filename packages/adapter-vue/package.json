@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/adapter-vue",
+  "name": "@island-chain/adapter-vue",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -26,6 +26,6 @@
     "vue": "3.5.42"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*"
+    "@island-chain/contracts": "workspace:*"
   }
 }

@@ -3,7 +3,7 @@ import type {
   CapabilityName,
   CapabilityResult,
   RuntimeCapabilities,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import {
   blockedPolicyFeatures,
   defaultAllowedCapabilities,

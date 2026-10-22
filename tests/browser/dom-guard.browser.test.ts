@@ -1,7 +1,7 @@
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { installDomGuard } from "@micro-framework/dom-guard";
-import { createDomSurface } from "@micro-framework/dom-surface";
-import type { DomGuardDiagnostic } from "@micro-framework/contracts";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { installDomGuard } from "@island-chain/dom-guard";
+import { createDomSurface } from "@island-chain/dom-surface";
+import type { DomGuardDiagnostic } from "@island-chain/contracts";
 import { afterEach, describe, expect, it } from "vitest";
 
 const containers = new Set<HTMLElement>();

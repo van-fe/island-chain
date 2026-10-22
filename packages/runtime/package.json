@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/runtime",
+  "name": "@island-chain/runtime",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -20,9 +20,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/compat-api": "workspace:*",
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/runtime-core": "workspace:*"
+    "@island-chain/compat-api": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/runtime-core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "6.0.3",

@@ -4,7 +4,7 @@ import {
   registerMicroApps,
   runAfterFirstMounted,
   start,
-} from "@micro-framework/runtime";
+} from "@island-chain/runtime";
 
 const status = document.querySelector<HTMLElement>("#compat-status")!;
 const stateStatus = document.querySelector<HTMLElement>("#compat-state")!;

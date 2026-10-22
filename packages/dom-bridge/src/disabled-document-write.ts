@@ -1,4 +1,4 @@
-import type { DocumentWriteController } from "@micro-framework/contracts";
+import type { DocumentWriteController } from "@island-chain/contracts";
 
 /** Keep the execution document intact when streaming compatibility was not installed. */
 export function installDisabledDocumentWrite(
@@ -7,7 +7,7 @@ export function installDisabledDocumentWrite(
   applicationName: string,
 ): DocumentWriteController {
   const nativeOpen = doc.open;
-  const packageName = "@micro-framework/document-write";
+  const packageName = "@island-chain/document-write";
   const reported = new Set<string>();
   const restores: Array<() => void> = [];
   let destroyed = false;
@@ -16,7 +16,7 @@ export function installDisabledDocumentWrite(
     reported.add(method);
     const hostConsole = Reflect.get(hostWindow, "console") as Console;
     hostConsole.warn(
-      `[micro-framework:${applicationName}] document.${method}() was blocked: document.write compatibility is disabled. `
+      `[island-chain:${applicationName}] document.${method}() was blocked: document.write compatibility is disabled. `
       + `Install ${packageName}, import { installDocumentWrite } from "${packageName}", `
       + "and enable createRuntime({ documentBridge: { documentWrite: installDocumentWrite } }) before loading the application.",
     );

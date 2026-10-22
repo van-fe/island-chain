@@ -75,16 +75,16 @@ filter 时，通过原生 manual popover 进入 top layer，使其坐标与可�
 
 ## `document.write` 兼容
 
-**默认不启用。** `parse5` 和流式写入实现位于独立可选包 `@micro-framework/document-write`，
+**默认不启用。** `parse5` 和流式写入实现位于独立可选包 `@island-chain/document-write`，
 默认 Runtime 不导入或自动下载该包。需要旧 SDK 的这项能力时，由宿主安装与 Runtime 同版本的包并显式配置：
 
 ```bash
-npm install @micro-framework/document-write
+npm install @island-chain/document-write
 ```
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { installDocumentWrite } from "@micro-framework/document-write";
+import { createRuntime } from "@island-chain/runtime";
+import { installDocumentWrite } from "@island-chain/document-write";
 
 const runtime = createRuntime({
   documentBridge: {
@@ -96,7 +96,7 @@ const runtime = createRuntime({
 
 配置以 Runtime 为单位，必须在加载应用前传入。直接使用 `RealmHost` 或 `installDocumentBridge` 时，
 在它们的 options 中传入 `documentWrite: installDocumentWrite`。
-如需延迟下载，可先 `await import("@micro-framework/document-write")`，再创建配置好的 Runtime；
+如需延迟下载，可先 `await import("@island-chain/document-write")`，再创建配置好的 Runtime；
 不要等第一次 `document.write` 调用时才加载，因为这项 API 必须同步处理写入。
 
 未启用时，应用主 Document 实际调用 `write`／`writeln` 会被阻止并由宿主控制台输出警告，
@@ -140,7 +140,7 @@ HTML Entry 模板已经预先解析，因此写入未闭合标签不能包裹后
 应用 JavaScript 仍由真实 iframe Realm 原生执行。
 
 ```ts
-import { createRuntime, type DocumentBridgePlugin } from "@micro-framework/runtime";
+import { createRuntime, type DocumentBridgePlugin } from "@island-chain/runtime";
 
 const legacyWidgetBridge = {
   name: "legacy-widget-root",

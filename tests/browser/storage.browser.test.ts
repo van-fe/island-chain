@@ -1,4 +1,4 @@
-import { IndexedDbStorage } from "@micro-framework/storage";
+import { IndexedDbStorage } from "@island-chain/storage";
 import { afterEach, describe, expect, it } from "vitest";
 
 const databases = new Set<string>();

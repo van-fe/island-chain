@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-compatibility-host",
+  "name": "@island-chain/example-compatibility-host",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -10,10 +10,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/runtime": "workspace:*"
+    "@island-chain/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@micro-framework/vite-plugin": "workspace:*",
+    "@island-chain/vite-plugin": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.2.2"
   }

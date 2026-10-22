@@ -1,5 +1,5 @@
-import { createReactLifecycle } from "@micro-framework/adapter-react";
-import type { AppProps } from "@micro-framework/runtime";
+import { createReactLifecycle } from "@island-chain/adapter-react";
+import type { AppProps } from "@island-chain/runtime";
 import { App } from "./App";
 import "antd/dist/reset.css";
 import "./app.css";

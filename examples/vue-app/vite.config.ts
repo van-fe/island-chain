@@ -12,7 +12,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["@micro-framework/adapter-vue", "@micro-framework/runtime"],
+    exclude: ["@island-chain/adapter-vue", "@island-chain/runtime"],
   },
   server: {
     host: "127.0.0.1",

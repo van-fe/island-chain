@@ -1,4 +1,4 @@
-import { createVanillaLifecycle } from "@micro-framework/adapter-vanilla";
+import { createVanillaLifecycle } from "@island-chain/adapter-vanilla";
 import { createVanillaView, type Locale, type VanillaView } from "./view";
 
 interface BusinessProps {

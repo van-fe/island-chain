@@ -1,6 +1,8 @@
 # Release readiness and external acceptance
 
-Packages use the `@micro-framework` scope. Internal tarball preparation, GitHub Pages deployment, and npm publication workflows exist. Documentation is live; npm packages have not been formally published and the Runtime size gate still blocks release.
+IslandChain packages use the `@island-chain` scope. Internal tarball preparation, GitHub Pages deployment, and npm publication workflows exist. Documentation is live; npm packages have not been formally published and the Runtime size gate still blocks release.
+The package rename does not migrate the GitHub repository: release metadata, Trusted Publisher configuration, and existing documentation URLs still refer to `van-fe/micro-framework`.
+The `@island-chain/cli` package retains its existing `micro-frame` executable for script compatibility.
 
 ## Automatic documentation deployment
 
@@ -14,8 +16,8 @@ See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-sta
 
 npm.yml publishes library packages after a GitHub Release is published, or runs manually with dry-run enabled by default. Leave the tag empty to validate the selected branch at its current version; actual publication requires an existing matching version tag. Root, documentation, and examples are never published. Public scoped staging packages omit private; source workspaces retain it. Ordinary pushes deploy docs only.
 
-1. Obtain publishing rights for the scope. The repository uses MIT and includes LICENSE; confirm release metadata/version policy.
-2. Configure the GitHub npm environment. A CI-capable granular NPM_TOKEN can bootstrap first publication. For existing packages, configure Trusted Publisher with owner van-fe, repository micro-framework, workflow npm.yml, and environment npm; then OIDC can replace the token. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+1. Create or join the `island-chain` npm organization and confirm that the publishing account has permission to publish `@island-chain/*`. Renaming repository packages does not register a scope or grant access. The repository uses MIT and includes LICENSE; confirm release metadata/version policy.
+2. For a local first publication, use `npm login --auth-type=web --registry=https://registry.npmjs.org/` to complete browser login and 2FA, then check the account with `npm whoami --registry=https://registry.npmjs.org/`. No token needs to be sent through chat. For GitHub CI, configure the `npm` environment. A first-publication `NPM_TOKEN` must have package/scope Read and write (publish and stage) permission with direct publication allowed and satisfy npm's 2FA policy. Organization management access alone and stage-only tokens cannot run the current `npm publish` workflow. Token-based direct publishing is being deprecated; prefer Trusted Publisher migration. See [npm access tokens](https://docs.npmjs.com/about-access-tokens/). For existing packages, configure Trusted Publisher with owner `van-fe`, repository `micro-framework`, workflow `npm.yml`, environment `npm`, and permission to publish directly; then OIDC can replace the token. OIDC requires npm CLI 11.5.1+ and Node 22.14.0+; the workflow uses Node 24. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 3. Align all workspace/root versions and the Bun lockfile, commit, and create a matching tag such as v0.1.0.
 4. Run the publication workflow in dry-run mode first, then publish the release or explicitly disable dry-run.
 
@@ -25,8 +27,9 @@ The prepare job checks and packs without publishing credentials. Only the publis
 
 ```bash
 # Local packaging and dry-run only; no publication. The size gate still applies.
-bun run release:prepare:npm
-RELEASE_TAG=v0.1.0 npm_config_offline=true node scripts/publish-npm.mjs --dry-run
+bun run release:prepare:npm &&
+  RELEASE_TAG=v0.1.0 npm_config_offline=true npm_config_userconfig=/dev/null \
+  npm_config_cache="$PWD/.artifacts/npm-cache" node scripts/publish-npm.mjs --dry-run
 ```
 
 ## Local and CI checks
@@ -51,7 +54,9 @@ check:artifacts checks exports, declarations/maps, and executable JS sourcemaps.
 
 These are regression budgets, not performance promises. Changes require evidence and reasons, not simply raising limits to pass.
 
-Default Runtime excludes document-write and parse5, enforced through the actual module graph. The recorded split measured Core 9,144 B, Runtime 60,383 B, bootstrap 304 B, and optional document-write 53,243 B. Runtime fell roughly 46% from 112,016 B but still exceeds 50,000 B. Optional gzip cannot simply be added to another bundle to infer combined compression. Historical passing batches do not override this failure.
+Default Runtime excludes document-write and parse5, enforced through the actual module graph. The historical split measured Core 9,144 B, Runtime 60,383 B, and bootstrap 304 B; Runtime fell roughly 46% from 112,016 B. The current IslandChain rename measures **Core 9,145 B, Runtime 60,386 B, bootstrap 304 B, and optional document-write 53,243 B**. Runtime still exceeds 50,000 B. Optional gzip cannot simply be added to another bundle to infer combined compression. Historical passing batches do not override this failure.
+
+The rename passed strict types, all-workspace builds, 192 Node unit tests, 507 three-engine Browser Mode tests, and 8 release-script tests. Diagnostic packaging validated all 30 `@island-chain/*@0.1.0` tarballs: manifests, exact internal dependency versions, exports, declarations/maps, executable JS maps, LICENSE, IslandChain README, and actual GitHub metadata. Neither source nor sourcemap content retains the previous scope. Four CLI framework consumers passed isolated installation, types, and builds. All 30 packages passed npm dry-run with offline mode, an empty user configuration, and a repository-local cache, without publication credentials or registry mutation. Diagnostic packaging does not make the normal `release:prepare:npm` gate pass; the Runtime budget still blocks it. See root `UPDATES.md` for the current full application E2E result.
 
 ```bash
 bun run release:prepare

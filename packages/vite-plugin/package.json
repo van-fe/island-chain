@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/vite-plugin",
+  "name": "@island-chain/vite-plugin",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -18,10 +18,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/offline-cache": "workspace:*",
-    "@micro-framework/realm-host": "workspace:*",
+    "@island-chain/offline-cache": "workspace:*",
+    "@island-chain/realm-host": "workspace:*",
     "semver": "7.8.5",
-    "@micro-framework/contracts": "workspace:*"
+    "@island-chain/contracts": "workspace:*"
   },
   "peerDependencies": {
     "vite": "^8.2.2"

@@ -1,5 +1,5 @@
 import Vue from "vue";
-import { createVue2Lifecycle } from "@micro-framework/adapter-vue2";
+import { createVue2Lifecycle } from "@island-chain/adapter-vue2";
 
 const warnings: string[] = [];
 let root: HTMLElement | undefined;

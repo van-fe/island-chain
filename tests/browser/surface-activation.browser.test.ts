@@ -1,4 +1,4 @@
-import { createDomSurface } from "@micro-framework/dom-surface";
+import { createDomSurface } from "@island-chain/dom-surface";
 import { expect, it } from "vitest";
 
 it("normalizes SVG styles using SVG native accessors and preserves media updates", () => {

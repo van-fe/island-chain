@@ -1,4 +1,4 @@
-import { createVanillaLifecycle } from "@micro-framework/adapter-vanilla";
+import { createVanillaLifecycle } from "@island-chain/adapter-vanilla";
 import { BarChart } from "echarts/charts";
 import { GridComponent, TooltipComponent } from "echarts/components";
 import * as echarts from "echarts/core";

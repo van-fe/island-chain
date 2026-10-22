@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/dom-bridge",
+  "name": "@island-chain/dom-bridge",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -13,9 +13,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/dom-surface": "workspace:*",
-    "@micro-framework/visual-bridge": "workspace:*"
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/dom-surface": "workspace:*",
+    "@island-chain/visual-bridge": "workspace:*"
   },
   "devDependencies": { "typescript": "6.0.3", "vite": "8.2.2" }
 }

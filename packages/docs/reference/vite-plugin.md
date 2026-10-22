@@ -1,11 +1,11 @@
 # Vite 插件
 
-`@micro-framework/vite-plugin` 同时处理宿主 Realm bootstrap 产物和微应用资源描述。
+`@island-chain/vite-plugin` 同时处理宿主 Realm bootstrap 产物和微应用资源描述。
 
 ## 宿主配置
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -28,7 +28,7 @@ export default defineConfig({
 离线启动还需缓存此文档，见 [宿主统一离线缓存](/reference/offline-cache)。
 
 `offlineCache: true` 会额外在构建根目录输出 `micro-frame-offline-worker.js`，由宿主通过
-`@micro-framework/offline-cache` 注册和管理。可以用 `offlineCache.workerFile` 改名，或用
+`@island-chain/offline-cache` 注册和管理。可以用 `offlineCache.workerFile` 改名，或用
 `offlineCache.workerModule` 替换 Worker 入口；自定义文件名时必须把同一 URL 传给缓存管理器。完整用法见
 [宿主统一离线缓存](/reference/offline-cache)。
 
@@ -40,7 +40,7 @@ export default defineConfig({
 ## 配置
 
 ```ts
-import { microApplication } from "@micro-framework/vite-plugin";
+import { microApplication } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({

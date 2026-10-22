@@ -5,7 +5,7 @@ export function releaseVersion(packages, version, tag) {
   assert.equal(tag, `v${version}`, "Release tag must match root package.json version");
   for (const { manifest } of packages) {
     assert.equal(manifest.version, version, `Version mismatch: ${manifest.name}`);
-    assert.ok(manifest.name.startsWith("@micro-framework/"), `Unexpected scope: ${manifest.name}`);
+    assert.ok(manifest.name.startsWith("@island-chain/"), `Unexpected scope: ${manifest.name}`);
   }
   return version.includes("-") ? "next" : "latest";
 }

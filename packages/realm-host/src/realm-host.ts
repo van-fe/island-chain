@@ -7,20 +7,20 @@ import type {
   MaybePromise,
   SharedDependencyCatalog,
   SharedDependencyRequirements,
-} from "@micro-framework/contracts";
-import { installDocumentBridge, type BridgeInstallation } from "@micro-framework/dom-bridge";
+} from "@island-chain/contracts";
+import { installDocumentBridge, type BridgeInstallation } from "@island-chain/dom-bridge";
 import {
   installDomGuard,
   type DomGuardInstallation,
   type DomGuardOptions,
-} from "@micro-framework/dom-guard";
-import type { DomSurface } from "@micro-framework/dom-surface";
+} from "@island-chain/dom-guard";
+import type { DomSurface } from "@island-chain/dom-surface";
 import {
   resolveEntry,
   rewriteCssUrls,
   rewriteTemplateAssets,
   type ResolvedEntryCache,
-} from "@micro-framework/entry-resolver";
+} from "@island-chain/entry-resolver";
 import { loadHtmlEntry } from "./html-entry-loader";
 import { loadLifecycleModule, loadRealmModule, type RealmWindow } from "./module-loader";
 import { createRealmLoadingPlan, installRealmLoadingPlan } from "./realm-loading-plan";

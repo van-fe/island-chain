@@ -165,7 +165,7 @@ test("executes the application in an isolated iframe Realm and renders into Shad
   expect(result.realmCount).toBe(4);
   expect(result.importMap).toEqual({
     imports: {
-      "@micro-framework/demo-shared": "http://127.0.0.1:5174/src/shared-marker.ts",
+      "@island-chain/demo-shared": "http://127.0.0.1:5174/src/shared-marker.ts",
     },
   });
   expect(result.modulePreloads).toContain("http://127.0.0.1:5174/src/shared-marker.ts");
@@ -199,7 +199,7 @@ test("keeps document.write optional and warns without loading its package", asyn
   expect(result).toEqual({ written: false, sameDocument: true, sameRoot: true });
   const writeWarnings = warnings.filter((message) => message.includes("document.write() was blocked"));
   expect(writeWarnings).toHaveLength(1);
-  expect(writeWarnings[0]).toContain("@micro-framework/document-write");
+  expect(writeWarnings[0]).toContain("@island-chain/document-write");
   expect(writeWarnings[0]).toContain("documentWrite: installDocumentWrite");
   expect(requests.filter((url) => url.includes("document-write") || url.includes("parse5"))).toEqual([]);
 });

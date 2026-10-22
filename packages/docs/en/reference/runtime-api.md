@@ -5,7 +5,7 @@
 Creates an independent Runtime instance.
 
 ```ts
-import { createRuntime, type DocumentBridgePlugin } from "@micro-framework/runtime";
+import { createRuntime, type DocumentBridgePlugin } from "@island-chain/runtime";
 
 const legacyWidgetBridge = {
   name: "legacy-widget-root",

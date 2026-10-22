@@ -5,7 +5,7 @@
 创建独立 Runtime 实例。
 
 ```ts
-import { createRuntime, type DocumentBridgePlugin } from "@micro-framework/runtime";
+import { createRuntime, type DocumentBridgePlugin } from "@island-chain/runtime";
 
 const legacyWidgetBridge = {
   name: "legacy-widget-root",
@@ -84,7 +84,7 @@ const runtime = createRuntime({
 | `storage.databaseName` | `string` | 持久化数据库名称，默认 `micro-frame-runtime` |
 | `storage.compatibility` | `boolean \| BrowserResourceNamespaceOptions` | iframe 内同源资源命名空间；见下方默认值与兼容桥说明 |
 | `documentBridge.plugins` | `readonly DocumentBridgePlugin[]` | 在应用 Entry 导入前同步安装的具名 Document Bridge 扩展；随 Realm 清理 |
-| `documentBridge.documentWrite` | `DocumentWriteInstaller` | 默认省略；显式传入 `@micro-framework/document-write` 的 `installDocumentWrite` 启用流式写入，见 [安装说明](/reference/document-bridge#document-write-兼容) |
+| `documentBridge.documentWrite` | `DocumentWriteInstaller` | 默认省略；显式传入 `@island-chain/document-write` 的 `installDocumentWrite` 启用流式写入，见 [安装说明](/reference/document-bridge#document-write-兼容) |
 | `diagnostics.domGuard` | `boolean` | 开发期宿主 Window 访问与 DOM 逃逸诊断，默认 `false` |
 | `diagnostics.onDiagnostic` | `(diagnostic) => void` | 接收结构化 DOM Guard 诊断 |
 | `diagnostics.documentBridge` | `boolean` | 开发期报告仍落到隐藏 iframe Document 的已知接口，默认 `false` |

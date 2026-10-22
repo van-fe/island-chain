@@ -1,7 +1,7 @@
-import { installDocumentWrite } from "@micro-framework/document-write";
-import type { AppLifecycle } from "@micro-framework/contracts";
-import { createDomSurface, type DomSurface } from "@micro-framework/dom-surface";
-import { RealmHost } from "@micro-framework/realm-host";
+import { installDocumentWrite } from "@island-chain/document-write";
+import type { AppLifecycle } from "@island-chain/contracts";
+import { createDomSurface, type DomSurface } from "@island-chain/dom-surface";
+import { RealmHost } from "@island-chain/realm-host";
 import { afterEach, describe, expect, it } from "vitest";
 
 interface ComplexEntryWindow extends Window {

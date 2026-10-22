@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-vanilla",
+  "name": "@island-chain/example-vanilla",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -11,11 +11,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/adapter-vanilla": "workspace:*",
-    "@micro-framework/strong-isolation": "workspace:*"
+    "@island-chain/adapter-vanilla": "workspace:*",
+    "@island-chain/strong-isolation": "workspace:*"
   },
   "devDependencies": {
-    "@micro-framework/vite-plugin": "workspace:*",
+    "@island-chain/vite-plugin": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.2.2"
   }

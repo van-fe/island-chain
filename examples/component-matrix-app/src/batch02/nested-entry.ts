@@ -1,4 +1,4 @@
-import { createRuntime, type AppProps, type MicroRuntime } from "@micro-framework/runtime";
+import { createRuntime, type AppProps, type MicroRuntime } from "@island-chain/runtime";
 import type { Scenario } from "./lifecycle";
 import "./style.css";
 

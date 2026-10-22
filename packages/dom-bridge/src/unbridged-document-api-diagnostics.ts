@@ -1,4 +1,4 @@
-import type { DocumentBridgeDiagnostic } from "@micro-framework/contracts";
+import type { DocumentBridgeDiagnostic } from "@island-chain/contracts";
 
 const METHOD_MESSAGES = new Map<PropertyKey, string>([
   ["caretPositionFromPoint", "Caret hit testing still targets the hidden iframe Document."],

@@ -1,4 +1,4 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
+import type { DomSurface } from "@island-chain/dom-surface";
 
 /** Keep same-document application links out of the visible nodes' host Document. */
 export function installAnchorNavigation(frameWindow: Window, surface: DomSurface): () => void {

@@ -49,7 +49,7 @@ The embedded page runs the actual host and all four applications, not a screensh
 ```
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   concurrency: "multiple",
@@ -80,7 +80,7 @@ await runtime.start();
 ## Minimal application
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 interface OrdersProps {
   title: string;

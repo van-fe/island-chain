@@ -22,13 +22,13 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "bun run --filter @micro-framework/example-vanilla preview --host 127.0.0.1 --port 4374 --strictPort",
+      command: "bun run --filter @island-chain/example-vanilla preview --host 127.0.0.1 --port 4374 --strictPort",
       port: 4374,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-host preview --host 127.0.0.1 --port 4373 --strictPort",
+      command: "bun run --filter @island-chain/example-host preview --host 127.0.0.1 --port 4373 --strictPort",
       port: 4373,
       reuseExistingServer: false,
       timeout: 120_000,
@@ -40,19 +40,19 @@ export default defineConfig({
       timeout: 30_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-react preview --host 127.0.0.1 --port 4376 --strictPort",
+      command: "bun run --filter @island-chain/example-react preview --host 127.0.0.1 --port 4376 --strictPort",
       port: 4376,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-vue preview --host 127.0.0.1 --port 4377 --strictPort",
+      command: "bun run --filter @island-chain/example-vue preview --host 127.0.0.1 --port 4377 --strictPort",
       port: 4377,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: "bun run --filter @micro-framework/example-vue2 preview --host 127.0.0.1 --port 4378 --strictPort",
+      command: "bun run --filter @island-chain/example-vue2 preview --host 127.0.0.1 --port 4378 --strictPort",
       port: 4378,
       reuseExistingServer: false,
       timeout: 120_000,

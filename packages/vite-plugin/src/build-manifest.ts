@@ -1,7 +1,7 @@
 import type {
   ApplicationResourceManifest,
   SharedDependencyRequirements,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import { createHash, sign } from "node:crypto";
 
 export interface BuildChunkInput {

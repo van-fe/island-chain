@@ -1,6 +1,6 @@
 # 服务端应用注册与动态 Import Map
 
-`@micro-framework/server-registry` 让服务端决定当前页面可用的应用、共享依赖目录和原生 Import Map，再把可验证的
+`@island-chain/server-registry` 让服务端决定当前页面可用的应用、共享依赖目录和原生 Import Map，再把可验证的
 JSON bootstrap 写入 HTML。客户端读取后仍调用同一个 Runtime API，不引入第二套状态机。
 
 ## 服务端注册
@@ -9,7 +9,7 @@ JSON bootstrap 写入 HTML。客户端读取后仍调用同一个 Runtime API，
 import {
   ServerApplicationRegistry,
   renderServerRegistryScripts,
-} from "@micro-framework/server-registry";
+} from "@island-chain/server-registry";
 
 const registry = new ServerApplicationRegistry();
 registry.register([{
@@ -46,11 +46,11 @@ const scripts = renderServerRegistryScripts(bootstrap, {
 ## 客户端读取
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 import {
   readServerRuntimeBootstrap,
   registerServerApplications,
-} from "@micro-framework/server-registry";
+} from "@island-chain/server-registry";
 
 const bootstrap = readServerRuntimeBootstrap(document);
 const runtime = createRuntime({

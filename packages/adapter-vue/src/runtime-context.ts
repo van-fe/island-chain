@@ -1,4 +1,4 @@
-import type { RuntimeContext } from "@micro-framework/contracts";
+import type { RuntimeContext } from "@island-chain/contracts";
 import { inject, type InjectionKey } from "vue";
 
 export const microRuntimeContextKey: InjectionKey<Readonly<RuntimeContext>> =

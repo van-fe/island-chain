@@ -1,12 +1,12 @@
 # 部署诊断与浏览器报告
 
-`@micro-framework/deployment-diagnostics` 在发布前主动检查部署资源，并在真实页面汇总浏览器策略报告。它是独立工具包，
+`@island-chain/deployment-diagnostics` 在发布前主动检查部署资源，并在真实页面汇总浏览器策略报告。它是独立工具包，
 不改变 Runtime 状态机、iframe Realm 或 Shadow DOM 边界。
 
 ## 发布前扫描
 
 ```ts
-import { scanDeployment } from "@micro-framework/deployment-diagnostics";
+import { scanDeployment } from "@island-chain/deployment-diagnostics";
 
 const result = await scanDeployment({
   hostUrl: "https://shell.example.com/",
@@ -46,7 +46,7 @@ if (!result.ok) {
 ## CORS 配置助手
 
 ```ts
-import { createCorsConfigurationPlan } from "@micro-framework/deployment-diagnostics";
+import { createCorsConfigurationPlan } from "@island-chain/deployment-diagnostics";
 
 const cors = createCorsConfigurationPlan({
   hostOrigins: [
@@ -71,7 +71,7 @@ Nginx `map`/`add_header` 片段，以及预检、错误响应、304 和共享缓
 ## 页面策略报告
 
 ```ts
-import { installBrowserReportCollector } from "@micro-framework/deployment-diagnostics";
+import { installBrowserReportCollector } from "@island-chain/deployment-diagnostics";
 
 const collector = installBrowserReportCollector(window, {
   maxReports: 200,

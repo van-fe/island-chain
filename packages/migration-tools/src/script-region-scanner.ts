@@ -103,7 +103,7 @@ export function scanScriptRegion(region: SourceRegion, addRange: AddRange, detec
             "SRC_DOCUMENT_WRITE",
             "review",
             "document.write/writeln 默认禁用；显式启用可选兼容包后，DOM 写入当前 ShadowRoot，脚本在 iframe Realm 执行。",
-            "安装 @micro-framework/document-write 并配置 documentBridge.documentWrite: installDocumentWrite；验证脚本顺序与完整文档行为，独立子 iframe 保留原生 Document。",
+            "安装 @island-chain/document-write 并配置 documentBridge.documentWrite: installDocumentWrite；验证脚本顺序与完整文档行为，独立子 iframe 保留原生 Document。",
           );
         } else if (path === "navigator.serviceWorker.register") {
           add(

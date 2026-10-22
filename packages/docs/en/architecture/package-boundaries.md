@@ -93,4 +93,4 @@ bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
 
 ## Optional document.write compatibility
 
-`@micro-framework/document-write` depends only on `contracts` and `parse5`, injected through the `DocumentWriteInstaller` port. `dom-bridge`, `realm-host`, and `runtime-core` reference only the contract and do not import the optional implementation by default. Bridge callbacks supply request credentials and DOM tracking without upward Runtime dependencies.
+`@island-chain/document-write` depends only on `contracts` and `parse5`, injected through the `DocumentWriteInstaller` port. `dom-bridge`, `realm-host`, and `runtime-core` reference only the contract and do not import the optional implementation by default. Bridge callbacks supply request credentials and DOM tracking without upward Runtime dependencies.

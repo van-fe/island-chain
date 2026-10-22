@@ -1,5 +1,5 @@
-import type { AppPreloadTarget, RuntimeErrorEvent } from "@micro-framework/contracts";
-import { prefetchEntryResources } from "@micro-framework/entry-resolver";
+import type { AppPreloadTarget, RuntimeErrorEvent } from "@island-chain/contracts";
+import { prefetchEntryResources } from "@island-chain/entry-resolver";
 
 interface ActivePreload {
   controller: AbortController;

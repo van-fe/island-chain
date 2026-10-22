@@ -52,7 +52,7 @@ WebKit 等浏览器在 ShadowRoot 内对 fixed 后代计算不一致的问题。
 - `requestAnimationFrame`、idle 调度、宿主视口尺寸、可见性、样式查询、媒体查询和基础 Observer；
 - 常用 DOM、Event、CSSOM 构造器的双 Realm `instanceof` 品牌兼容。
 
-显式启用 `@micro-framework/document-write` 后，`document.write()` 与 `document.writeln()` 通过应用级流式兼容桥写入当前 ShadowRoot，脚本仍在 iframe 执行；
+显式启用 `@island-chain/document-write` 后，`document.write()` 与 `document.writeln()` 通过应用级流式兼容桥写入当前 ShadowRoot，脚本仍在 iframe 执行；
 `open/close` 管理应用写入流，独立子 iframe Document 保留原生能力。完整 HTML 解析器时序不在等价承诺内。
 长尾组件需要的 Document 接口通过具名同步插件扩展，开发模式可对仍落到隐藏 iframe 的接口去重诊断；
 完整协议见 [Document Bridge 与扩展插件](/reference/document-bridge)。

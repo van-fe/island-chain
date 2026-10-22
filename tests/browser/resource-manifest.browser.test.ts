@@ -1,8 +1,8 @@
-import type { ApplicationResourceManifest } from "@micro-framework/contracts";
+import type { ApplicationResourceManifest } from "@island-chain/contracts";
 import {
   prefetchManifestResources,
   resolveResourceManifest,
-} from "@micro-framework/entry-resolver";
+} from "@island-chain/entry-resolver";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 function base64(bytes: ArrayBuffer): string {

@@ -1,4 +1,4 @@
-import type { AppLifecycle, AppProps } from "@micro-framework/contracts";
+import type { AppLifecycle, AppProps } from "@island-chain/contracts";
 import { createElement, useLayoutEffect, type ReactNode } from "react";
 import { createRoot, hydrateRoot, type Root, type RootOptions, type HydrationOptions } from "react-dom/client";
 

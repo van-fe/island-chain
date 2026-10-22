@@ -1,4 +1,4 @@
-import type { ApplicationResourceManifest } from "@micro-framework/contracts";
+import type { ApplicationResourceManifest } from "@island-chain/contracts";
 import { describe, expect, it } from "vitest";
 import { createSharedDependencyConflictReport } from "./shared-conflict-report";
 

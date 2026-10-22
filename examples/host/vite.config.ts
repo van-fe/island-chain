@@ -1,4 +1,4 @@
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 import { upstreamBatch02EntryFixture } from "../../tests/browser/server/upstream-batch02-entry-fixture";
 import { upstreamBatch03EntryFixture } from "../../tests/browser/server/upstream-batch03-entry-fixture";
@@ -26,14 +26,14 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: [
-      "@micro-framework/runtime",
-      "@micro-framework/runtime-core",
-      "@micro-framework/compat-api",
-      "@micro-framework/contracts",
-      "@micro-framework/dom-surface",
-      "@micro-framework/dom-bridge",
-      "@micro-framework/entry-resolver",
-      "@micro-framework/realm-host",
+      "@island-chain/runtime",
+      "@island-chain/runtime-core",
+      "@island-chain/compat-api",
+      "@island-chain/contracts",
+      "@island-chain/dom-surface",
+      "@island-chain/dom-bridge",
+      "@island-chain/entry-resolver",
+      "@island-chain/realm-host",
     ],
   },
   server: {

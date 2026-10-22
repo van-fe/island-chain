@@ -5,7 +5,7 @@
 原生 ESM 入口直接导出生命周期，不要求调用专属注册函数：
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 interface BusinessProps {
   title: string;
@@ -131,7 +131,7 @@ ESM 入口在 iframe 内通过原生 `import()` 加载，静态 import 和动态
 CSS `url()`/`image-set()` 中的相对资源会根据入口地址转换；data URL、绝对 URL 和片段引用保持原值。
 
 Entry Resolver 保留 classic blocking/async/defer、module 默认 defer、`nomodule` 和数据脚本语义。多个外部 module
-由 iframe bootstrap 依次原生 `import()`，模块导出可参与生命周期发现。`document.write/writeln` 默认禁用，需显式安装 `@micro-framework/document-write`；启用后的 HTML
+由 iframe bootstrap 依次原生 `import()`，模块导出可参与生命周期发现。`document.write/writeln` 默认禁用，需显式安装 `@island-chain/document-write`；启用后的 HTML
 通过应用级写入流进入 ShadowRoot，脚本在 iframe 执行；后续入口脚本等待写入的外部脚本，详见
 [Document Bridge](/reference/document-bridge#document-write-兼容)。
 内联 module 可用于同步 side effect，但 HTML 平台没有它的标准完成事件，因此需要依赖等待、top-level await 或

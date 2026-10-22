@@ -1,7 +1,7 @@
 import { createApp, defineComponent, h, onBeforeUnmount, ref, type App } from 'vue';
 import { createRouter, createWebHistory, RouterView, type Router } from 'vue-router';
 import { createI18n } from 'vue-i18n';
-import type { AppProps } from '@micro-framework/contracts';
+import type { AppProps } from '@island-chain/contracts';
 
 type Props = AppProps<{ route?: string; routeState?: Record<string, string>; locale?: 'en' | 'zh'; label?: string; delayed?: boolean }>;
 let app: App | undefined;

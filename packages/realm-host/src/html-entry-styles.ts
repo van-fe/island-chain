@@ -1,5 +1,5 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
-import type { ResolvedHtmlEntry } from "@micro-framework/entry-resolver";
+import type { DomSurface } from "@island-chain/dom-surface";
+import type { ResolvedHtmlEntry } from "@island-chain/entry-resolver";
 
 export function installHtmlEntryStyles(entry: ResolvedHtmlEntry, surface: DomSurface): void {
   const doc = surface.host.ownerDocument;

@@ -1,4 +1,4 @@
-import type { AppLifecycle, AppProps } from "@micro-framework/contracts";
+import type { AppLifecycle, AppProps } from "@island-chain/contracts";
 import {
   createApp,
   createSSRApp,

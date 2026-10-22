@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/shared-resolver",
+  "name": "@island-chain/shared-resolver",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -13,7 +13,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
     "semver": "7.8.5"
   },
   "devDependencies": {

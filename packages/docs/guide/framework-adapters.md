@@ -5,8 +5,8 @@
 ## React
 
 ```tsx
-import { createReactLifecycle } from "@micro-framework/adapter-react";
-import type { AppProps } from "@micro-framework/runtime";
+import { createReactLifecycle } from "@island-chain/adapter-react";
+import type { AppProps } from "@island-chain/runtime";
 import { App } from "./App";
 
 interface BusinessProps {
@@ -38,7 +38,7 @@ React root 创建在当前 ShadowRoot 的 body surface。Ant Design Modal 或 `c
 ## Vue
 
 ```ts
-import { createVueLifecycle } from "@micro-framework/adapter-vue";
+import { createVueLifecycle } from "@island-chain/adapter-vue";
 import App from "./App.vue";
 
 const lifecycle = createVueLifecycle<{ title: string }>({
@@ -57,7 +57,7 @@ export const unmount = lifecycle.unmount;
 
 ```vue
 <script setup lang="ts">
-import { useMicroRuntime } from "@micro-framework/adapter-vue";
+import { useMicroRuntime } from "@island-chain/adapter-vue";
 
 defineProps<{ title: string }>();
 const runtime = useMicroRuntime();
@@ -82,10 +82,10 @@ Element Plus 在 `:root` 中声明的主题与动画 Token 会由 Surface 自动
 
 ## Vue 2
 
-Vue 2 使用独立的 `@micro-framework/adapter-vue2`，不会与 Vue 3 共享运行时单例或适配器状态：
+Vue 2 使用独立的 `@island-chain/adapter-vue2`，不会与 Vue 3 共享运行时单例或适配器状态：
 
 ```ts
-import { createVue2Lifecycle } from "@micro-framework/adapter-vue2";
+import { createVue2Lifecycle } from "@island-chain/adapter-vue2";
 import ElementUI from "element-ui";
 import App from "./App";
 
@@ -111,7 +111,7 @@ Vue 2 与 Element UI 仍在应用自己的 iframe Realm 中执行，样式和 DO
 ## Vanilla
 
 ```ts
-import { createVanillaLifecycle } from "@micro-framework/adapter-vanilla";
+import { createVanillaLifecycle } from "@island-chain/adapter-vanilla";
 
 const lifecycle = createVanillaLifecycle<{ title: string }>({
   render(props) {

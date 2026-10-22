@@ -17,7 +17,7 @@ for (const [toolchain, port] of [["Vite", 6390], ["Webpack", 6391]] as const) {
     await page.getByRole("button", { name: "Count: 0" }).click();
     await expect(page.getByRole("button", { name: "Count: 1" })).toBeVisible();
     const result = await page.evaluate(async () => {
-      const { runtime, handle, slot } = (window as unknown as { __angularContract: { runtime: import("@micro-framework/runtime").MicroRuntime; handle: import("@micro-framework/contracts").AppHandle<{ title: string }>; slot: HTMLElement } }).__angularContract;
+      const { runtime, handle, slot } = (window as unknown as { __angularContract: { runtime: import("@island-chain/runtime").MicroRuntime; handle: import("@island-chain/contracts").AppHandle<{ title: string }>; slot: HTMLElement } }).__angularContract;
       const host = slot.querySelector("micro-app-host")!;
       const frame = host.querySelector("iframe")!;
       const frameWindow = frame.contentWindow as Window & typeof globalThis;

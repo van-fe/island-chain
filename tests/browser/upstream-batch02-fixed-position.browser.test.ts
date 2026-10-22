@@ -1,5 +1,5 @@
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface } from "@micro-framework/dom-surface";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface } from "@island-chain/dom-surface";
 import { expect, it } from "vitest";
 
 it("Q2408 fixed offset coordinates use the native Realm document root and preserve transformed local containers", async () => {

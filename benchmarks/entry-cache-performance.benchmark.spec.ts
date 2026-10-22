@@ -2,7 +2,7 @@ import { expect, test } from "./sentry-network-guard";
 import { attachMetrics, durationMetrics, percentile } from "./metrics";
 import { benchmarkThresholds } from "./thresholds";
 
-type BenchmarkRuntime = import("@micro-framework/runtime").MicroRuntime;
+type BenchmarkRuntime = import("@island-chain/runtime").MicroRuntime;
 
 test("compares cached and uncached HTML Entry mounts in interleaved groups", async ({ page }, testInfo) => {
   await page.goto("/benchmark.html");

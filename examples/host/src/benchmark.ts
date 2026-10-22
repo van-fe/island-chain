@@ -1,9 +1,9 @@
-import { createRuntime, type MicroRuntime, type RuntimeOptions } from "@micro-framework/runtime";
+import { createRuntime, type MicroRuntime, type RuntimeOptions } from "@island-chain/runtime";
 import {
   createOfflineCacheManager,
   type OfflineCacheManager,
   type OfflineCacheManagerOptions,
-} from "@micro-framework/offline-cache";
+} from "@island-chain/offline-cache";
 import {
   mountBenchmarkBaseline,
   type BenchmarkBaselineHandle,

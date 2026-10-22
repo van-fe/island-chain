@@ -4,7 +4,7 @@ import type {
   LifecycleEvent,
   MaybePromise,
   RuntimeHooks,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import { getDefaultRuntime } from "./default-runtime";
 
 export interface CompatibleAppRegistration<Props extends object = Record<string, unknown>>

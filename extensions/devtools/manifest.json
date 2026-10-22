@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Micro Frame DevTools",
+  "name": "IslandChain DevTools",
   "version": "0.1.0",
-  "description": "Read-only inspection of Micro Frame application instances and lifecycle errors.",
+  "description": "Read-only inspection of IslandChain application instances and lifecycle errors.",
   "devtools_page": "devtools.html",
   "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
 }

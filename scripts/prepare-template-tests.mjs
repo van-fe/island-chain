@@ -20,7 +20,7 @@ const tooling = resolve(directory, "tooling");
 await mkdir(tooling);
 await writeFile(resolve(tooling, "package.json"), JSON.stringify({
   name: "micro-frame-cli-consumer", private: true, type: "module",
-  dependencies: { "@micro-framework/cli": overrides["@micro-framework/cli"] }, overrides,
+  dependencies: { "@island-chain/cli": overrides["@island-chain/cli"] }, overrides,
 }, null, 2) + "\n");
 execFileSync("bun", ["install", "--ignore-scripts"], { cwd: tooling, stdio: "inherit" });
 const cli = resolve(tooling, "node_modules/.bin/micro-frame");

@@ -1,4 +1,4 @@
-import type { RuntimeStorage } from "@micro-framework/contracts";
+import type { RuntimeStorage } from "@island-chain/contracts";
 import { IndexedDbStorage } from "./indexed-db-storage";
 import { MemoryStorage } from "./memory-storage";
 import { applicationStorageNamespace } from "./storage-key";

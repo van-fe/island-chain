@@ -39,6 +39,6 @@ describe("microHost", () => {
     await expect(readFile(join(root, "dist/micro-frame-offline-worker.js"), "utf8"))
       .resolves.toContain("offlineWorkerLoaded");
     await expect(readFile(join(root, "dist/__micro_frame__/realm.html"), "utf8"))
-      .resolves.toBe('<!doctype html><html><head><meta charset="utf-8"><title>Micro Frame Realm</title></head><body></body></html>');
+      .resolves.toBe('<!doctype html><html><head><meta charset="utf-8"><title>IslandChain Realm</title></head><body></body></html>');
   });
 });

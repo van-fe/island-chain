@@ -1,4 +1,4 @@
-# Micro Framework
+# IslandChain
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -6,7 +6,7 @@
 
 The documentation site is hosted on GitHub Pages and updates automatically after pushes to `main`.
 
-Current version: **0.1.0**. The [npm workflow](.github/workflows/npm.yml) publishes `@micro-framework/*` when a matching GitHub Release is published. Manual runs default to dry-run; leave the tag empty to validate a branch. Configure the `npm` environment with `NPM_TOKEN` or trusted publishing before publication. [Release setup](packages/docs/en/reference/release-readiness.md).
+Current version: **0.1.0**. The [npm workflow](.github/workflows/npm.yml) publishes `@island-chain/*` when a matching GitHub Release is published. Manual runs default to dry-run; leave the tag empty to validate a branch. Configure the `npm` environment with `NPM_TOKEN` or trusted publishing before publication. [Release setup](packages/docs/en/reference/release-readiness.md).
 
 A micro-frontend runtime for modern browsers. Each micro-application instance executes JavaScript in its own hidden, same-origin iframe Realm and renders visible DOM and CSS into an application-owned ShadowRoot.
 
@@ -62,7 +62,7 @@ bun run benchmark
 ## Native Runtime API
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 
 const runtime = createRuntime({
   concurrency: "multiple",
@@ -104,8 +104,8 @@ The default Runtime excludes `parse5` and the streaming writer. When an applicat
 To enable compatibility, explicitly configure the optional package, using the same version as the Runtime, before loading applications:
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { installDocumentWrite } from "@micro-framework/document-write";
+import { createRuntime } from "@island-chain/runtime";
+import { installDocumentWrite } from "@island-chain/document-write";
 
 const runtime = createRuntime({
   documentBridge: { documentWrite: installDocumentWrite },
@@ -120,7 +120,7 @@ See [`document.write` compatibility](packages/docs/reference/document-bridge.md)
 A native ESM entry exports lifecycle functions directly:
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 export function bootstrap(props: AppProps) {
   window.applicationBootstrapped = true;
@@ -139,14 +139,14 @@ export function unmount() {
 
 An HTML Entry can contain a template, styles, and an external ESM lifecycle entry. Relative template resources and CSS `url()` references resolve to absolute URLs using the entry URL as their base.
 
-React, Vue 3, Vue 2, and Vanilla adapters are available in `@micro-framework/adapter-react`, `@micro-framework/adapter-vue`, `@micro-framework/adapter-vue2`, and `@micro-framework/adapter-vanilla`, respectively. Portal, Teleport, and `append-to-body` overlays use the bridged `document.body` to cover the host viewport by default, while their DOM and styles remain owned by the current ShadowRoot. When a developer supplies an explicit container, overlays position relative to that container. The example matrix covers Ant Design, Element Plus, Element UI, Quill, Monaco Editor, Apache ECharts, Leaflet, and MapLibre GL.
+React, Vue 3, Vue 2, and Vanilla adapters are available in `@island-chain/adapter-react`, `@island-chain/adapter-vue`, `@island-chain/adapter-vue2`, and `@island-chain/adapter-vanilla`, respectively. Portal, Teleport, and `append-to-body` overlays use the bridged `document.body` to cover the host viewport by default, while their DOM and styles remain owned by the current ShadowRoot. When a developer supplies an explicit container, overlays position relative to that container. The example matrix covers Ant Design, Element Plus, Element UI, Quill, Monaco Editor, Apache ECharts, Leaflet, and MapLibre GL.
 
 ## Compatibility API
 
 The main package also exports familiar registration and control functions:
 
 ```ts
-import { registerMicroApps, start } from "@micro-framework/runtime";
+import { registerMicroApps, start } from "@island-chain/runtime";
 
 registerMicroApps([
   {
@@ -168,7 +168,7 @@ Compatibility covers calling conventions and key observable behavior. Realm isol
 
 The main reason to migrate from qiankun is to make real per-instance Realms, consistent Shadow DOM, host resource ownership, and cleanup that completes even after failures part of one Runtime contract. Changing APIs or improving a single benchmark alone does not justify migration. If an existing system runs reliably and has no clear isolation or governance problems, switching frameworks may not be worthwhile. See [migrating from qiankun](packages/docs/migration/from-qiankun.md) for decision criteria and optimization evidence.
 
-`@micro-framework/migration-tools` converts qiankun/wujie configuration and uses the TypeScript AST to scan for host escape paths, legacy global protocols, Web Storage, dynamic code, Service Workers, and other migration risks. The codemod rewrites only qiankun named imports with established compatibility; it does not execute the source being migrated.
+`@island-chain/migration-tools` converts qiankun/wujie configuration and uses the TypeScript AST to scan for host escape paths, legacy global protocols, Web Storage, dynamic code, Service Workers, and other migration risks. The codemod rewrites only qiankun named imports with established compatibility; it does not execute the source being migrated.
 
 ```bash
 micro-frame scan-source src --json

@@ -88,7 +88,7 @@ DOM 和浏览器 API，不使用 JSDOM 或其他 DOM 模拟器。当前覆盖：
 - HTML Entry 的 classic blocking/async/defer、数据脚本、`nomodule`、内联 module side effect、多个外部
   module 生命周期发现；
 - 默认禁用 document.write：实际调用去重告警、不执行写入、不自动加载可选包；显式开启和关闭的实例互不影响，独立 Document 保留原生方法。
-- 显式启用 `@micro-framework/document-write` 后的 `document.write/writeln` 拆分写入与节点保留、内联/嵌套 classic 脚本、相对外部依赖顺序、入口插入位置、
+- 显式启用 `@island-chain/document-write` 后的 `document.write/writeln` 拆分写入与节点保留、内联/嵌套 classic 脚本、相对外部依赖顺序、入口插入位置、
   资源与事件处理器的 Realm 归属、数据脚本和 template 惰性内容、并发应用隔离；
   应用 `open/write/close`、独立编辑器/打印 iframe 原生写入、加载失败与销毁取消。写入的内联 module
   验证异步执行与隔离，不把 `flush` 完成当成其副作用已经就绪；

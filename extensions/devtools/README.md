@@ -1,4 +1,4 @@
-# Micro Framework DevTools extension
+# IslandChain DevTools extension
 
 Load this folder unpacked in Chromium/Chrome/Edge's extensions developer mode. Open the host page's DevTools and select this extension's panel. The host must call `exposeRuntimeToDevtools(window, runtime)` before application mounting to expose lifecycle history.
 

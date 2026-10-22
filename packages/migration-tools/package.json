@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/migration-tools",
+  "name": "@island-chain/migration-tools",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -19,7 +19,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
     "@vue/compiler-dom": "3.5.42",
     "@vue/compiler-sfc": "3.5.42",
     "postcss": "8.5.26",

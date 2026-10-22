@@ -30,7 +30,7 @@ The host container supplies dimensions and the iframe fills it. The same AppCont
 ## Guest integration
 
 ```ts
-import { installStrongIsolationGuest } from "@micro-framework/strong-isolation";
+import { installStrongIsolationGuest } from "@island-chain/strong-isolation";
 
 installStrongIsolationGuest<{ tenantId: string }>({
   mount(props) {

@@ -1,4 +1,4 @@
-import { rewriteTemplateAssets } from "@micro-framework/entry-resolver";
+import { rewriteTemplateAssets } from "@island-chain/entry-resolver";
 import { describe, expect, it } from "vitest";
 
 describe("HTML Entry asset rewriting", () => {

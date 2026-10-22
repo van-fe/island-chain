@@ -1,4 +1,4 @@
-import type { AppRegistration } from "@micro-framework/contracts";
+import type { AppRegistration } from "@island-chain/contracts";
 import { describe, expect, it, vi } from "vitest";
 import {
   AutomaticPreloadCoordinator,

@@ -1,4 +1,4 @@
-import type { LifecycleEvent } from "@micro-framework/contracts";
+import type { LifecycleEvent } from "@island-chain/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { getDefaultRuntime } from "./default-runtime";
 import { addGlobalUncaughtErrorHandler, removeGlobalUncaughtErrorHandler } from "./errors";

@@ -1,7 +1,7 @@
 import type {
   SharedDependencyCatalog,
   SharedDependencyRequirements,
-} from "@micro-framework/contracts";
+} from "@island-chain/contracts";
 import { describe, expect, it } from "vitest";
 import {
   resolveSharedDependencies,

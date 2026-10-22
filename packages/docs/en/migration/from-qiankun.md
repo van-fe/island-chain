@@ -1,6 +1,6 @@
 # Migrating from qiankun
 
-This guide compares the documented qiankun 2.10.16 stable baseline reviewed on September 14, 2026 with the current Micro Framework implementation. Candidate features are not treated as stable promises, and Micro Framework's own optimization results are not presented as competitor benchmarks.
+This guide compares the documented qiankun 2.10.16 stable baseline reviewed on September 14, 2026 with the current IslandChain implementation. Candidate features are not treated as stable promises, and IslandChain's own optimization results are not presented as competitor benchmarks.
 
 Sources: [qiankun guide](https://qiankun.umijs.org/zh/guide/), [API](https://qiankun.umijs.org/zh/api/), [releases](https://github.com/umijs/qiankun/releases), [implementation status](/en/reference/implementation-status), and [benchmarks](/en/reference/benchmarking).
 
@@ -8,7 +8,7 @@ Sources: [qiankun guide](https://qiankun.umijs.org/zh/guide/), [API](https://qia
 
 Consider migration when per-instance native Realms, mandatory Shadow DOM, provable resource ownership, and consistent cancellation/rollback/disposal contracts address concrete operational costs. A newer framework or a single faster benchmark is insufficient justification.
 
-qiankun offers mature HTML Entry integration and flexible prefetch with a low initial migration cost. Micro Framework chooses native iframe execution, fixed ShadowRoot ownership, and a disposable Runtime for all application and host resources.
+qiankun offers mature HTML Entry integration and flexible prefetch with a low initial migration cost. IslandChain chooses native iframe execution, fixed ShadowRoot ownership, and a disposable Runtime for all application and host resources.
 
 Migration signals include:
 
@@ -20,7 +20,7 @@ Migration signals include:
 
 ## Optimization evidence
 
-These compare Micro Framework against its own frozen baseline, not qiankun on the same machine:
+These compare IslandChain against its own frozen baseline, not qiankun on the same machine:
 
 | Metric | Baseline | Optimized |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Defer migration if the current platform is stable without measurable isolation/g
 
 ## Core differences
 
-| Area | qiankun baseline | Micro Framework | Migration effect |
+| Area | qiankun baseline | IslandChain | Migration effect |
 | --- | --- | --- | --- |
 | JavaScript | Non-iframe sandbox | Native Realm per instance | Implicit global/module sharing must change |
 | DOM/CSS | Default plus optional strict/experimental styles | Fixed application ShadowRoot | Recheck portals, tokens, and selectors |
@@ -60,8 +60,8 @@ name, string entry, container, props, and activeRule map directly. Boolean/all p
 ## Inventory with the planner
 
 ```ts
-import { planQiankunMigration } from "@micro-framework/migration-tools";
-import { createRuntime } from "@micro-framework/runtime";
+import { planQiankunMigration } from "@island-chain/migration-tools";
+import { createRuntime } from "@island-chain/runtime";
 
 const plan = planQiankunMigration({
   applications: [{
@@ -101,7 +101,7 @@ Record apps, routes, entry headers, state keys, overlays, first/repeat mount P50
 ### 2. Start with compatibility APIs
 
 ```ts
-import { registerMicroApps, start } from "@micro-framework/runtime";
+import { registerMicroApps, start } from "@island-chain/runtime";
 
 registerMicroApps([{
   name: "orders",
@@ -113,7 +113,7 @@ registerMicroApps([{
 await start({ prefetch: true, singular: false });
 ```
 
-The compatibility API still uses Micro Framework's Realm, ShadowRoot, and core. Never let two runtimes own the same route/container concurrently.
+The compatibility API still uses IslandChain's Realm, ShadowRoot, and core. Never let two runtimes own the same route/container concurrently.
 
 ### 3. Prepare application entries
 

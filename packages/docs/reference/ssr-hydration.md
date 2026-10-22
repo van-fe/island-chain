@@ -1,13 +1,13 @@
 # SSR、流式渲染与 Hydration
 
-`@micro-framework/ssr` 在服务端输出标准 Declarative Shadow DOM（DSD）surface；浏览器可以在 Runtime JavaScript
+`@island-chain/ssr` 在服务端输出标准 Declarative Shadow DOM（DSD）surface；浏览器可以在 Runtime JavaScript
 到达前显示应用内容。客户端仍创建原有 iframe Realm、安装 Document Bridge，并通过可选 `hydrate` 生命周期
 复用服务端节点，因此 SSR 不会改变 JavaScript 隔离模型。
 
 ## 服务端流式输出
 
 ```ts
-import { renderSsrApplicationStream } from "@micro-framework/ssr";
+import { renderSsrApplicationStream } from "@island-chain/ssr";
 
 async function* renderOrders() {
   yield "<h1>Orders</h1>";
@@ -72,7 +72,7 @@ Runtime 按 `name + hydration.key` 查找容器的直接子 host，验证 Shadow
 ## 微应用 Hydration 生命周期
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 export function hydrate(props: AppProps<{ title: string }>) {
   const button = document.querySelector("button")!;

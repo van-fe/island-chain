@@ -27,7 +27,7 @@
 
 ## 推荐迁移顺序
 
-1. 把运行时 import 改为 `@micro-framework/runtime`，保持注册字段与 lifecycle exports。
+1. 把运行时 import 改为 `@island-chain/runtime`，保持注册字段与 lifecycle exports。
 2. 确保应用入口可通过 CORS 加载，推荐输出外部 ESM 生命周期入口。
 3. 删除对宿主 `window`、`parent.document` 和宿主 DOM 结构的依赖。
 4. 弹层不指定容器时使用当前应用 `document.body` 并默认覆盖宿主视口；需要局部弹层时显式指定定位容器。
@@ -44,7 +44,7 @@
 
 可运行迁移示例位于 `examples/compatibility-host`，并在 Chromium、Firefox、WebKit 中执行合同测试。
 
-`document.write/writeln` 默认禁用；显式启用 `@micro-framework/document-write` 后属于 B 级兼容：应用级写入流把 HTML 定向到 ShadowRoot，把脚本留在 iframe Realm，
+`document.write/writeln` 默认禁用；显式启用 `@island-chain/document-write` 后属于 B 级兼容：应用级写入流把 HTML 定向到 ShadowRoot，把脚本留在 iframe Realm，
 HTML Entry 会等待写入的外部脚本后再继续后续入口脚本。`open/close` 操作应用 surface；独立子 iframe 使用
 原生 Document。依赖完整 HTML 解析器或同一调用栈同步取得外部脚本结果的代码仍需验收，详见
 [Document Bridge](/reference/document-bridge#document-write-兼容)。
@@ -53,4 +53,4 @@ HTML Entry 会等待写入的外部脚本后再继续后续入口脚本。`open/
 
 - [从 qiankun 迁移](/migration/from-qiankun)：方案差异、配置映射、兼容 API 灰度路径与阻断项；
 - [从 wujie 迁移](/migration/from-wujie)：iframe/Shadow DOM 差异、组件式挂载、路由和通信改造；
-- [迁移工具](/migration/migration-tools)：`@micro-framework/migration-tools` 的规划结果、诊断码和 CI 门禁。
+- [迁移工具](/migration/migration-tools)：`@island-chain/migration-tools` 的规划结果、诊断码和 CI 门禁。

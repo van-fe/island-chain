@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import type { AppProps } from '@micro-framework/contracts';
+import type { AppProps } from '@island-chain/contracts';
 
 let app: Vue | undefined;
 let destruction: Promise<unknown> | undefined;

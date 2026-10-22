@@ -1,4 +1,4 @@
-import type { AppEntry, AppRequestCredentials } from "@micro-framework/contracts";
+import type { AppEntry, AppRequestCredentials } from "@island-chain/contracts";
 import { rewriteCssUrls, rewriteTemplateAssets } from "./asset-rewriter";
 import { manifestModulePreloads, resolveResourceManifest } from "./resource-manifest";
 import { collectHtmlImportMap } from "./html-import-map";

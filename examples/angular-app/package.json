@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-angular",
+  "name": "@island-chain/example-angular",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -11,8 +11,8 @@
     "typecheck": "ngc -p tsconfig.app.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/adapter-angular": "workspace:*",
-    "@micro-framework/runtime": "workspace:*",
+    "@island-chain/adapter-angular": "workspace:*",
+    "@island-chain/runtime": "workspace:*",
     "@angular/core": "22.1.5",
     "@angular/common": "22.1.5",
     "@angular/platform-browser": "22.1.5",
@@ -21,8 +21,8 @@
   "devDependencies": {
     "@angular/compiler": "22.1.5",
     "@angular/compiler-cli": "22.1.5",
-    "@micro-framework/vite-plugin": "workspace:*",
-    "@micro-framework/webpack-plugin": "workspace:*",
+    "@island-chain/vite-plugin": "workspace:*",
+    "@island-chain/webpack-plugin": "workspace:*",
     "webpack": "5.110.3",
     "webpack-cli": "7.2.3",
     "typescript": "6.0.3",

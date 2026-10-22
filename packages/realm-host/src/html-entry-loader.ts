@@ -1,7 +1,7 @@
-import type { AppLifecycle } from "@micro-framework/contracts";
-import type { DocumentWriteController } from "@micro-framework/dom-bridge";
-import type { DomSurface } from "@micro-framework/dom-surface";
-import type { ResolvedHtmlEntry } from "@micro-framework/entry-resolver";
+import type { AppLifecycle } from "@island-chain/contracts";
+import type { DocumentWriteController } from "@island-chain/dom-bridge";
+import type { DomSurface } from "@island-chain/dom-surface";
+import type { ResolvedHtmlEntry } from "@island-chain/entry-resolver";
 import { discoverGlobalLifecycle } from "./lifecycle-discovery";
 import type { RealmWindow } from "./module-loader";
 import { executeScript } from "./script-executor";

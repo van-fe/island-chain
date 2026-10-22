@@ -57,12 +57,12 @@ try {
   const devtools = await target("/devtools.html");
   // Select the production panel in the pinned DevTools frontend, as a user selecting its tab would.
   const extensionUrl = new URL(devtools.url);
-  const panelId = `${extensionUrl.protocol}//${extensionUrl.host}MicroFrame`;
+  const panelId = `${extensionUrl.protocol}//${extensionUrl.host}IslandChain`;
   await new Promise((ready) => setTimeout(ready, 1000));
   await evaluate(devtools.parentId, `(async () => {
     const UI = await import('./ui/legacy/legacy.js');
     const inspector = UI.InspectorView.InspectorView.instance();
-    if (!inspector.hasPanel(${JSON.stringify(panelId)})) throw new Error('Micro Frame panel was not registered: ' + JSON.stringify(inspector.tabbedPane.tabIds()));
+    if (!inspector.hasPanel(${JSON.stringify(panelId)})) throw new Error('IslandChain panel was not registered: ' + JSON.stringify(inspector.tabbedPane.tabIds()));
     await inspector.showPanel(${JSON.stringify(panelId)});
     return true;
   })()`);

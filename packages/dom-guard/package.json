@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/dom-guard",
+  "name": "@island-chain/dom-guard",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -26,6 +26,6 @@
     "vite": "8.2.2"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*"
+    "@island-chain/contracts": "workspace:*"
   }
 }

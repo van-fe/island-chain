@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/deployment-diagnostics",
+  "name": "@island-chain/deployment-diagnostics",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -19,7 +19,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*"
+    "@island-chain/contracts": "workspace:*"
   },
   "devDependencies": {
     "typescript": "6.0.3",

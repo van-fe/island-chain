@@ -1,6 +1,6 @@
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface } from "@micro-framework/dom-surface";
-import { installDocumentWrite } from "@micro-framework/document-write";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface } from "@island-chain/dom-surface";
+import { installDocumentWrite } from "@island-chain/document-write";
 import { afterEach, expect, it, vi } from "vitest";
 
 const cleanups: Array<() => void> = [];
@@ -43,9 +43,9 @@ it("warns only on actual calls, blocks writes and preserves the host and executi
   doc.write("<b>ignored</b>");
   doc.writeln("ignored");
   expect(warn).toHaveBeenCalledTimes(2);
-  expect(warn.mock.calls[0]?.[0]).toContain("@micro-framework/document-write");
+  expect(warn.mock.calls[0]?.[0]).toContain("@island-chain/document-write");
   expect(warn.mock.calls[0]?.[0]).toContain("documentWrite: installDocumentWrite");
-  expect(warn.mock.calls[0]?.[0]).toContain("micro-framework:disabled");
+  expect(warn.mock.calls[0]?.[0]).toContain("island-chain:disabled");
   expect(doc.open()).toBe(doc);
   doc.close();
   await bridge.documentWrite.flush();

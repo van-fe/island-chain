@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-component-matrix",
+  "name": "@island-chain/example-component-matrix",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@antv/x6": "3.1.8",
-    "@micro-framework/adapter-vanilla": "workspace:*",
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/runtime": "workspace:*",
+    "@island-chain/adapter-vanilla": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/runtime": "workspace:*",
     "ant-design-vue": "4.2.6",
     "bpmn-js": "3.5.0",
     "echarts": "6.1.0",
@@ -33,7 +33,7 @@
     "vue2": "npm:vue@2.7.16"
   },
   "devDependencies": {
-    "@micro-framework/vite-plugin": "workspace:*",
+    "@island-chain/vite-plugin": "workspace:*",
     "@types/leaflet": "1.9.22",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",

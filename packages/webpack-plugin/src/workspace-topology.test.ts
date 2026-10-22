@@ -22,10 +22,10 @@ describe("upstream workspace dependency topology", () => {
       for (const [name, dependency] of [["shared", "sandbox"], ["sandbox", "shared"]]) {
         const directory = join(fixture, "packages", name!);
         await mkdir(directory, { recursive: true });
-        await writeFile(join(directory, "package.json"), JSON.stringify({ name: `@micro-framework/${name}`, dependencies: { [`@micro-framework/${dependency}`]: "workspace:*" } }));
+        await writeFile(join(directory, "package.json"), JSON.stringify({ name: `@island-chain/${name}`, dependencies: { [`@island-chain/${dependency}`]: "workspace:*" } }));
       }
       await expect(execute("bun", [checker], { cwd: fixture, timeout: 10_000 })).rejects.toMatchObject({
-        code: 1, stderr: expect.stringMatching(/Workspace dependency cycle: @micro-framework\/(sandbox|shared) -> @micro-framework\/(sandbox|shared) -> @micro-framework\/(sandbox|shared)/),
+        code: 1, stderr: expect.stringMatching(/Workspace dependency cycle: @island-chain\/(sandbox|shared) -> @island-chain\/(sandbox|shared) -> @island-chain\/(sandbox|shared)/),
       });
     } finally { await rm(fixture, { recursive: true, force: true }); }
   });

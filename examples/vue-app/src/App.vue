@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { useMicroRuntime } from "@micro-framework/adapter-vue";
+import { useMicroRuntime } from "@island-chain/adapter-vue";
 import {
   ElAlert,
   ElButton,

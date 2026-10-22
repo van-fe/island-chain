@@ -1,4 +1,4 @@
-import { MicroRuntime } from "@micro-framework/runtime-core";
+import { MicroRuntime } from "@island-chain/runtime-core";
 import { userEvent } from "vitest/browser";
 import { afterEach, describe, expect, it } from "vitest";
 

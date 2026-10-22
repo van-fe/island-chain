@@ -1,4 +1,4 @@
-import type { AppProps } from "@micro-framework/contracts";
+import type { AppProps } from "@island-chain/contracts";
 import "./style.css";
 
 export const scenarios = ["ant-select", "events", "sortable", "monaco"] as const;

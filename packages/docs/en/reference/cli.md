@@ -1,6 +1,6 @@
 # CLI and application templates
 
-`@micro-framework/cli` exposes the `micro-frame` executable, orchestrating migration and deployment tools without creating another Runtime.
+`@island-chain/cli` exposes the `micro-frame` executable, orchestrating migration and deployment tools without creating another Runtime.
 
 ## Deployment diagnostics
 
@@ -63,7 +63,7 @@ micro-frame scan-source src --allow-review
 
 Recursive scans handle JS/JSX/TS/TSX and Vue SFC while ignoring generated directories. Syntax trees parse script/template/style, including CSS, SCSS, indented Sass, Less, and Stylus. Comments and ordinary template text are not executed or mistaken for code. External blocks and unknown style languages require review.
 
-Automatic writing only replaces qiankun named import sources with `@micro-framework/compat-api` when every imported member is covered. Default/namespace imports, wujie APIs, business communication, and routing are not guessed.
+Automatic writing only replaces qiankun named import sources with `@island-chain/compat-api` when every imported member is covered. Default/namespace imports, wujie APIs, business communication, and routing are not guessed.
 
 Exit codes: 0 means no pending items, 1 means review, 2 means unsupported or command error. write changes only safe text ranges in scanned files.
 

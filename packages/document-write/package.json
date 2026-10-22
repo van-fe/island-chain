@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/document-write",
+  "name": "@island-chain/document-write",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -18,7 +18,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
     "parse5": "7.3.0"
   },
   "devDependencies": {

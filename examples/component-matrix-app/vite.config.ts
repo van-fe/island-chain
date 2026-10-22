@@ -1,4 +1,4 @@
-import { microApplication } from "@micro-framework/vite-plugin";
+import { microApplication } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -17,7 +17,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["@micro-framework/adapter-vanilla", "@micro-framework/runtime"],
+    exclude: ["@island-chain/adapter-vanilla", "@island-chain/runtime"],
   },
   server: {
     host: "127.0.0.1",

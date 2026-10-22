@@ -1,4 +1,4 @@
-import type { CapabilityErrorCode, RuntimeCapabilities } from "@micro-framework/contracts";
+import type { CapabilityErrorCode, RuntimeCapabilities } from "@island-chain/contracts";
 
 function exceptionName(code: CapabilityErrorCode): string {
   if (code === "denied" || code === "not-allowed") return "NotAllowedError";

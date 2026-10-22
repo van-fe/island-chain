@@ -1,5 +1,5 @@
-import { createDomSurface } from "@micro-framework/dom-surface";
-import { RealmHost, type RealmHostOptions } from "@micro-framework/realm-host";
+import { createDomSurface } from "@island-chain/dom-surface";
+import { RealmHost, type RealmHostOptions } from "@island-chain/realm-host";
 import { afterEach } from "vitest";
 
 const cleanup: Array<() => void | Promise<void>> = [];

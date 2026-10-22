@@ -9,6 +9,6 @@ export default defineConfig({
       formats: ["es"],
       fileName: (_format, entryName) => `${entryName}.js`,
     },
-    rolldownOptions: { external: [/^@micro-framework\//] },
+    rolldownOptions: { external: [/^@island-chain\//] },
   },
 });

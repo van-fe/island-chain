@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/entry-resolver",
+  "name": "@island-chain/entry-resolver",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -13,7 +13,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/contracts": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
     "postcss-value-parser": "4.2.0"
   },
   "devDependencies": { "typescript": "6.0.3", "vite": "8.2.2" }

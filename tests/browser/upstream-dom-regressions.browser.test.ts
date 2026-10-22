@@ -1,6 +1,6 @@
-import { createDomSurface, type DomSurface } from "@micro-framework/dom-surface";
-import { rewriteTemplateAssets } from "@micro-framework/entry-resolver";
-import { RealmHost } from "@micro-framework/realm-host";
+import { createDomSurface, type DomSurface } from "@island-chain/dom-surface";
+import { rewriteTemplateAssets } from "@island-chain/entry-resolver";
+import { RealmHost } from "@island-chain/realm-host";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 interface ProbeWindow extends Window {

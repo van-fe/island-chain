@@ -1,9 +1,9 @@
-import { installDocumentWrite } from "@micro-framework/document-write";
-import type { DocumentBridgeDiagnostic, DocumentBridgePlugin } from "@micro-framework/contracts";
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface, type DomSurface } from "@micro-framework/dom-surface";
-import { RealmHost } from "@micro-framework/realm-host";
-import { MicroRuntime } from "@micro-framework/runtime-core";
+import { installDocumentWrite } from "@island-chain/document-write";
+import type { DocumentBridgeDiagnostic, DocumentBridgePlugin } from "@island-chain/contracts";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface, type DomSurface } from "@island-chain/dom-surface";
+import { RealmHost } from "@island-chain/realm-host";
+import { MicroRuntime } from "@island-chain/runtime-core";
 import { afterEach, describe, expect, it } from "vitest";
 
 const containers = new Set<HTMLElement>();

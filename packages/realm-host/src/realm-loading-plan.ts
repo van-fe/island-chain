@@ -2,12 +2,12 @@ import type {
   ModuleCrossOrigin,
   SharedDependencyCatalog,
   SharedDependencyRequirements,
-} from "@micro-framework/contracts";
-import type { ResolvedEntry, ResolvedHtmlImportMap } from "@micro-framework/entry-resolver";
+} from "@island-chain/contracts";
+import type { ResolvedEntry, ResolvedHtmlImportMap } from "@island-chain/entry-resolver";
 import {
   resolveSharedDependencies,
   type ResolvedModulePreload,
-} from "@micro-framework/shared-resolver";
+} from "@island-chain/shared-resolver";
 
 export interface RealmLoadingPlan {
   readonly importMap: ResolvedHtmlImportMap;

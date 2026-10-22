@@ -1,5 +1,5 @@
-import type { Store } from "@micro-framework/contracts";
-import { createStore } from "@micro-framework/runtime-core";
+import type { Store } from "@island-chain/contracts";
+import { createStore } from "@island-chain/runtime-core";
 
 let globalStateStore: Store<Record<string, unknown>> | undefined;
 

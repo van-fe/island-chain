@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MicroApplicationWebpackPlugin } from "@micro-framework/webpack-plugin";
+import { MicroApplicationWebpackPlugin } from "@island-chain/webpack-plugin";
 import { compileWebpackFixture } from "../../../tests/support/webpack-compiler.ts";
 
 const source = await mkdtemp(join(tmpdir(), "micro-frame-build-source-"));

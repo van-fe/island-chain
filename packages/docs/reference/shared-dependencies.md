@@ -46,7 +46,7 @@ runtime.registerApps([{
 }]);
 ```
 
-`@micro-framework/shared-resolver` 使用标准 SemVer 规则选择最高兼容版本。没有兼容版本、范围非法、版本重复、
+`@island-chain/shared-resolver` 使用标准 SemVer 规则选择最高兼容版本。没有兼容版本、范围非法、版本重复、
 URL 非法或 Import Map 前缀目标不合法时，加载会以结构化 `SharedDependencyResolutionError` 失败。
 
 ## Realm 安装顺序

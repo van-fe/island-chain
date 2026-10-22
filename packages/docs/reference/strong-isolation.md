@@ -37,7 +37,7 @@ const handle = await runtime.mountApp({
 隔离页面安装客体生命周期：
 
 ```ts
-import { installStrongIsolationGuest } from "@micro-framework/strong-isolation";
+import { installStrongIsolationGuest } from "@island-chain/strong-isolation";
 
 installStrongIsolationGuest<{ tenantId: string }>({
   mount(props) {

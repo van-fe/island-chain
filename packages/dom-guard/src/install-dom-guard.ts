@@ -1,4 +1,4 @@
-import type { DomGuardDiagnostic } from "@micro-framework/contracts";
+import type { DomGuardDiagnostic } from "@island-chain/contracts";
 
 export interface DomGuardOptions {
   readonly applicationName: string;

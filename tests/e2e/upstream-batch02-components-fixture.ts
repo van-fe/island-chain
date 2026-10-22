@@ -1,5 +1,5 @@
-import type { AppHandle } from "@micro-framework/contracts";
-import type { MicroRuntime } from "@micro-framework/runtime";
+import type { AppHandle } from "@island-chain/contracts";
+import type { MicroRuntime } from "@island-chain/runtime";
 import { expect, type Page } from "@playwright/test";
 
 declare global {

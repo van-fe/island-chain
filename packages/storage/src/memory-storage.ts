@@ -1,4 +1,4 @@
-import type { RuntimeStorage } from "@micro-framework/contracts";
+import type { RuntimeStorage } from "@island-chain/contracts";
 import { assertStorageKey } from "./storage-key";
 
 export class MemoryStorage implements RuntimeStorage {

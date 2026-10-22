@@ -1,4 +1,4 @@
-import { createDomSurface } from "@micro-framework/dom-surface";
+import { createDomSurface } from "@island-chain/dom-surface";
 import { afterEach, describe, expect, it } from "vitest";
 
 const cleanups: (() => void)[] = [];

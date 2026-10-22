@@ -2,7 +2,7 @@ import {
   browserResourceNamespacePrefix,
   installBrowserResourceNamespace,
   type BrowserResourceNamespaceInstallation,
-} from "@micro-framework/storage";
+} from "@island-chain/storage";
 import { afterEach, describe, expect, it } from "vitest";
 
 type RealmWindow = Window & typeof globalThis;

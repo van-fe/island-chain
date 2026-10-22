@@ -1,5 +1,5 @@
 import { defineComponent, h, ref } from "vue";
-import { createVueLifecycle } from "@micro-framework/adapter-vue";
+import { createVueLifecycle } from "@island-chain/adapter-vue";
 
 const component = defineComponent({
   props: { title: { type: String, required: true } },

@@ -1,4 +1,4 @@
-import type { RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { RuntimeErrorEvent } from "@island-chain/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { ApplicationPreloader } from "./application-preloader";
 

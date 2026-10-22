@@ -1,4 +1,4 @@
-import type { BrowserResourceNamespaceOptions } from "@micro-framework/contracts";
+import type { BrowserResourceNamespaceOptions } from "@island-chain/contracts";
 import { createIndexedDbNamespaceBridge } from "./indexed-db-bridge";
 import {
   createBroadcastChannelNamespaceBridge,

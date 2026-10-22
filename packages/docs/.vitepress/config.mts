@@ -6,7 +6,7 @@ const documentationSidebar: DefaultTheme.SidebarItem[] = [
     collapsed: true,
     items: [
       { text: "快速开始", link: "/guide/getting-started" },
-      { text: "为什么选择 Micro Framework", link: "/guide/comparison" },
+      { text: "为什么选择 IslandChain", link: "/guide/comparison" },
       { text: "核心概念", link: "/guide/core-concepts" },
       { text: "宿主接入", link: "/guide/host-integration" },
       { text: "微应用接入", link: "/guide/micro-application" },
@@ -78,7 +78,7 @@ const documentationSidebar: DefaultTheme.SidebarItem[] = [
 const englishLabels: Record<string, string> = {
   "开始使用": "Getting started",
   "快速开始": "Quick start",
-  "为什么选择 Micro Framework": "Why Micro Framework",
+  "为什么选择 IslandChain": "Why IslandChain",
   "核心概念": "Core concepts",
   "宿主接入": "Host integration",
   "微应用接入": "Application integration",
@@ -127,8 +127,8 @@ function englishSidebar(items: DefaultTheme.SidebarItem[]): DefaultTheme.Sidebar
 
 export default defineConfig({
   base: process.env.DOCS_BASE || "/",
-  title: "Micro Framework",
-  titleTemplate: ":title · Micro Framework",
+  title: "IslandChain",
+  titleTemplate: ":title · IslandChain",
   cleanUrls: true,
   lastUpdated: true,
   head: [
@@ -162,7 +162,7 @@ export default defineConfig({
         lastUpdated: { text: "最后更新", formatOptions: { dateStyle: "medium", timeStyle: "short" } },
         footer: {
           message: "面向可信内部应用的意外污染隔离，不是恶意代码安全边界。",
-          copyright: "Micro Framework documentation",
+          copyright: "IslandChain documentation",
         },
         notFound: { title: "页面未找到", quote: "此页面可能已移动，请返回首页继续浏览。", linkLabel: "返回首页", linkText: "返回首页" },
       },
@@ -173,7 +173,7 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: "Guide", link: "/en/guide/getting-started" },
-          { text: "Why Micro Framework", link: "/en/guide/comparison" },
+          { text: "Why IslandChain", link: "/en/guide/comparison" },
           { text: "Live demo", link: "/en/demo/" },
           { text: "Architecture", link: "/en/architecture/overview" },
           { text: "Migration", link: "/en/migration/from-qiankun" },
@@ -187,13 +187,13 @@ export default defineConfig({
         lastUpdated: { text: "Last updated", formatOptions: { dateStyle: "medium", timeStyle: "short" } },
         footer: {
           message: "Isolation against accidental pollution in trusted applications, not a security boundary for malicious code.",
-          copyright: "Micro Framework documentation",
+          copyright: "IslandChain documentation",
         },
       },
     },
   },
   themeConfig: {
-    siteTitle: "Micro Framework",
+    siteTitle: "IslandChain",
     search: {
       provider: "local",
       options: {

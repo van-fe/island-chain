@@ -1,4 +1,4 @@
-import type { AppRegistration, RuntimeOptions } from "@micro-framework/contracts";
+import type { AppRegistration, RuntimeOptions } from "@island-chain/contracts";
 
 export interface PreloadConnection extends EventTarget {
   effectiveType?: string;

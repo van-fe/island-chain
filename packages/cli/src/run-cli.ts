@@ -7,11 +7,11 @@ import {
   type CorsConfigurationPlan,
   type DeploymentScanOptions,
   type DeploymentScanResult,
-} from "@micro-framework/deployment-diagnostics";
+} from "@island-chain/deployment-diagnostics";
 import {
   codemodMigrationSource,
   type SourceCodemodResult,
-} from "@micro-framework/migration-tools";
+} from "@island-chain/migration-tools";
 import { collectSourceFiles } from "./source-files";
 import { startDevRegistryServer, type DevRegistryServerOptions } from "./dev-registry-server";
 import {

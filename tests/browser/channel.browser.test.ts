@@ -2,7 +2,7 @@ import {
   createRuntimeChannel,
   type RuntimeEventHost,
   type RuntimeServiceHost,
-} from "@micro-framework/channel";
+} from "@island-chain/channel";
 import { describe, expect, it, vi } from "vitest";
 
 class TestServiceHost implements RuntimeServiceHost {

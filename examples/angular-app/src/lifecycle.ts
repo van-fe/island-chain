@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core";
-import { createAngularLifecycle } from "@micro-framework/adapter-angular";
+import { createAngularLifecycle } from "@island-chain/adapter-angular";
 
 @Component({ selector: "orders-root", standalone: true, template: '<h2>{{title}}</h2><button (click)="count = count + 1">Count: {{count}}</button>' })
 class OrdersComponent {

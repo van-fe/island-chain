@@ -1,11 +1,11 @@
 # Runtime DevTools
 
-`@micro-framework/devtools` provides a read-only inspector, browser discovery hook, and optional isolated panel. It does not read business props, service arguments/results, storage contents, or application DOM.
+`@island-chain/devtools` provides a read-only inspector, browser discovery hook, and optional isolated panel. It does not read business props, service arguments/results, storage contents, or application DOM.
 
 ## Inspector and discovery
 
 ```ts
-import { exposeRuntimeToDevtools } from "@micro-framework/devtools";
+import { exposeRuntimeToDevtools } from "@island-chain/devtools";
 
 const exposed = exposeRuntimeToDevtools(window, runtime, {
   runtimeId: "workspace-runtime",
@@ -26,7 +26,7 @@ Inspector subscribes only to public lifecycle/error streams and retains a bounde
 ## In-page panel
 
 ```ts
-import { createNetworkWaterfall, mountDevtoolsPanel } from "@micro-framework/devtools";
+import { createNetworkWaterfall, mountDevtoolsPanel } from "@island-chain/devtools";
 
 const networkWaterfall = createNetworkWaterfall(window, {
   maxEntries: 200,
@@ -52,7 +52,7 @@ Accessible controls expose aria-expanded and a labeled region. Panel disposal re
 Inspectors track instance IDs independently even when names match. Runtime telemetry records public lifecycle timings using Performance marks/measures and clears only its own marks after export.
 
 ```ts
-import { createRuntimeTelemetry } from "@micro-framework/devtools";
+import { createRuntimeTelemetry } from "@island-chain/devtools";
 const telemetry = createRuntimeTelemetry(runtime, {
   maxRecords: 200,
   flushIntervalMs: 10_000,

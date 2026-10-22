@@ -45,7 +45,7 @@ Bridged visual paths include:
 - animation/idle scheduling, host viewport dimensions, visibility, style/media queries, and common observers;
 - dual-Realm `instanceof` compatibility for common DOM, Event, and CSSOM constructors.
 
-Explicitly enabling `@micro-framework/document-write` routes `document.write()` and `document.writeln()` through an application stream into its ShadowRoot. Scripts still execute in the iframe; `open/close` manage the application stream. Independent child iframe documents retain native behavior. Full HTML parser timing equivalence is not promised.
+Explicitly enabling `@island-chain/document-write` routes `document.write()` and `document.writeln()` through an application stream into its ShadowRoot. Scripts still execute in the iframe; `open/close` manage the application stream. Independent child iframe documents retain native behavior. Full HTML parser timing equivalence is not promised.
 
 Named synchronous plugins extend less common Document interfaces. Development diagnostics can deduplicate warnings for calls still reaching the hidden iframe. See [Document Bridge and plugins](/en/reference/document-bridge).
 

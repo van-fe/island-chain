@@ -1,4 +1,4 @@
-import type { AppProps } from "@micro-framework/contracts";
+import type { AppProps } from "@island-chain/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const reactDom = vi.hoisted(() => {

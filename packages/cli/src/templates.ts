@@ -20,7 +20,7 @@ function packageName(name: string): string {
 }
 
 function adapterName(framework: ApplicationTemplateFramework): string {
-  return `@micro-framework/adapter-${framework}`;
+  return `@island-chain/adapter-${framework}`;
 }
 
 function lifecycleSource(framework: ApplicationTemplateFramework): string {
@@ -122,7 +122,7 @@ export function createApplicationTemplate(options: ApplicationTemplateOptions): 
   }
   const workspaceVersion = options.frameworkVersion ?? (options.workspaceProtocol === false ? "latest" : "workspace:*");
   const dependencies = {
-    "@micro-framework/runtime": workspaceVersion,
+    "@island-chain/runtime": workspaceVersion,
     [adapterName(options.framework)]: workspaceVersion,
     ...frameworkDependencies(options.framework),
   };
@@ -140,17 +140,17 @@ export function createApplicationTemplate(options: ApplicationTemplateOptions): 
     devDependencies: {
       "@types/node": "24.3.0",
       ...(options.framework === "react" ? { "@types/react": "19.2.18", "@types/react-dom": "19.2.5" } : {}),
-      "@micro-framework/vite-plugin": workspaceVersion,
+      "@island-chain/vite-plugin": workspaceVersion,
       typescript: "6.0.3",
       vite: "8.2.2",
     },
   };
   const entryExtension = options.framework === "react" ? "tsx" : "ts";
-  const vitePluginPackage = "@micro-framework/vite-plugin";
-  const runtimePackage = "@micro-framework/runtime";
+  const vitePluginPackage = "@island-chain/vite-plugin";
+  const runtimePackage = "@island-chain/runtime";
   return {
     files: {
-      ...(options.registry ? { "bunfig.toml": `[install.scopes]\n"@micro-framework" = ${JSON.stringify(options.registry)}\n` } : {}),
+      ...(options.registry ? { "bunfig.toml": `[install.scopes]\n"@island-chain" = ${JSON.stringify(options.registry)}\n` } : {}),
       "package.json": `${JSON.stringify(packageJson, null, 2)}\n`,
       "tsconfig.json": `${JSON.stringify({
         compilerOptions: {
@@ -174,7 +174,7 @@ export default defineConfig({
   plugins: [microHost(), microApplication({ name: "${name}", entry: "src/lifecycle.${entryExtension}" })],
   optimizeDeps: {
     entries: ["index.html", "src/lifecycle.${entryExtension}"],
-    exclude: ["@micro-framework/runtime", "@micro-framework/adapter-${options.framework}"],
+    exclude: ["@island-chain/runtime", "@island-chain/adapter-${options.framework}"],
     include: ${JSON.stringify(options.framework === "react" ? ["react", "react-dom/client", "react/jsx-runtime"] : [])},
   },
   ${options.framework === "vue" ? 'define: { __VUE_OPTIONS_API__: true, __VUE_PROD_DEVTOOLS__: false, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false },' : ''}

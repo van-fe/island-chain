@@ -10,7 +10,7 @@ export default defineConfig({
       fileName: () => "index.js",
     },
     rolldownOptions: {
-      external: ["@micro-framework/contracts"],
+      external: ["@island-chain/contracts"],
     },
   },
 });

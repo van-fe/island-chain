@@ -1,4 +1,4 @@
-import { createVueLifecycle } from "@micro-framework/adapter-vue";
+import { createVueLifecycle } from "@island-chain/adapter-vue";
 import App from "./App.vue";
 import type { SupportedLocale } from "./i18n";
 

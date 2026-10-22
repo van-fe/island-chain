@@ -1,4 +1,4 @@
-import type { AppProps, LifecycleFunction } from "@micro-framework/contracts";
+import type { AppProps, LifecycleFunction } from "@island-chain/contracts";
 import Vue, { type Component, type VueConstructor } from "vue";
 
 export interface Vue2Lifecycle<Props extends object> {

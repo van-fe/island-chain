@@ -2,7 +2,7 @@ import { expect, test } from "./sentry-network-guard";
 import { attachMetrics, durationMetrics, percentile, type BenchmarkMetrics } from "./metrics";
 import { benchmarkThresholds } from "./thresholds";
 
-type BenchmarkRuntime = import("@micro-framework/runtime").MicroRuntime;
+type BenchmarkRuntime = import("@island-chain/runtime").MicroRuntime;
 
 interface BenchmarkBaselineSnapshot {
   readonly hostCount: number;

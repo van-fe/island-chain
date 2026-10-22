@@ -1,5 +1,5 @@
-import type { AppHandle, LifecycleEvent, RuntimeErrorEvent } from "@micro-framework/contracts";
-import type { MicroRuntime } from "@micro-framework/runtime";
+import type { AppHandle, LifecycleEvent, RuntimeErrorEvent } from "@island-chain/contracts";
+import type { MicroRuntime } from "@island-chain/runtime";
 import type { Page } from "@playwright/test";
 import { expect, test as base } from "./browser-process-fixture";
 

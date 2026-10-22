@@ -1,6 +1,6 @@
-import { installDocumentWrite } from "@micro-framework/document-write";
-import { createDomSurface } from "@micro-framework/dom-surface";
-import { RealmHost } from "@micro-framework/realm-host";
+import { installDocumentWrite } from "@island-chain/document-write";
+import { createDomSurface } from "@island-chain/dom-surface";
+import { RealmHost } from "@island-chain/realm-host";
 import { afterEach, describe, expect, it } from "vitest";
 
 const cleanup: Array<() => void> = [];

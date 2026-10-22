@@ -1,10 +1,10 @@
 # Angular 与 Webpack
 
-`@micro-framework/adapter-angular` 提供 AOT standalone component 的 mount/update/unmount；支持 Angular 22.1.5，
+`@island-chain/adapter-angular` 提供 AOT standalone component 的 mount/update/unmount；支持 Angular 22.1.5，
 采用 zoneless change detection。组件及框架代码仍在每实例 iframe 执行，渲染进入应用 ShadowRoot。
 
 ```ts
-import { createAngularLifecycle } from "@micro-framework/adapter-angular";
+import { createAngularLifecycle } from "@island-chain/adapter-angular";
 const lifecycle = createAngularLifecycle({
   component: OrdersComponent,
   inputs: (props) => ({ title: props.title }),
@@ -23,7 +23,7 @@ export const { mount, update, unmount } = lifecycle;
 ## Webpack 5 原生 ESM 产物
 
 ```js
-import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@micro-framework/webpack-plugin";
+import { MicroApplicationWebpackPlugin, MicroHostWebpackPlugin } from "@island-chain/webpack-plugin";
 export default {
   entry: { "micro-entry": "./compiled/lifecycle.js" },
   experiments: { outputModule: true },

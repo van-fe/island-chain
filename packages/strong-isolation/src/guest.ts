@@ -1,4 +1,4 @@
-import type { MaybePromise } from "@micro-framework/contracts";
+import type { MaybePromise } from "@island-chain/contracts";
 import {
   strongIsolationProtocol,
   type StrongIsolationInitMessage,

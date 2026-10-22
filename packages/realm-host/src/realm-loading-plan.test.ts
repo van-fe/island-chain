@@ -1,4 +1,4 @@
-import type { ResolvedEntry } from "@micro-framework/entry-resolver";
+import type { ResolvedEntry } from "@island-chain/entry-resolver";
 import { describe, expect, it } from "vitest";
 import { createRealmLoadingPlan } from "./realm-loading-plan";
 

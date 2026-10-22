@@ -1,4 +1,4 @@
-import type { AppProps } from "@micro-framework/contracts";
+import type { AppProps } from "@island-chain/contracts";
 
 interface SsrProps {
   title: string;

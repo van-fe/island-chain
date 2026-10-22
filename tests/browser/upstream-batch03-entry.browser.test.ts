@@ -1,4 +1,4 @@
-import { MicroRuntime } from '@micro-framework/runtime-core';
+import { MicroRuntime } from '@island-chain/runtime-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const cleanups: Array<()=>void|Promise<void>>=[];

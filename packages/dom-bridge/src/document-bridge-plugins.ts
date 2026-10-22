@@ -1,8 +1,8 @@
 import type {
   DocumentBridgePlugin,
   DocumentBridgePluginContext,
-} from "@micro-framework/contracts";
-import type { DomSurface } from "@micro-framework/dom-surface";
+} from "@island-chain/contracts";
+import type { DomSurface } from "@island-chain/dom-surface";
 
 interface InstalledPlugin {
   readonly cleanup?: () => void;

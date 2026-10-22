@@ -11,7 +11,7 @@ export async function workspacePackages({ includeDevelopment = false } = {}) {
       let manifest;
       try { manifest = JSON.parse(await readFile(resolve(directory, "package.json"), "utf8")); }
       catch (error) { if (error.code === "ENOENT") continue; throw error; }
-      if (!includeDevelopment && manifest.name === "@micro-framework/docs") continue;
+      if (!includeDevelopment && manifest.name === "@island-chain/docs") continue;
       packages.push({ directory, manifest });
     }
   }

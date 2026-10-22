@@ -1,4 +1,4 @@
-import type { LifecycleEvent } from "@micro-framework/contracts";
+import type { LifecycleEvent } from "@island-chain/contracts";
 import { getDefaultRuntime } from "./default-runtime";
 
 export function setDefaultMountApp(path: string): void {

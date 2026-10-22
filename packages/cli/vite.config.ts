@@ -9,7 +9,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rolldownOptions: {
-      external: [/^@micro-framework\//, /^node:/, "typescript"],
+      external: [/^@island-chain\//, /^node:/, "typescript"],
       output: { entryFileNames: "[name].js" },
     },
   },

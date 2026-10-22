@@ -29,7 +29,7 @@ Each library package should normally have:
 - `typecheck` using strict root TypeScript configuration;
 - workspace dependencies declared with `workspace:*`;
 - exact shared tool versions matching the root;
-- `build.rolldownOptions.external` for `@micro-framework/*` dependencies and peer frameworks.
+- `build.rolldownOptions.external` for `@island-chain/*` dependencies and peer frameworks.
 
 Do not copy application-only plugins into framework packages. Do not bundle React or Vue into adapters.
 
@@ -47,7 +47,7 @@ Do not copy application-only plugins into framework packages. Do not bundle Reac
 bun install --frozen-lockfile
 bun run --workspaces --if-present build
 bun run dev
-bun run --filter @micro-framework/runtime typecheck
+bun run --filter @island-chain/runtime typecheck
 ```
 
 ## Upgrade gate

@@ -1,5 +1,5 @@
-import type { DomSurface } from "@micro-framework/dom-surface";
-import type { ResolvedHtmlEntry } from "@micro-framework/entry-resolver";
+import type { DomSurface } from "@island-chain/dom-surface";
+import type { ResolvedHtmlEntry } from "@island-chain/entry-resolver";
 
 /** Root presentation attributes belong to the application's visible document. */
 export function applyHtmlRootAttributes(entry: ResolvedHtmlEntry, surface: DomSurface): void {

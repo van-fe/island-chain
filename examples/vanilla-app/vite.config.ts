@@ -1,4 +1,4 @@
-import { microApplication } from "@micro-framework/vite-plugin";
+import { microApplication } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({

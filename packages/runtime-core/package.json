@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/runtime-core",
+  "name": "@island-chain/runtime-core",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -13,14 +13,14 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/capability-broker": "workspace:*",
-    "@micro-framework/channel": "workspace:*",
-    "@micro-framework/contracts": "workspace:*",
-    "@micro-framework/dom-surface": "workspace:*",
-    "@micro-framework/entry-resolver": "workspace:*",
-    "@micro-framework/realm-host": "workspace:*",
-    "@micro-framework/storage": "workspace:*",
-    "@micro-framework/strong-isolation": "workspace:*"
+    "@island-chain/capability-broker": "workspace:*",
+    "@island-chain/channel": "workspace:*",
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/dom-surface": "workspace:*",
+    "@island-chain/entry-resolver": "workspace:*",
+    "@island-chain/realm-host": "workspace:*",
+    "@island-chain/storage": "workspace:*",
+    "@island-chain/strong-isolation": "workspace:*"
   },
   "devDependencies": { "typescript": "6.0.3", "vite": "8.2.2" }
 }

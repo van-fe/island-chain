@@ -1,4 +1,4 @@
-import type { ResourceScope } from "@micro-framework/contracts";
+import type { ResourceScope } from "@island-chain/contracts";
 
 import { runControlledOperation } from "../application/controlled-operation";
 

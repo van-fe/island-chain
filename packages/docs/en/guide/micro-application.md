@@ -5,7 +5,7 @@
 Native ESM entries export lifecycle functions directly, without a proprietary registration call:
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 interface BusinessProps {
   title: string;
@@ -130,6 +130,6 @@ Relative single/list URL attributes, `srcset`/`imagesrcset`, SVG `xlink:href`, i
 
 Entry Resolver preserves classic blocking/async/defer behavior, default module deferral, `nomodule`, and data scripts. The iframe bootstrap imports external modules sequentially, and their exports participate in lifecycle discovery.
 
-`document.write/writeln` is disabled by default. Explicitly install `@micro-framework/document-write` to stream HTML into the application's ShadowRoot while executing scripts in its iframe. Subsequent entry scripts wait for written external scripts. See [Document Bridge](/en/reference/document-bridge#document-write-compatibility).
+`document.write/writeln` is disabled by default. Explicitly install `@island-chain/document-write` to stream HTML into the application's ShadowRoot while executing scripts in its iframe. Subsequent entry scripts wait for written external scripts. See [Document Bridge](/en/reference/document-bridge#document-write-compatibility).
 
 Inline modules may perform synchronous side effects, but HTML provides no standard completion event for them. Use an external module URL when completion, top-level await, or lifecycle exports must be awaited.

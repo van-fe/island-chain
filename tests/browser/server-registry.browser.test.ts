@@ -2,7 +2,7 @@ import {
   ServerApplicationRegistry,
   readServerRuntimeBootstrap,
   renderServerRegistryScripts,
-} from "@micro-framework/server-registry";
+} from "@island-chain/server-registry";
 import { afterEach, describe, expect, it } from "vitest";
 
 const frames = new Set<HTMLIFrameElement>();

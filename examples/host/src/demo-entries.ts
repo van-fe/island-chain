@@ -1,4 +1,4 @@
-import type { AppEntry } from "@micro-framework/runtime";
+import type { AppEntry } from "@island-chain/runtime";
 
 const staticDemo = import.meta.env.VITE_MICRO_FRAME_STATIC_DEMO === "true";
 const hostBase = new URL(import.meta.env.BASE_URL, location.href);

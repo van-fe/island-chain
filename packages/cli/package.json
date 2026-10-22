@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/cli",
+  "name": "@island-chain/cli",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -22,8 +22,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/deployment-diagnostics": "workspace:*",
-    "@micro-framework/migration-tools": "workspace:*"
+    "@island-chain/deployment-diagnostics": "workspace:*",
+    "@island-chain/migration-tools": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "24.3.0",

@@ -1,4 +1,4 @@
-import type { MaybePromise } from "@micro-framework/contracts";
+import type { MaybePromise } from "@island-chain/contracts";
 
 /** Await the application preparation hook without retaining an aborted load. */
 export async function beforeEntryExecution(

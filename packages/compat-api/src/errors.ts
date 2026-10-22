@@ -1,4 +1,4 @@
-import type { RuntimeErrorEvent } from "@micro-framework/contracts";
+import type { RuntimeErrorEvent } from "@island-chain/contracts";
 import { getDefaultRuntime } from "./default-runtime";
 
 const handlers = new Map<(event: RuntimeErrorEvent) => void, () => void>();

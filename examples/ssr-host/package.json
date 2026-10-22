@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/example-ssr-host",
+  "name": "@island-chain/example-ssr-host",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -9,15 +9,15 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/runtime": "workspace:*",
-    "@micro-framework/adapter-react": "workspace:*",
-    "@micro-framework/adapter-vue": "workspace:*",
+    "@island-chain/runtime": "workspace:*",
+    "@island-chain/adapter-react": "workspace:*",
+    "@island-chain/adapter-vue": "workspace:*",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "vue": "3.5.42"
   },
   "devDependencies": {
-    "@micro-framework/vite-plugin": "workspace:*",
+    "@island-chain/vite-plugin": "workspace:*",
     "typescript": "6.0.3",
     "vite": "8.2.2",
     "@types/react": "19.2.18",

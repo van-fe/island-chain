@@ -1,6 +1,6 @@
 # Architecture overview
 
-Micro Framework separates JavaScript global isolation from visible DOM/CSS rendering, using a native browser boundary for each.
+IslandChain separates JavaScript global isolation from visible DOM/CSS rendering, using a native browser boundary for each.
 
 ## Runtime path
 

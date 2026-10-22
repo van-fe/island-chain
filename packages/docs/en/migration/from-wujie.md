@@ -4,13 +4,13 @@ This guide uses the documented wujie 2.1.0 baseline reviewed on September 1, 202
 
 ## Decision criteria
 
-Both designs use iframe JavaScript and Web Component/Shadow DOM rendering, so their visual migration risk may be lower than migration from a same-Realm sandbox. Their product contracts still differ: wujie emphasizes component startup, route synchronization, pre-execution, and retention; Micro Framework emphasizes instance ownership, native ESM, explicit cancellable lifecycles, and resource disposal.
+Both designs use iframe JavaScript and Web Component/Shadow DOM rendering, so their visual migration risk may be lower than migration from a same-Realm sandbox. Their product contracts still differ: wujie emphasizes component startup, route synchronization, pre-execution, and retention; IslandChain emphasizes instance ownership, native ESM, explicit cancellable lifecycles, and resource disposal.
 
-Micro Framework requires discoverable mount/unmount exports. Replace `$wujie`, its bus, and parent-global communication with props, Events, or Services. Defer migration for hard dependencies on sync/prefix, replace/plugins, or legacy degradation. Alive and exec have mappings, but lifecycle side effects require review.
+IslandChain requires discoverable mount/unmount exports. Replace `$wujie`, its bus, and parent-global communication with props, Events, or Services. Defer migration for hard dependencies on sync/prefix, replace/plugins, or legacy degradation. Alive and exec have mappings, but lifecycle side effects require review.
 
 ## Core differences and mappings
 
-| wujie | Micro Framework | Action |
+| wujie | IslandChain | Action |
 | --- | --- | --- |
 | name / url / el | name / entry / container | Automatic |
 | props | Lifecycle props | Config maps; change guest access |
@@ -28,8 +28,8 @@ Realms and ShadowRoot rendering are conceptually close, but DOM/overlay patches 
 ## Merge setup, preload, and start configuration
 
 ```ts
-import { planWujieMigration } from "@micro-framework/migration-tools";
-import { createRuntime, prefetchApps } from "@micro-framework/runtime";
+import { planWujieMigration } from "@island-chain/migration-tools";
+import { createRuntime, prefetchApps } from "@island-chain/runtime";
 
 const plan = planWujieMigration({
   setup: {
@@ -75,7 +75,7 @@ Inventory alive, exec, route sync/prefix, replacements, plugins, custom fetch, i
 ### 2. Export lifecycle functions
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 type ProfileProps = { locale: string };
 

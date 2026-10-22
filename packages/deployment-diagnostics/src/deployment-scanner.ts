@@ -57,7 +57,7 @@ export async function scanDeployment(options: DeploymentScanOptions): Promise<De
         context,
         "csp-unsafe-eval",
         "warning",
-        "The host CSP enables 'unsafe-eval', which Micro Frame does not require.",
+        "The host CSP enables 'unsafe-eval', which IslandChain does not require.",
         "Remove 'unsafe-eval' and keep application entries as native external ESM.",
       );
     }

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { SharedDependencyRequirements } from "@micro-framework/contracts";
+import type { SharedDependencyRequirements } from "@island-chain/contracts";
 import type { Plugin } from "vite";
 import {
   createBuildManifest,

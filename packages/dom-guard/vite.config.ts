@@ -11,6 +11,6 @@ export default defineConfig({
       },
       formats: ["es"],
     },
-    rolldownOptions: { external: [/^@micro-framework\//] },
+    rolldownOptions: { external: [/^@island-chain\//] },
   },
 });

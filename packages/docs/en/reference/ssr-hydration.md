@@ -1,11 +1,11 @@
 # SSR, streaming, and hydration
 
-`@micro-framework/ssr` emits standard Declarative Shadow DOM surfaces on the server so content is visible before Runtime JavaScript arrives. The client still creates its iframe Realm and Document Bridge, then reuses server nodes through optional hydrate. SSR does not change execution isolation.
+`@island-chain/ssr` emits standard Declarative Shadow DOM surfaces on the server so content is visible before Runtime JavaScript arrives. The client still creates its iframe Realm and Document Bridge, then reuses server nodes through optional hydrate. SSR does not change execution isolation.
 
 ## Stream from the server
 
 ```ts
-import { renderSsrApplicationStream } from "@micro-framework/ssr";
+import { renderSsrApplicationStream } from "@island-chain/ssr";
 
 async function* renderOrders() {
   yield "<h1>Orders</h1>";
@@ -64,7 +64,7 @@ Runtime finds the direct child host by name and hydration key, validates its Sha
 ## Application lifecycle
 
 ```ts
-import type { AppProps } from "@micro-framework/runtime";
+import type { AppProps } from "@island-chain/runtime";
 
 export function hydrate(props: AppProps<{ title: string }>) {
   const button = document.querySelector("button")!;

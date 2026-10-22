@@ -42,7 +42,7 @@ describe("migration source scanner", () => {
     expect(result.scan.diagnostics.every(({ code, classification, severity }) =>
       code === "SRC_DOCUMENT_WRITE" && classification === "review" && severity === "warning",
     )).toBe(true);
-    expect(JSON.stringify(result.scan.diagnostics)).toContain("@micro-framework/document-write");
+    expect(JSON.stringify(result.scan.diagnostics)).toContain("@island-chain/document-write");
     expect(JSON.stringify(result.scan.diagnostics)).toContain("默认禁用");
   });
 
@@ -124,7 +124,7 @@ describe("migration source scanner", () => {
     });
 
     expect(safe.changed).toBe(true);
-    expect(safe.output).toContain(`from "${"@micro-framework/compat-api"}"`);
+    expect(safe.output).toContain(`from "${"@island-chain/compat-api"}"`);
     expect(unsafe.changed).toBe(false);
     expect(unsafe.scan.diagnostics.map(({ code }) => code)).toContain("SRC_QIANKUN_IMPORT_SHAPE");
   });
@@ -171,7 +171,7 @@ const note = "window.parent and localStorage";
     const result = codemodMigrationSource({ filePath: "src/App.vue", sourceText });
 
     expect(result.changed).toBe(true);
-    expect(result.output).toContain(`from "${"@micro-framework/compat-api"}"`);
+    expect(result.output).toContain(`from "${"@island-chain/compat-api"}"`);
     expect(result.output).toContain("document.cookie and $wujie");
     expect(result.scan.status).toBe("ready");
     expect(result.scan.diagnostics.map(({ code }) => code)).toEqual(["SRC_QIANKUN_IMPORT"]);

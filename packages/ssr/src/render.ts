@@ -1,4 +1,4 @@
-import { domSurfaceStyleText } from "@micro-framework/dom-surface";
+import { domSurfaceStyleText } from "@island-chain/dom-surface";
 
 export const ssrSurfaceProtocol = "micro-frame:ssr-surface:v1" as const;
 

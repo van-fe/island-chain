@@ -1,8 +1,8 @@
-import { installDocumentWrite } from "@micro-framework/document-write";
-import type { AppEntry, AppLifecycle, AppRequestCredentials } from "@micro-framework/contracts";
-import { createDomSurface } from "@micro-framework/dom-surface";
-import { prefetchEntryResources } from "@micro-framework/entry-resolver";
-import { RealmHost } from "@micro-framework/realm-host";
+import { installDocumentWrite } from "@island-chain/document-write";
+import type { AppEntry, AppLifecycle, AppRequestCredentials } from "@island-chain/contracts";
+import { createDomSurface } from "@island-chain/dom-surface";
+import { prefetchEntryResources } from "@island-chain/entry-resolver";
+import { RealmHost } from "@island-chain/realm-host";
 import { afterEach, describe, expect, it } from "vitest";
 
 interface RequestRecord { path: string; cookie: string; origin: string }

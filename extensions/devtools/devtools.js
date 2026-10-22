@@ -1,4 +1,4 @@
-chrome.devtools.panels.create("Micro Frame", "", "panel.html", (panel) => {
+chrome.devtools.panels.create("IslandChain", "", "panel.html", (panel) => {
   let panelWindow;
   let visible = false;
   panel.onShown.addListener((view) => {

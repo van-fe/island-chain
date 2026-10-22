@@ -1,6 +1,6 @@
 # CLI 与应用模板
 
-`@micro-framework/cli` 提供 `micro-frame` 可执行文件。它只编排迁移工具和部署诊断，不创建第二套 Runtime。
+`@island-chain/cli` 提供 `micro-frame` 可执行文件。它只编排迁移工具和部署诊断，不创建第二套 Runtime。
 
 ## 发布诊断
 
@@ -69,7 +69,7 @@ Stylus 使用对应 PostCSS parser，不会把注释或普通模板文本中的�
 外部 SFC 块以及没有内置解析器的自定义 style 语言会要求 review。
 
 当前自动写回只有一类：所有导入成员都由兼容 API 覆盖时，将 qiankun 命名 import source 改为
-`@micro-framework/compat-api`。默认导入、命名空间导入、wujie API、业务通信和路由不会被猜测性修改。
+`@island-chain/compat-api`。默认导入、命名空间导入、wujie API、业务通信和路由不会被猜测性修改。
 
 退出码：`0` 表示没有待确认项，`1` 表示存在 review，`2` 表示有 unsupported 或命令错误。
 `--write` 只覆盖已扫描文件中的安全文本范围。
@@ -106,7 +106,7 @@ bun run dev
 
 `1.2.3` 仅为示例，必须替换为目标 registry 已存在的同批框架版本。`--framework-version` 接受精确版本
 （含预发布版本），将 Runtime、adapter 和 Vite 插件一起固定；省略 `--registry` 时使用 Bun 默认 registry。
-`--registry` 要求同时指定版本，生成仅作用于 `@micro-framework` 的 `bunfig.toml`，其他依赖仍使用默认 registry。
+`--registry` 要求同时指定版本，生成仅作用于 `@island-chain` 的 `bunfig.toml`，其他依赖仍使用默认 registry。
 认证由使用方配置，URL 不接受内嵌凭据。项目本身尚未正式发布这些包。
 
 仓库内模板默认使用 `workspace:*`。目标目录非空时命令拒绝写入；`--force` 也只覆盖模板拥有的文件，

@@ -1,6 +1,6 @@
 # Server registry and dynamic import maps
 
-`@micro-framework/server-registry` lets the server choose applications, shared catalogs, and native import maps, then emit verifiable JSON bootstrap. Clients still call the same Runtime API.
+`@island-chain/server-registry` lets the server choose applications, shared catalogs, and native import maps, then emit verifiable JSON bootstrap. Clients still call the same Runtime API.
 
 ## Server registration
 
@@ -8,7 +8,7 @@
 import {
   ServerApplicationRegistry,
   renderServerRegistryScripts,
-} from "@micro-framework/server-registry";
+} from "@island-chain/server-registry";
 
 const registry = new ServerApplicationRegistry();
 registry.register([{
@@ -42,11 +42,11 @@ Output places an optional importmap script before the application/json registry 
 ## Client reading
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
+import { createRuntime } from "@island-chain/runtime";
 import {
   readServerRuntimeBootstrap,
   registerServerApplications,
-} from "@micro-framework/server-registry";
+} from "@island-chain/server-registry";
 
 const bootstrap = readServerRuntimeBootstrap(document);
 const runtime = createRuntime({

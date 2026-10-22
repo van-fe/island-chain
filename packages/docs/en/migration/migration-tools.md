@@ -1,6 +1,6 @@
 # Migration tools
 
-`@micro-framework/migration-tools` provides side-effect-free configuration and source migration. It does not access DOM, fetch entries, create Runtime, or execute old configuration/source. Analysis uses TypeScript, Vue SFC/template, and PostCSS syntax trees.
+`@island-chain/migration-tools` provides side-effect-free configuration and source migration. It does not access DOM, fetch entries, create Runtime, or execute old configuration/source. Analysis uses TypeScript, Vue SFC/template, and PostCSS syntax trees.
 
 It provides qiankun and wujie planners, JS/JSX/TS/TSX/Vue source scans, a narrowly scoped safe import codemod, structured diagnostics, formatting, and CI assertions.
 
@@ -95,7 +95,7 @@ childLifecycle defaults to unknown because host config cannot prove exported gue
 import {
   codemodMigrationSource,
   scanMigrationSource,
-} from "@micro-framework/migration-tools";
+} from "@island-chain/migration-tools";
 
 const scan = scanMigrationSource({
   filePath: "src/host.ts",
@@ -119,7 +119,7 @@ import {
   assertMigrationReady,
   formatMigrationDiagnostics,
   planQiankunMigration,
-} from "@micro-framework/migration-tools";
+} from "@island-chain/migration-tools";
 
 const plan = planQiankunMigration(migrationInput);
 

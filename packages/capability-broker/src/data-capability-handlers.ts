@@ -1,4 +1,4 @@
-import type { CapabilityResult } from "@micro-framework/contracts";
+import type { CapabilityResult } from "@island-chain/contracts";
 import type { FilePickerWindow, NotificationConstructor } from "./browser-api-types";
 import type { DataCapabilityName } from "./capability-ownership";
 import { detectBrowserFeatures } from "./browser-features";

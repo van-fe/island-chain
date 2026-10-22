@@ -1,12 +1,12 @@
 # Runtime DevTools
 
-`@micro-framework/devtools` 提供只读 Runtime Inspector、浏览器发现 Hook 和可选的页内 Shadow DOM 面板。
+`@island-chain/devtools` 提供只读 Runtime Inspector、浏览器发现 Hook 和可选的页内 Shadow DOM 面板。
 它不读取业务 props、Service 参数/返回值、Storage 内容或应用 DOM。
 
 ## Inspector 与全局 Hook
 
 ```ts
-import { exposeRuntimeToDevtools } from "@micro-framework/devtools";
+import { exposeRuntimeToDevtools } from "@island-chain/devtools";
 
 const exposed = exposeRuntimeToDevtools(window, runtime, {
   runtimeId: "workspace-runtime",
@@ -29,7 +29,7 @@ Error。浏览器工具可从非枚举的 `window.__MICRO_FRAME_DEVTOOLS__` 发�
 ## 页内面板
 
 ```ts
-import { createNetworkWaterfall, mountDevtoolsPanel } from "@micro-framework/devtools";
+import { createNetworkWaterfall, mountDevtoolsPanel } from "@island-chain/devtools";
 
 const networkWaterfall = createNetworkWaterfall(window, {
   maxEntries: 200,
@@ -63,7 +63,7 @@ Inspector 按 instanceId 记录应用，同名实例分别展示。`createRuntim
 为过渡阶段产生 Performance marks/measures，导出后清理框架拥有的标记；不会清理宿主的其他标记。
 
 ```ts
-import { createRuntimeTelemetry } from "@micro-framework/devtools";
+import { createRuntimeTelemetry } from "@island-chain/devtools";
 const telemetry = createRuntimeTelemetry(runtime, {
   maxRecords: 200,
   flushIntervalMs: 10_000,

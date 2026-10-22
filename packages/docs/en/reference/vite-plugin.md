@@ -1,11 +1,11 @@
 # Vite plugin
 
-`@micro-framework/vite-plugin` builds host Realm bootstrap artifacts and application resource metadata.
+`@island-chain/vite-plugin` builds host Realm bootstrap artifacts and application resource metadata.
 
 ## Host configuration
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -26,7 +26,7 @@ Configure both `realmDocumentFile` and `realmDocumentUrl` for custom paths, incl
 `microApplication()` emits entry chunks, static/dynamic imports, assets, SHA-384 integrity, and shared dependency requirements.
 
 ```ts
-import { microApplication } from "@micro-framework/vite-plugin";
+import { microApplication } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({

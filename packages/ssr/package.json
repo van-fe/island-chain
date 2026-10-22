@@ -1,5 +1,5 @@
 {
-  "name": "@micro-framework/ssr",
+  "name": "@island-chain/ssr",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -15,7 +15,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@micro-framework/dom-surface": "workspace:*"
+    "@island-chain/dom-surface": "workspace:*"
   },
   "devDependencies": {
     "typescript": "6.0.3",

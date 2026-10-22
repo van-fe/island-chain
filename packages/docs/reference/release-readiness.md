@@ -1,7 +1,9 @@
 # 发布与外部验收
 
-包命名空间统一为 `@micro-framework`，例如 `@micro-framework/runtime`。
+IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/runtime`。
 支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功；npm 包尚未正式发布，仍需通过下述发布门禁。
+包名变更不迁移 GitHub 仓库：发布 metadata、Trusted Publisher 和现有文档地址继续对应 `van-fe/micro-framework`。
+`@island-chain/cli` 保留现有 `micro-frame` 可执行命令，已有脚本无需因本次包名变更而改写命令。
 
 ## 自动部署文档
 
@@ -22,10 +24,11 @@ VitePress 读取 Pages 返回的 base path，兼容项目子路径和自定义�
 仓库根目录、文档站和示例始终不发布。包为 public scoped packages，源 workspace 的 `private: true` 保留，
 仅发布暂存区删除私有标记；日常 push 只部署文档，不会发布 npm。
 
-1. 在 npm 中准备 `@micro-framework` scope 的发布权限；项目已采用 MIT，根 `LICENSE` 会随发布包一起打包。
-2. 建立 GitHub `npm` environment。首次发布可将可用于 CI 发布的 granular token 保存为该环境的 `NPM_TOKEN` secret。
+1. 在 npm 中创建或加入 `island-chain` 组织，确认发布账号拥有 `@island-chain/*` 的发布权限。修改仓库包名不会自动注册组织或授予权限；项目已采用 MIT，根 `LICENSE` 会随发布包一起打包。
+2. 本地首次发布可通过 `npm login --auth-type=web --registry=https://registry.npmjs.org/` 完成浏览器登录和 2FA 验证，再用 `npm whoami --registry=https://registry.npmjs.org/` 检查身份，无需向聊天发送 token。
+   GitHub CI 发布需建立 `npm` environment。首次发布若使用 `NPM_TOKEN` secret，token 必须对目标包/scope 具备可直接发布的 Read and write (publish and stage) 权限，并满足 npm 的 2FA 策略；仅组织管理权限或 stage-only token 不能运行当前的 `npm publish` 流程。token 直接发布权限正在被弃用，应优先迁移到 Trusted Publisher；详见 [npm access tokens](https://docs.npmjs.com/about-access-tokens/)。
    已有包推荐逐包配置 npm Trusted Publisher：owner `van-fe`、repository `micro-framework`、workflow `npm.yml`、environment `npm`，允许 publish。
-   配置后可移除 token，使用工作流的 OIDC 身份。Node 24 提供兼容的 npm CLI；详见 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。
+   配置后可移除 token，使用工作流的 OIDC 身份。OIDC 要求 npm CLI 至少 `11.5.1`、Node 至少 `22.14.0`，工作流使用 Node 24；详见 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。
 3. 同步根和全部 workspace 的版本并用 Bun 更新锁文件，提交后创建匹配的 tag，例如当前版本 `v0.1.0`。
 4. 先手动运行 **Publish npm packages**，保持 `dry_run` 勾选，可先留空 tag 验证分支，或填写该 tag 验证版本；通过后发布对应 GitHub Release，或手动取消 dry-run。
 
@@ -41,8 +44,9 @@ VitePress 读取 Pages 返回的 base path，兼容项目子路径和自定义�
 
 ```bash
 # 本地仅打包及 dry-run，不进行真实发布；仍执行体积门禁。
-bun run release:prepare:npm
-RELEASE_TAG=v0.1.0 npm_config_offline=true node scripts/publish-npm.mjs --dry-run
+bun run release:prepare:npm &&
+  RELEASE_TAG=v0.1.0 npm_config_offline=true npm_config_userconfig=/dev/null \
+  npm_config_cache="$PWD/.artifacts/npm-cache" node scripts/publish-npm.mjs --dry-run
 ```
 
 ## 本地与 CI
@@ -77,12 +81,19 @@ GitHub Actions 的 `validate.yml` 在 push/PR 或手动触发时执行此门禁�
 
 后两个值是本次建立的回归预算，不是对外性能承诺。变更预算应附带测量结果与原因，不能仅为消除失败而上调。
 
-当前默认 Runtime 不包含 `@micro-framework/document-write` 或 `parse5`，产物检查通过实际模块图防止它们
-重新进入默认依赖。拆分后 Runtime Core 为 9,144 字节、默认 Runtime 为 60,383 字节、bootstrap 为 304 字节。
-默认 Runtime 相对拆分前的 112,016 字节减少约 46%，仍超过现有 50,000 字节上限，`check:artifacts` 因此失败。
-可选 `document-write` 包单独记录为 `documentWriteGzipBytes`，当前为 53,243 字节；它不计入默认 Runtime，
+当前默认 Runtime 不包含 `@island-chain/document-write` 或 `parse5`，产物检查通过实际模块图防止它们
+重新进入默认依赖。拆分时的历史测量为 Runtime Core 9,144 字节、默认 Runtime 60,383 字节、bootstrap 304 字节，
+默认 Runtime 相对拆分前的 112,016 字节减少约 46%。IslandChain 命名迁移后的本次测量为 Runtime Core **9,145 字节**、
+默认 Runtime **60,386 字节**、bootstrap **304 字节**，默认 Runtime 仍超过现有 50,000 字节上限，`check:artifacts` 因此失败。
+可选 `document-write` 包单独记录为 `documentWriteGzipBytes`，本次为 **53,243 字节**；它不计入默认 Runtime，
 但显式启用时仍会下载，其单独 gzip 大小不能与其他包简单相加来推导整体压缩大小。
 下文历史批次的通过记录不适用于当前产物。预算尚未调整，行为测试通过不代表发布门禁全部通过。
+
+本次命名迁移已通过严格类型、全 workspace 构建、192 项 Node 单元、507 项三引擎 Browser Mode 和 8 项发布脚本测试。
+为核验命名空间单独生成的 30 个 `@island-chain/*@0.1.0` 诊断 tarball 均通过 manifest、同版本依赖、exports、
+声明及 sourcemap、LICENSE、IslandChain README 和真实仓库 metadata 检查，源码与 sourcemap 内容未残留旧 scope。
+四框架 CLI 消费者已完成独立安装、类型及构建验收；30 包 dry-run 使用离线模式、空用户配置和仓库内缓存通过，未使用发布凭据或发布包。
+诊断打包不代表正式 `release:prepare:npm` 通过；正常发布流程仍受上述体积门禁阻止，完整应用 E2E 的本次结果以根 `UPDATES.md` 为准。
 
 ```bash
 bun run release:prepare
@@ -97,7 +108,7 @@ manifest 的 `workspace:*` 为同批版本，包含 dist 与用于声明映射�
 仅安装测试用 CLI 工具本身使用 tarball overrides；四种生成应用不改写 manifest、不注入 overrides，
 由临时 registry 提供同批 tarball，并校验安装前后的 package.json 完全一致。
 
-npm 目标为 public `@micro-framework/*` 包，版本以根 `package.json` 的 `0.1.0` 为准。
+npm 目标为 public `@island-chain/*` 包，版本以根 `package.json` 的 `0.1.0` 为准。
 项目采用 MIT；正式发布前仍需确认版本兼容政策，并按上文配置发布身份；本地准备不执行真实发布。
 
 ## 外部验收表

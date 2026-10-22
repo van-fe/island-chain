@@ -1,12 +1,12 @@
-# Why Micro Framework
+# Why IslandChain
 
-This comparison uses documented qiankun 2.10.16 and wujie 2.1.0 baselines and Micro Framework's recorded implementation evidence. Architectural expectations, internal benchmarks, and uncompleted external-runtime comparisons are kept distinct.
+This comparison uses documented qiankun 2.10.16 and wujie 2.1.0 baselines and IslandChain's recorded implementation evidence. Architectural expectations, internal benchmarks, and uncompleted external-runtime comparisons are kept distinct.
 
 Sources: [implementation status](/en/reference/implementation-status), [benchmarks](/en/reference/benchmarking), [qiankun guide](https://qiankun.umijs.org/zh/guide/), [API](https://qiankun.umijs.org/zh/api/), [releases](https://github.com/umijs/qiankun/releases), [wujie architecture](https://wujie-micro.github.io/doc/guide/), and [API](https://wujie-micro.github.io/doc/api/startApp.html).
 
 ## Why consider this architecture
 
-Micro Framework is designed for platforms that need predictable isolation, native ESM, explicit resource recovery, version governance, and observability. It remains in internal evaluation: a capability list or benchmark improvement does not establish production maturity.
+IslandChain is designed for platforms that need predictable isolation, native ESM, explicit resource recovery, version governance, and observability. It remains in internal evaluation: a capability list or benchmark improvement does not establish production maturity.
 
 Each instance imports code natively in its own iframe, owns its globals/prototypes/module graph, and can hard-reset that graph by destroying the iframe. DOM and CSS always belong to its ShadowRoot. Shared bridge layers handle Portal, Teleport, tokens, animation, focus, selection, and common cross-Realm brand checks rather than requiring per-application patches.
 
@@ -20,15 +20,15 @@ Default execution uses no eval, Function constructor, with, Blob modules, or run
 
 | Framework | Execution | Rendering | Tradeoff |
 | --- | --- | --- | --- |
-| Micro Framework | Native hidden iframe Realm per instance | Fixed per-instance ShadowRoot | Explicit reset and ownership, with iframe/bridge/identity costs |
+| IslandChain | Native hidden iframe Realm per instance | Fixed per-instance ShadowRoot | Explicit reset and ownership, with iframe/bridge/identity costs |
 | qiankun 2.10.16 | Non-iframe JavaScript sandbox | Default styling plus optional strict ShadowRoot or selector rewriting | Mature ecosystem and lower iframe overhead, with sandbox/cleanup semantics |
 | wujie 2.1.0 | Iframe JavaScript | Web Component/Shadow DOM with document proxying | Native-like Realm model, route sync/pre-execution/retention, with runtime conventions |
 
-None of these default modes should be treated as an unknown-code security container. Micro Framework's separate cross-origin visible sandbox mode has different rendering and compatibility semantics.
+None of these default modes should be treated as an unknown-code security container. IslandChain's separate cross-origin visible sandbox mode has different rendering and compatibility semantics.
 
 ## Capability comparison
 
-| Area | Micro Framework | qiankun baseline | wujie baseline |
+| Area | IslandChain | qiankun baseline | wujie baseline |
 | --- | --- | --- | --- |
 | Entry | HTML/ESM URLs with lifecycles | HTML URL or inline resources | URL/direct HTML, optional lifecycle adaptation |
 | Activation | activeWhen or manual mountApp | activeRule or loadMicroApp | setup/preload/start or framework components |
@@ -45,7 +45,7 @@ None of these default modes should be treated as an unknown-code security contai
 | Tooling | Diagnostics, CLI, migration, DevTools, SSR, offline, registry | Mature community and Umi | Framework wrappers, routing, plugins, degradation |
 | Maturity | Internal modern-browser evaluation | Established production ecosystem | Stable releases and production origins |
 
-An omitted equivalent can be a deliberate boundary: runtime replacement eases migration for some systems, whereas Micro Framework requires source transformation at build time for its native execution model.
+An omitted equivalent can be a deliberate boundary: runtime replacement eases migration for some systems, whereas IslandChain requires source transformation at build time for its native execution model.
 
 ## Compare performance fairly
 
@@ -53,7 +53,7 @@ Separate cold startup (network, parsing, boundaries, bootstrap, mount), steady e
 
 Architecturally, iframe creation adds startup/memory cost while prewarm shifts work earlier. keepAlive reuses state; HTTP caching reuses bytes, not module instances across Realms. These are expectations, not measured rankings. Application bundles, network, component libraries, browsers, and cleanup quality can reverse them.
 
-## Recorded Micro Framework results
+## Recorded IslandChain results
 
 Production local tests froze a baseline before correcting resource ownership, error cleanup, repeated HTML parsing, style scans, and real component Document retention.
 

@@ -1,5 +1,5 @@
-import { installDocumentBridge } from "@micro-framework/dom-bridge";
-import { createDomSurface } from "@micro-framework/dom-surface";
+import { installDocumentBridge } from "@island-chain/dom-bridge";
+import { createDomSurface } from "@island-chain/dom-surface";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 interface RealmProbe {

@@ -37,15 +37,15 @@ Default absolute overlays directly under application body/overlay with z-index a
 
 ## document.write compatibility
 
-**Disabled by default.** parse5 and streaming writes live in the separate optional `@micro-framework/document-write` package. Runtime neither imports nor downloads it automatically. Install the matching version and configure the host before loading applications:
+**Disabled by default.** parse5 and streaming writes live in the separate optional `@island-chain/document-write` package. Runtime neither imports nor downloads it automatically. Install the matching version and configure the host before loading applications:
 
 ```bash
-npm install @micro-framework/document-write
+npm install @island-chain/document-write
 ```
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { installDocumentWrite } from "@micro-framework/document-write";
+import { createRuntime } from "@island-chain/runtime";
+import { installDocumentWrite } from "@island-chain/document-write";
 
 const runtime = createRuntime({
   documentBridge: {
@@ -76,7 +76,7 @@ Inline written modules use native asynchronous scheduling without a portable com
 Add plugins only for real component/library requirements. Host-configured plugins install synchronously before entry import; application execution stays native in the iframe.
 
 ```ts
-import { createRuntime, type DocumentBridgePlugin } from "@micro-framework/runtime";
+import { createRuntime, type DocumentBridgePlugin } from "@island-chain/runtime";
 
 const legacyWidgetBridge = {
   name: "legacy-widget-root",

@@ -55,7 +55,7 @@ export function codemodMigrationSource(options: SourceMigrationScanOptions): Sou
         edits.push({
           start: region.offset + node.moduleSpecifier.getStart(file) + 1,
           end: region.offset + node.moduleSpecifier.getEnd() - 1,
-          text: "@micro-framework/compat-api",
+          text: "@island-chain/compat-api",
         });
       }
       ts.forEachChild(node, visit);

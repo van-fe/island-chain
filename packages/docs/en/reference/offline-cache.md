@@ -1,11 +1,11 @@
 # Host-managed offline caching
 
-`@micro-framework/offline-cache` uses one host-registered Service Worker and manages production resources by application/version. DOM Guard continues blocking application iframe SW registration to prevent competing origin-wide scopes and caches.
+`@island-chain/offline-cache` uses one host-registered Service Worker and manages production resources by application/version. DOM Guard continues blocking application iframe SW registration to prevent competing origin-wide scopes and caches.
 
 ## Build configuration
 
 ```ts
-import { microHost } from "@micro-framework/vite-plugin";
+import { microHost } from "@island-chain/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -18,7 +18,7 @@ The build emits micro-frame-offline-worker.js at its root for the default `/` sc
 ## Cache an application version
 
 ```ts
-import { createOfflineCacheManager } from "@micro-framework/offline-cache";
+import { createOfflineCacheManager } from "@island-chain/offline-cache";
 
 const offline = await createOfflineCacheManager({
   allowedOrigins: [
@@ -46,8 +46,8 @@ Every cache operation also fetches the actual same-origin Realm HTML. The origin
 Custom Runtime realmDocumentUrl must match the cache manager:
 
 ```ts
-import { createRuntime } from "@micro-framework/runtime";
-import { createOfflineCacheManager } from "@micro-framework/offline-cache";
+import { createRuntime } from "@island-chain/runtime";
+import { createOfflineCacheManager } from "@island-chain/offline-cache";
 
 const realmDocumentUrl = "/shell/realm.html";
 const runtime = createRuntime({ realmDocumentUrl });

@@ -16,7 +16,7 @@ async function fixture(t) {
     await cp(new URL(name, import.meta.url), join(root, "scripts", name));
   }
   const version = "0.0.1";
-  const name = "@micro-framework/runtime";
+  const name = "@island-chain/runtime";
   await writeFile(join(root, "package.json"), JSON.stringify({ version }));
   await writeFile(join(root, "packages/runtime/package.json"), JSON.stringify({ name, version }));
   const bytes = Buffer.from("test artifact: fake npm never contacts a registry");

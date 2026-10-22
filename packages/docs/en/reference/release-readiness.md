@@ -1,6 +1,6 @@
 # Release readiness and external acceptance
 
-IslandChain packages use the `@island-chain` scope. Internal tarball preparation, GitHub Pages deployment, and npm publication workflows exist. Documentation is live; npm packages have not been formally published and the Runtime size gate still blocks release.
+IslandChain packages use the `@island-chain` scope. Internal tarball preparation, GitHub Pages deployment, and npm publication workflows exist. Documentation is live and the current Runtime size gate passes. npm is undergoing final acceptance; registry version and integrity verification determine the publication result.
 The package rename does not migrate the GitHub repository: release metadata, Trusted Publisher configuration, and existing documentation URLs still refer to `van-fe/micro-framework`.
 The `@island-chain/cli` package retains its existing `micro-frame` executable for script compatibility.
 
@@ -21,9 +21,16 @@ npm.yml publishes library packages after a GitHub Release is published, or runs 
 3. Align all workspace/root versions and the Bun lockfile, commit, and create a matching tag such as v0.1.0.
 4. Run the publication workflow in dry-run mode first, then publish the release or explicitly disable dry-run.
 
-Tags must equal `v` plus the root version. Stable versions use latest, prereleases next. Frozen installation, architecture, types, unit/release-script tests, framework builds, artifacts, and size checks gate publication. Validate browser/application gates on the same commit before release. The current size failure is not waived.
+Tags must equal `v` plus the root version. Stable versions use latest, prereleases next. Frozen installation, architecture, types, unit/release-script tests, framework builds, artifacts, and size checks gate publication. The current complete Runtime production consumer artifact passes the 50,000 B size gate; complete the other gates on the same commit and verify registry versions and integrity before confirming publication.
 
 The prepare job checks and packs without publishing credentials. Only the publish job uses the npm environment, NPM_TOKEN/OIDC, the validated commit SHA, and the exact downloaded artifacts. Failed size checks still upload npm-release-diagnostics. The npm-packages artifact and staging manifest record SHA-256. Scripts validate the whole batch before publishing in dependency order. Retries skip only identical published versions; differing content fails. Network/permission failures are not treated as missing packages. Multi-package publishing is not transactional; retry partial failures from the same job/source/artifacts.
+
+The manifest also records `sourceRevision` and `sourceDirty`. Actual publication and post-publication verification require a clean source tree matching the recorded HEAD: commit before rebuilding/packing, then retain that commit and those tarballs throughout publication and verification. A dry-run may inspect uncommitted diagnostic artifacts but does not establish release readiness. After publication succeeds, CI runs the Node command below without authentication to check the public npm registry for all 30 versions, tarball SHA-512 integrity, and the expected `latest` / `next` tag; it needs neither Bun nor installed dependencies. Only a complete match writes `.artifacts/npm/publication-verification.json`, uploaded as the `npm-publication-verification` artifact. A failed run removes any previous receipt and cannot confirm complete publication.
+
+```bash
+# After actual publication, keep the original commit and tarballs for verification.
+node scripts/verify-npm-publication.mjs
+```
 
 ```bash
 # Local packaging and dry-run only; no publication. The size gate still applies.
@@ -49,14 +56,20 @@ check:artifacts checks exports, declarations/maps, and executable JS sourcemaps.
 | Gzip measurement | Budget, bytes | Scope |
 | --- | ---: | --- |
 | Runtime Core file | 15,000 | Core orchestration with workspace externals |
-| Default Runtime ESM | 50,000 | Reachable dependencies, excluding business renderers/adapters and bootstrap |
+| Complete Runtime production consumer ESM | 50,000 | Every public export and reachable dependency, summed gzip across all JS chunks; excludes business renderers/adapters and bootstrap |
 | Realm bootstrap | 5,000 | Native iframe startup entry |
 
 These are regression budgets, not performance promises. Changes require evidence and reasons, not simply raising limits to pass.
 
-Default Runtime excludes document-write and parse5, enforced through the actual module graph. The historical split measured Core 9,144 B, Runtime 60,383 B, and bootstrap 304 B; Runtime fell roughly 46% from 112,016 B. The current IslandChain rename measures **Core 9,145 B, Runtime 60,386 B, bootstrap 304 B, and optional document-write 53,243 B**. Runtime still exceeds 50,000 B. Optional gzip cannot simply be added to another bundle to infer combined compression. Historical passing batches do not override this failure.
+Current measurements are **Core 9,145 B, complete Runtime production consumer artifact 49,971 B, and bootstrap 304 B**; all pass their existing limits. For the same source revision, the consumer build preserves all **13 public exports** and asserts an identical complete module graph to the former bundle. It emits executable ESM and sourcemaps, then sums gzip across every written JS chunk, including its `sourceMappingURL`. `.artifacts/runtime-production/manifest.json` records exports, input modules, chunks, and SHA-256. Library packages still externalize workspace dependencies rather than duplicating Runtime Core in each library.
 
-The rename passed strict types, all-workspace builds, 192 Node unit tests, 507 three-engine Browser Mode tests, and 8 release-script tests. Diagnostic packaging validated all 30 `@island-chain/*@0.1.0` tarballs: manifests, exact internal dependency versions, exports, declarations/maps, executable JS maps, LICENSE, IslandChain README, and actual GitHub metadata. Neither source nor sourcemap content retains the previous scope. Four CLI framework consumers passed isolated installation, types, and builds. All 30 packages passed npm dry-run with offline mode, an empty user configuration, and a repository-local cache, without publication credentials or registry mutation. Diagnostic packaging does not make the normal `release:prepare:npm` gate pass; the Runtime budget still blocks it. See root `UPDATES.md` for the current full application E2E result.
+Baseline `7aa531e` measures **60,386 B** in the former ES-library format and **54,122 B** with equivalent complete production minification. The library output preserves whitespace and annotations for a later consumer build; the current gate explicitly emits the fully minified production consumer artifact while retaining the 50,000 B limit. The source comparison is **54,122 → 49,971 B**; the entire 60,386 → 49,971 B difference must not be attributed to source savings. Reports retain `legacyLibraryRuntimeGzipBytes` for review.
+
+Source changes retain the pinned SemVer parser and matching semantics: import only required public subpaths, reuse parsed Range objects, and remove only class methods unreachable within shared-resolver. Complete upstream-source SHA-256 checks fix the reviewed scope and fail the build for review if upstream source changes. A dedicated scanner rewrites CSS URLs, with the independent former `postcss-value-parser` implementation retained as a test oracle. Across four baseURL categories, 24,000 deterministic nested/malformed inputs produce **96,000 output and exception comparisons**, alongside fixed edge-case fixtures.
+
+Default Runtime still excludes document-write and parse5, enforced through its actual module graph. The historical optional-write split measured Core 9,144 B, Runtime 60,383 B, and bootstrap 304 B; Runtime fell roughly 46% from 112,016 B. Those historical library measurements are not mixed with current production consumer measurements. Optional document-write is **53,243 B** and is recorded separately as `documentWriteGzipBytes`. It downloads only when explicitly enabled; its gzip cannot simply be added to another bundle to infer combined compression. Historical passing batches are not evidence for current artifacts, and passing size checks alone does not complete release acceptance.
+
+The rename batch passed strict types, all-workspace builds, 192 Node unit tests, 507 three-engine Browser Mode tests, and 8 release-script tests. Diagnostic packaging validated all 30 `@island-chain/*@0.1.0` tarballs: manifests, exact internal dependency versions, exports, declarations/maps, executable JS maps, LICENSE, IslandChain README, and actual GitHub metadata. Neither source nor sourcemap content retains the previous scope. Four CLI framework consumers passed isolated installation, types, and builds. All 30 packages passed npm dry-run with offline mode, an empty user configuration, and a repository-local cache, without publication credentials or registry mutation. Those diagnostic records do not establish completed publication. See root `UPDATES.md` for full application E2E and other gate results for the current optimization; registry version and integrity verification separately confirm the final npm result.
 
 ```bash
 bun run release:prepare

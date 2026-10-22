@@ -38,7 +38,7 @@ bun run benchmark
 bun run docs:build
 ```
 
-verify includes artifacts/size and installed-tarball template acceptance. See [release readiness](/en/reference/release-readiness) for CI and real-device requirements. A known size failure means a complete verify pass cannot be claimed.
+verify includes artifacts/size and installed-tarball template acceptance. The current Runtime size gate passes; this alone does not establish a complete verify pass. See [release readiness](/en/reference/release-readiness) for CI, publication verification, and real-device requirements.
 
 ## Unit contracts
 

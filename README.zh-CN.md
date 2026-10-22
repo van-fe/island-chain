@@ -221,15 +221,18 @@ bun scripts/upstream-issues.mjs check
   预取兜底问题。
 - 已验证全局变量、原型、模块实例、DOM 查询和 CSS 隔离，React Portal、Vue Teleport、React/Vue 3/Vue 2 组件库 Tooltip/Menu、双实例、快速路由取消和销毁清理。
 - Playwright WebKit 不等于真实 Safari；仓库分别保留三引擎无头门禁与 macOS SafariDriver 门禁。iOS Safari 和物理移动设备仍需外部设备验证。
-- 拆出可选写入实现后，默认 Runtime 从 `112,016 B gzip` 降至 `60,383 B gzip`，减少约 46%；可选包单独为
-  `53,243 B gzip`。默认 Runtime 仍超过现有 `50,000 B` 预算，产物体积门禁未通过，尚未满足发布条件。
+- 完整默认 Runtime 生产消费产物为 `49,971 B gzip`，已通过 `50,000 B` 体积门禁，保留全部 13 个公开导出和完整模块图。
+  `7aa531e` 基线按旧 ES library 口径为 `60,386 B`，按同等完整生产压缩口径为 `54,122 B`；源码优化应与后者比较。
+  Runtime Core 为 `9,145 B`、bootstrap 为 `304 B`，独立可选 `document-write` 为 `53,243 B`。
+  测量包含所有 JS chunk 的 gzip 总和与实际 sourcemap URL，详见[发布验收](packages/docs/reference/release-readiness.md)。
 
 完整状态见 [实现状态](packages/docs/reference/implementation-status.md)，浏览器能力与硬限制见 [浏览器支持](packages/docs/reference/browser-support.md)。总体规划保留在 [RODEMAP.md](RODEMAP.md)。
 
 ## 文档站
 
 2026-09-07 新增：四框架 CLI 独立预览与 tarball 消费者验收（24/24）、React/Vue 3 Hydration、CI 配置、私有
-tarball 准备、产物完整性与体积预算。文档已通过 GitHub Actions 构建并部署；尚未正式发布 npm 包，实机与外部生产验收项见上述发布文档。
+tarball 准备、产物完整性与体积预算。文档已通过 GitHub Actions 构建并部署，当前 Runtime 体积门禁已通过。
+正式发布结果以 registry 版本与完整性验收为准；实机与外部生产验收项见上述发布文档。
 
 文档站位于 `packages/docs`，使用 VitePress 构建：
 

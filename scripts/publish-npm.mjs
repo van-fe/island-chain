@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { root, workspacePackages } from "./workspace-packages.mjs";
 import { publicationOrder, releaseVersion } from "./release-plan.mjs";
+import { assertReleaseSource, readReleaseSource } from "./release-source.mjs";
 
 const dryRun = process.argv.includes("--dry-run");
 const packages = await workspacePackages();
@@ -12,6 +13,7 @@ const { version } = JSON.parse(await readFile(resolve(root, "package.json"), "ut
 const tag = releaseVersion(packages, version, process.env.RELEASE_TAG);
 const output = resolve(root, ".artifacts/npm");
 const release = JSON.parse(await readFile(resolve(output, "manifest.json"), "utf8"));
+if (!dryRun) assertReleaseSource(release, readReleaseSource(root));
 assert.equal(release.purpose, "npm-publication");
 assert.equal(release.artifacts.length, packages.length);
 assert.equal(new Set(release.artifacts.map(({ name }) => name)).size, packages.length);
@@ -44,7 +46,9 @@ for (const { manifest } of publicationOrder(packages)) {
   plan.push(tarball);
 }
 for (const tarball of plan) {
+  if (!dryRun) assertReleaseSource(release, readReleaseSource(root));
   execFileSync("npm", ["publish", tarball, "--access", "public", "--tag", tag,
     "--registry", registry, "--ignore-scripts", ...(dryRun ? ["--dry-run"] : [])], { stdio: "inherit" });
 }
 console.log(`${dryRun ? "Validated" : "Published"} ${plan.length} npm packages (${tag}).`);
+if (dryRun) console.log("Diagnostic dry-run does not enforce clean source binding and does not establish release readiness.");

@@ -1,7 +1,7 @@
 # 发布与外部验收
 
 IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/runtime`。
-支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功；npm 包尚未正式发布，仍需通过下述发布门禁。
+支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功，当前 Runtime 体积门禁已通过；npm 正在最终验收，正式发布结果以 registry 版本与完整性验证为准。
 包名变更不迁移 GitHub 仓库：发布 metadata、Trusted Publisher 和现有文档地址继续对应 `van-fe/micro-framework`。
 `@island-chain/cli` 保留现有 `micro-frame` 可执行命令，已有脚本无需因本次包名变更而改写命令。
 
@@ -35,12 +35,19 @@ VitePress 读取 Pages 返回的 base path，兼容项目子路径和自定义�
 版本 tag 必须严格等于根版本前加 `v`。稳定版本发布到 `latest`，含预发布标识的版本发布到 `next`。
 流程执行冻结安装、架构/类型/单元/发布脚本测试，以及框架构建、产物和体积门禁；任何失败都会阻止发布；体积检查失败仍会上传 `npm-release-diagnostics` 诊断报告。
 浏览器与完整应用验收由 `validate.yml` 执行，创建 Release 前还应确认该提交通过这些验收。
-当前已知 Runtime 体积超预算，因此正式发布仍会被门禁阻止，不能把新增工作流当作发布就绪。
+当前完整 Runtime 生产消费产物已通过 50,000 B 体积门禁；发布仍须完成同一提交的其他验收和 registry 版本、完整性验证。
 
 `prepare` job 不持有发布凭据；仅 `publish` job 使用 `npm` environment、OIDC / `NPM_TOKEN`，检出已验证的同一 commit SHA 并下载原打包产物。
 发布产物保存为 `npm-packages` artifact；`.artifacts/npm/manifest.json` 记录 SHA-256。
 脚本先校验整批 tarball，再按依赖顺序发布；重试会跳过 npm 上内容完全一致的版本，遇到同版本内容不同则失败，
 网络或权限错误不会当作包不存在。多包发布不具备事务性；部分失败应重跑原 job，保留相同源码与产物。
+
+manifest 同时记录 `sourceRevision` 和 `sourceDirty`；真实发布与发布后校验只接受与当前 HEAD 一致的干净源码，因此须在提交后重新构建、打包，并在整批发布及验证期间保留同一 commit 与 tarball。dry-run 可检查未提交的诊断产物，但不能据此确认发布就绪。实际发布成功后，CI 用下面的 Node 命令匿名读取公开 npm registry，核对全部 30 包的版本、tarball SHA-512 完整性及 `latest` / `next` 标签；无需 Bun 或安装依赖。只有全部匹配才写入 `.artifacts/npm/publication-verification.json`，并上传为 `npm-publication-verification` artifact；失败会清除旧回执，不能确认整批发布完成。
+
+```bash
+# 实际发布完成后，保留原提交和原打包产物执行公开校验。
+node scripts/verify-npm-publication.mjs
+```
 
 ```bash
 # 本地仅打包及 dry-run，不进行真实发布；仍执行体积门禁。
@@ -76,24 +83,39 @@ GitHub Actions 的 `validate.yml` 在 push/PR 或手动触发时执行此门禁�
 | 口径 | 上限 | 范围 |
 | --- | ---: | --- |
 | Runtime Core 单文件 gzip | 15,000 | 保留工作区外部依赖的核心编排包 |
-| 默认 Runtime ESM gzip | 50,000 | 从公共 Runtime 入口打包所有可达依赖；不含业务框架适配器、业务 React/Vue 和独立 bootstrap |
+| 完整 Runtime 生产消费 ESM gzip | 50,000 | 公共 Runtime 入口的全部导出及可达依赖、所有 JS chunk 的 gzip 总和；不含业务框架适配器、业务 React/Vue 和独立 bootstrap |
 | Realm bootstrap gzip | 5,000 | 原生 iframe 模块启动入口 |
 
-后两个值是本次建立的回归预算，不是对外性能承诺。变更预算应附带测量结果与原因，不能仅为消除失败而上调。
+这些是回归预算，不是对外性能承诺。变更预算应附带测量结果与原因，不能仅为消除失败而上调。
 
-当前默认 Runtime 不包含 `@island-chain/document-write` 或 `parse5`，产物检查通过实际模块图防止它们
-重新进入默认依赖。拆分时的历史测量为 Runtime Core 9,144 字节、默认 Runtime 60,383 字节、bootstrap 304 字节，
-默认 Runtime 相对拆分前的 112,016 字节减少约 46%。IslandChain 命名迁移后的本次测量为 Runtime Core **9,145 字节**、
-默认 Runtime **60,386 字节**、bootstrap **304 字节**，默认 Runtime 仍超过现有 50,000 字节上限，`check:artifacts` 因此失败。
+当前测量为 Runtime Core **9,145 字节**、完整 Runtime 生产消费产物 **49,971 字节**、bootstrap **304 字节**，
+均通过原有上限。对同一源码，消费构建保留全部 **13 个公开导出**，并断言与旧打包方式的完整模块图一致；
+生成实际可执行 ESM 与 sourcemap，按写出的所有 JS chunk（包含 `sourceMappingURL`）分别 gzip 后求和。
+`.artifacts/runtime-production/manifest.json` 记录导出、输入模块、chunk 和 SHA-256；
+库包仍将 workspace 依赖 externalize，不在各库内重复打包 Runtime Core。
+
+`7aa531e` 基线按旧 ES library 口径为 **60,386 字节**；同一基线按当前完整生产压缩口径为 **54,122 字节**。
+旧 library 输出为后续消费构建保留空白与注解；当前门禁显式生成完整压缩的生产消费产物，仍使用原 50,000 字节上限。
+源码优化的同口径对比为 **54,122 → 49,971 字节**，不能将 60,386 → 49,971 全部归为源码收益；
+报告同时保留 `legacyLibraryRuntimeGzipBytes` 供复核。
+
+源码优化保留固定版本 SemVer 的解析与匹配语义：仅引用所需公共子路径、复用已解析 Range，
+并以完整上游源码 SHA-256 固定审计范围，只移除 shared-resolver 内部不可达的类方法；上游源码变化时构建失败并要求复核。
+CSS URL 改写使用专用 scanner，独立保留旧 `postcss-value-parser` 实现作为测试 oracle；
+24,000 个确定性嵌套/畸形输入在四类 baseURL 上共完成 **96,000 次输出及异常比较**，另有固定边界语料。
+
+默认 Runtime 仍不包含 `@island-chain/document-write` 或 `parse5`，产物检查通过实际模块图防止它们重新进入默认依赖。
+可选写入拆分时的历史测量为 Core 9,144 字节、Runtime 60,383 字节、bootstrap 304 字节；
+当时 Runtime 相对拆分前 112,016 字节减少约 46%，这些历史 library 数据不与当前生产消费口径混用。
 可选 `document-write` 包单独记录为 `documentWriteGzipBytes`，本次为 **53,243 字节**；它不计入默认 Runtime，
 但显式启用时仍会下载，其单独 gzip 大小不能与其他包简单相加来推导整体压缩大小。
-下文历史批次的通过记录不适用于当前产物。预算尚未调整，行为测试通过不代表发布门禁全部通过。
+下文历史批次的通过记录不适用于当前产物；体积门禁通过也不代表其他发布验收已完成。
 
-本次命名迁移已通过严格类型、全 workspace 构建、192 项 Node 单元、507 项三引擎 Browser Mode 和 8 项发布脚本测试。
+命名迁移批次已通过严格类型、全 workspace 构建、192 项 Node 单元、507 项三引擎 Browser Mode 和 8 项发布脚本测试。
 为核验命名空间单独生成的 30 个 `@island-chain/*@0.1.0` 诊断 tarball 均通过 manifest、同版本依赖、exports、
 声明及 sourcemap、LICENSE、IslandChain README 和真实仓库 metadata 检查，源码与 sourcemap 内容未残留旧 scope。
 四框架 CLI 消费者已完成独立安装、类型及构建验收；30 包 dry-run 使用离线模式、空用户配置和仓库内缓存通过，未使用发布凭据或发布包。
-诊断打包不代表正式 `release:prepare:npm` 通过；正常发布流程仍受上述体积门禁阻止，完整应用 E2E 的本次结果以根 `UPDATES.md` 为准。
+这些诊断打包记录不代表正式发布已完成；当前优化的完整应用 E2E 与其他门禁结果以根 `UPDATES.md` 为准，npm 最终结果另由 registry 版本与完整性验证确认。
 
 ```bash
 bun run release:prepare

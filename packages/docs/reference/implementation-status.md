@@ -1,6 +1,6 @@
 # 实现状态
 
-更新日期：2026-09-08。只有有源码和自动化证据的条目才标为已实现。
+更新日期：2026-10-22。只有有源码和自动化证据的条目才标为已实现；历史测试批次仅描述各自版本。
 
 ## 已实现
 
@@ -18,7 +18,7 @@
 - Vite manifest 在最终文件写出后重新计算 SRI/签名，覆盖外部/隐藏/内联 sourcemap。
 
 - 2026-09-07 工程补齐：CLI 四类模板通过正式 Runtime 独立运行，tarball 消费者安装/typecheck/build 和三引擎开发/生产页面验收 24/24；React/Vue 3 适配器提供 hydrate，生产测试增加节点复用、立即 update、交互状态保留与销毁。
-- DOM/Entry JS sourcemap、公开类型 contracts 依赖、产物与完整 Runtime 体积门禁、内部私有 tarball 准备与 GitHub Actions 配置已加入。远端 CI 与公开发布尚未执行；详见[发布与外部验收](/reference/release-readiness)。
+- DOM/Entry JS sourcemap、公开类型 contracts 依赖、产物与完整 Runtime 体积门禁、内部私有 tarball 准备与 GitHub Actions 配置已加入。当前体积门禁已通过；远端 CI 和 npm registry 验收各自记录，详见[发布与外部验收](/reference/release-readiness)。
 
 - Bun workspace、Vite 8.2.2、严格 TypeScript、ESM、声明与 sourcemap 构建。
 - 按能力拆分的 contracts、Entry、DOM Surface、Document Bridge、Realm Host、Runtime Core、兼容 API、公共 facade 和五类适配器。
@@ -168,5 +168,6 @@
 
 架构 PoC、Runtime MVP 与 Phase 6 核心扩展路径可运行，适合继续内部验证；尚未达到生产通用发布标准。下一里程碑应优先完成 iOS/物理移动设备门禁、业务专用组件/插件矩阵与外部生产环境长期报告。
 
-2026-09-08 新增流式写入等兼容能力后，完整 Runtime 为 100,468 字节 gzip，超出 50,000 字节预算；
-当前产物体积门禁失败，历史通过记录不能代替本批结果。测量口径与后续处理见[发布与外部验收](/reference/release-readiness)。
+当前完整 Runtime 生产消费产物为 **49,971 字节 gzip**，已通过保持不变的 **50,000 字节**预算；全部 13 个公开导出和完整模块图均保留。
+`7aa531e` 基线按同等生产压缩口径为 54,122 字节，旧 ES library 口径为 60,386 字节，两种口径不混作源码收益。
+npm 发布正在最终验收，正式结果以 registry 版本与完整性验证为准；测量与发布证据见[发布与外部验收](/reference/release-readiness)。

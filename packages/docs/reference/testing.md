@@ -35,7 +35,7 @@ node scripts/diagnose-webkit-context-navigation.mjs --plain --no-route --batch-s
 ## 完整门禁
 
 日常统一入口为 `bun run verify`；它也包含产物/体积检查和 tarball 模板验收。
-CI、发布产物及实机要求见[发布与外部验收](/reference/release-readiness)。
+当前 Runtime 体积门禁已通过，但单项通过不代表完整 `verify` 通过；CI、发布验证及实机要求见[发布与外部验收](/reference/release-readiness)。
 
 ```bash
 bun install --frozen-lockfile

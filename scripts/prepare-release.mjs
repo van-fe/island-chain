@@ -4,8 +4,10 @@ import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { root, workspacePackages } from "./workspace-packages.mjs";
+import { readReleaseSource } from "./release-source.mjs";
 
 const packages = await workspacePackages();
+const source = readReleaseSource(root);
 const publishable = process.argv.includes("--publishable");
 const { version: rootVersion } = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 if (packages.some(({ manifest }) => manifest.version !== rootVersion)) {
@@ -49,8 +51,13 @@ try {
     artifacts.push({ name: manifest.name, version: manifest.version, file: basename(tarball),
       sha256: createHash("sha256").update(await readFile(tarball)).digest("hex") });
   }
+  const completedSource = readReleaseSource(root);
+  if (completedSource.sourceRevision !== source.sourceRevision || completedSource.sourceDirty !== source.sourceDirty) {
+    throw new Error("Source changed while preparing release artifacts; rebuild the complete batch");
+  }
   await writeFile(resolve(output, "manifest.json"), JSON.stringify({
     generatedAt: new Date().toISOString(),
+    ...source,
     purpose: publishable ? "npm-publication" : "internal-installation-validation", published: false,
     artifacts,
   }, null, 2) + "\n");

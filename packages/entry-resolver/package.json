@@ -13,8 +13,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@island-chain/contracts": "workspace:*",
-    "postcss-value-parser": "4.2.0"
+    "@island-chain/contracts": "workspace:*"
   },
-  "devDependencies": { "typescript": "6.0.3", "vite": "8.2.2" }
+  "devDependencies": { "postcss-value-parser": "4.2.0", "typescript": "6.0.3", "vite": "8.2.2" }
 }

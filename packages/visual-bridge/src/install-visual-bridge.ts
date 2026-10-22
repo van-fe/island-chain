@@ -43,14 +43,10 @@ export function installVisualBridge(
   const fixedOffsetParentBridge = installFixedOffsetParentBridge(frameWindow, hostWindow);
   const mediaQueryBridge = installMediaQueryBridge(frameWindow, hostWindow);
   const observerBridges = installObserverBridges(frameWindow, hostWindow);
-  defineGetter(frameWindow, "devicePixelRatio", () => hostWindow.devicePixelRatio);
-  defineGetter(frameWindow, "visualViewport", () => hostWindow.visualViewport);
-  defineGetter(frameWindow, "innerWidth", () => hostWindow.innerWidth);
-  defineGetter(frameWindow, "innerHeight", () => hostWindow.innerHeight);
-  defineGetter(frameWindow, "scrollX", () => hostWindow.scrollX);
-  defineGetter(frameWindow, "scrollY", () => hostWindow.scrollY);
-  defineGetter(frameWindow, "pageXOffset", () => hostWindow.pageXOffset);
-  defineGetter(frameWindow, "pageYOffset", () => hostWindow.pageYOffset);
+  for (const property of [
+    "devicePixelRatio", "visualViewport", "innerWidth", "innerHeight",
+    "scrollX", "scrollY", "pageXOffset", "pageYOffset",
+  ] as const) defineGetter(frameWindow, property, () => hostWindow[property]);
 
   for (const constructorName of [
     "Animation",

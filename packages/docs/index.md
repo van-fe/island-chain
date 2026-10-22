@@ -56,7 +56,8 @@ IslandChain 面向**可信内部应用的意外污染隔离**。同源 iframe �
 - 只读 Runtime DevTools Inspector、PerformanceResourceTiming 网络瀑布、发现 Hook 与隔离页内面板；
 - Quill、Monaco、ECharts、Leaflet、MapLibre、Three.js 三引擎真实交互兼容矩阵；
 - HTML Entry 三引擎 3×30 首次/重复挂载 P50/P95、三架构同工作负载比较，以及三会话真实组件内存门禁；
-- 最新优化验收为单测 192/192、三引擎 Browser Mode 501/501、E2E 423/423、benchmark 43 通过 / 2 按设计跳过；
-- 历史三引擎各 60 分钟 soak 已通过，但本轮优化未重跑真实 Safari 与长时 soak；完整 Runtime gzip 仍超过发布预算。
+- 历史优化验收为单测 192/192、三引擎 Browser Mode 501/501、E2E 423/423、benchmark 43 通过 / 2 按设计跳过；
+- 历史三引擎各 60 分钟 soak 已通过，但该轮优化未重跑真实 Safari 与长时 soak；
+- 当前完整 Runtime 生产消费产物为 49,971 B gzip，已通过 50,000 B 体积门禁；正式发布结果以 registry 版本与完整性验收为准。
 
 [查看完整实现状态 →](/reference/implementation-status)

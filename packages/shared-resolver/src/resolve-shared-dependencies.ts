@@ -3,7 +3,9 @@ import type {
   SharedDependencyRequirements,
   SharedDependencySource,
 } from "@island-chain/contracts";
-import { maxSatisfying, valid, validRange } from "semver";
+import valid from "semver/functions/valid.js";
+import maxSatisfying from "semver/ranges/max-satisfying.js";
+import Range from "semver/classes/range.js";
 import {
   SharedDependencyResolutionError,
   type ResolvedModulePreload,
@@ -87,7 +89,11 @@ function selectSource(
   scope?: string,
 ): NormalizedSource {
   assertSpecifier(specifier, scope);
-  if (!range.trim() || !validRange(range)) {
+  let compiledRange: Range | undefined;
+  if (range.trim()) {
+    try { compiledRange = new Range(range); } catch { /* Report the public resolution error below. */ }
+  }
+  if (!compiledRange) {
     throw new SharedDependencyResolutionError(
       "invalid-range",
       `Shared dependency ${specifier} has invalid SemVer range ${JSON.stringify(range)}.`,
@@ -96,7 +102,7 @@ function selectSource(
     );
   }
   const sources = normalizeCatalog(specifier, catalog, baseURL, scope);
-  const selectedVersion = maxSatisfying(sources.map((source) => source.version), range);
+  const selectedVersion = maxSatisfying(sources.map((source) => source.version), compiledRange);
   const selected = sources.find((source) => source.version === selectedVersion);
   if (!selected) {
     throw new SharedDependencyResolutionError(

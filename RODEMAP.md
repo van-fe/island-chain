@@ -2,9 +2,14 @@
 
 > 状态：Phase 0–6 核心能力已实现，进入真实设备与外部生产验证  
 > 文档版本：0.5  
-> 更新日期：2026-09-09
+> 更新日期：2026-10-22
 
 ## 0. 当前执行状态
+
+- 2026-10-22：完整 Runtime 生产消费产物为 49,971 B gzip，保留全部 13 个公开导出和完整模块图，已通过原 50,000 B 体积门禁。
+  `7aa531e` 基线按同等生产压缩口径为 54,122 B，旧 ES library 口径为 60,386 B，两种口径不混作源码收益。
+  npm 正在最终验收，正式发布结果以 registry 版本与完整性验证为准；详见 `packages/docs/reference/release-readiness.md`。
+  以下带日期批次描述各自历史版本的结果，旧体积失败不代表当前产物。
 
 - 2026-09-09 第四批上游采集：新增 qiankun/wujie 各10条无标签补充报告，累计140条；本批2条修复、8条所列范围回归通过、10条部分覆盖。单测174、三引擎Browser Mode 483、E2E 423、生产/SSR/离线18通过，真实Safari未运行。Runtime gzip 110138字节超过50000字节预算，发布门禁仍失败；挂起CSS恢复等剩余条件见 `tests/upstream-issues/README.md`。
 
@@ -32,7 +37,7 @@
   CDN/弱网与长期生产报告。
 - 迁移扫描已补齐 Sass 缩进语法与 Stylus AST，组件矩阵已加入 Three.js，宿主离线缓存已加入孤儿回收、
   配额不足 LRU 恢复与目标旧版本保护。
-- Asset Resolver 已使用 CSS value AST 与 srcset tokenizer 覆盖 URL/URL 列表属性、data URL srcset、SVG 引用和
+- Asset Resolver 使用经旧 parser 差分验证的专用 CSS URL scanner 与 srcset tokenizer，覆盖 URL/URL 列表属性、data URL srcset、SVG 引用和
   `image-set()`；fixed viewport 浮层根会在分步构建的 dialog 子树出现前同步预标记，活动 motion 按浮层根跟踪，
   避免框架在进入动画中途重定位。WebKit 与组件库兜底定时器同刻结束时可能发出 `animationcancel`，门禁会验证
   已运行完整时长且进入稳定终态，提前取消仍失败。

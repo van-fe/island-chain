@@ -46,7 +46,7 @@ Isolation checks must prove no accidental host/sibling global or CSS pollution, 
 
 Compatibility checks require native static/dynamic ESM, lifecycle updates/cleanup in supported frameworks, default viewport overlays with application ownership, explicit local containers, real menus/tooltips/dialogs, routing refresh/back/forward/races, and actual component interactions.
 
-Performance uses measured startup/retention/resource thresholds rather than slogans. Runtime Core's budget is 15,000 gzip bytes; the public default Runtime has a separate 50,000-byte gate. Current output still exceeds the latter. Stability requires bounded resources, repeated lifecycle/failure cleanup, and sustained deployment evidence. See [benchmarks](/en/reference/benchmarking) and [release readiness](/en/reference/release-readiness).
+Performance uses measured startup/retention/resource thresholds rather than slogans. Runtime Core's budget is 15,000 gzip bytes; the public default Runtime has a separate 50,000-byte gate. The current complete Runtime production consumer artifact is 49,971 gzip bytes and passes that gate. Stability requires bounded resources, repeated lifecycle/failure cleanup, and sustained deployment evidence. See [benchmarks](/en/reference/benchmarking) and [release readiness](/en/reference/release-readiness).
 
 ## Technical risks
 
@@ -58,7 +58,7 @@ Use the Bun workspace and pinned Vite/TypeScript baseline, strict ESM, public ex
 
 ## Current priorities
 
-Preserve completed isolation and resource contracts while addressing the default Runtime release-size blocker. Expand business-specific components/plugins, physical iOS/mobile coverage, real Safari combinations, real CDN and weak-network behavior, and sustained production pilots. General publication requires explicit evidence and the configured package-release identity; documentation deployment alone is not npm release readiness.
+Preserve completed isolation, resource, and Runtime size contracts while completing npm registry version/integrity acceptance. Expand business-specific components/plugins, physical iOS/mobile coverage, real Safari combinations, real CDN and weak-network behavior, and sustained production pilots. General publication requires explicit evidence and the configured package-release identity; documentation deployment alone is not npm release readiness.
 
 ## Future capability boundaries
 

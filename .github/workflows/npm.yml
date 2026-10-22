@@ -99,3 +99,14 @@ jobs:
         env:
           RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Verify public npm publication
+        id: verify_npm
+        run: node scripts/verify-npm-publication.mjs
+      - name: Preserve verified publication receipt
+        if: success() && steps.verify_npm.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-publication-verification
+          path: .artifacts/npm/publication-verification.json
+          include-hidden-files: true
+          if-no-files-found: error

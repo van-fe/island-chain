@@ -52,6 +52,6 @@ IslandChain isolates **accidental pollution from trusted internal applications**
 - Read-only Runtime DevTools, resource timing waterfalls, discovery hooks, and an isolated inspector panel.
 - Real component interaction tests and first/repeat mount, architecture comparison, and memory benchmarks across three engines.
 
-Historical optimization results include 192 unit tests, 501 Browser Mode tests, 423 E2E tests, and 43 benchmark passes with 2 intentional skips. Earlier 60-minute soak runs passed in each engine; real Safari and long soak tests were not repeated for that optimization. The full Runtime still exceeds its gzip release budget. See the current evidence and remaining limitations below.
+Historical optimization results include 192 unit tests, 501 Browser Mode tests, 423 E2E tests, and 43 benchmark passes with 2 intentional skips. Earlier 60-minute soak runs passed in each engine; real Safari and long soak tests were not repeated for that optimization. The current complete Runtime production consumer artifact is 49,971 B gzip and passes the 50,000 B size gate. Confirm publication through registry version and integrity checks. See the current evidence and remaining limitations below.
 
 [View implementation status →](/en/reference/implementation-status)

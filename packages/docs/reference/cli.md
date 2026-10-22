@@ -107,7 +107,7 @@ bun run dev
 `1.2.3` 仅为示例，必须替换为目标 registry 已存在的同批框架版本。`--framework-version` 接受精确版本
 （含预发布版本），将 Runtime、adapter 和 Vite 插件一起固定；省略 `--registry` 时使用 Bun 默认 registry。
 `--registry` 要求同时指定版本，生成仅作用于 `@island-chain` 的 `bunfig.toml`，其他依赖仍使用默认 registry。
-认证由使用方配置，URL 不接受内嵌凭据。项目本身尚未正式发布这些包。
+认证由使用方配置，URL 不接受内嵌凭据。安装前确认目标 registry 中存在该版本，并通过[发布验收](/reference/release-readiness)中的完整性检查。
 
 仓库内模板默认使用 `workspace:*`。目标目录非空时命令拒绝写入；`--force` 也只覆盖模板拥有的文件，
 不会删除目录中的其他内容。CLI 拒绝把模板创建到当前 workspace 根目录或其外部。

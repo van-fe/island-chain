@@ -207,15 +207,15 @@ bun scripts/upstream-issues.mjs check
 - Historical Safari Vitest/WebdriverIO gates passed 48/48 package contracts and 3/3 application scenarios. Real-browser testing uncovered and led to fixes for a Channel subscription readiness race, the DevTools network-clear watermark, and prefetch fallback when IntersectionObserver missed visibility changes caused by `style/class/hidden`.
 - Verified behavior includes global variable, prototype, module instance, DOM query, and CSS isolation; React Portal and Vue Teleport; React/Vue 3/Vue 2 component-library Tooltip/Menu behavior; dual instances; rapid route cancellation; and destruction cleanup.
 - Playwright WebKit is not real Safari. The repository keeps separate three-engine headless and macOS SafariDriver gates. iOS Safari and physical mobile devices still require external verification.
-- Extracting the optional writer reduced the default Runtime from `112,016 B gzip` to `60,383 B gzip`, approximately 46%. The optional package is `53,243 B gzip` on its own. The default Runtime still exceeds the existing `50,000 B` budget, so the artifact size gate fails and release readiness remains incomplete.
+- The complete default Runtime production consumer artifact is `49,971 B gzip`, passing the `50,000 B` gate with all 13 public exports and the full module graph. Baseline `7aa531e` measured `60,386 B` using the former ES-library format and `54,122 B` with equivalent complete production minification; source improvements should be compared with the latter. Runtime Core is `9,145 B`, bootstrap `304 B`, and the separate optional `document-write` package `53,243 B`. Measurement sums gzip across every JS chunk and includes actual sourcemap URLs. See [release acceptance](packages/docs/en/reference/release-readiness.md).
 
 See [implementation status](packages/docs/reference/implementation-status.md) for the full status and [browser support](packages/docs/reference/browser-support.md) for capabilities and hard limits. The overall plan is maintained in [RODEMAP.md](RODEMAP.md).
 
 ## Documentation site
 
-The September 7, 2026 additions include independent previews and tarball consumer acceptance for four CLI frameworks (24/24), React/Vue 3 Hydration, CI configuration, private tarball preparation, artifact integrity checks, and size budgets. Documentation has been built and deployed through GitHub Actions; official npm publication remains pending. See the release documentation above for physical-device and external production acceptance requirements.
+The September 7, 2026 additions include independent previews and tarball consumer acceptance for four CLI frameworks (24/24), React/Vue 3 Hydration, CI configuration, private tarball preparation, artifact integrity checks, and size budgets. Documentation has been built and deployed through GitHub Actions, and the current Runtime size gate passes. Confirm publication through registry version and integrity checks; see the release documentation above for physical-device and external production acceptance requirements.
 
-The documentation site lives in `packages/docs` and builds with VitePress. Linked documentation is currently in Chinese.
+The documentation site lives in `packages/docs` and builds Chinese and English editions with VitePress.
 
 ```bash
 bun run docs:dev

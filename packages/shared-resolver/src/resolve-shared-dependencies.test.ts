@@ -74,6 +74,20 @@ describe("resolveSharedDependencies", () => {
     ]);
   });
 
+  it.each([
+    { range: ">=1.2.3 <2.0.0 || ^3.1.0", versions: ["1.9.9", "2.5.0", "3.1.2"], selected: "3.1.2" },
+    { range: "^1.2.3", versions: ["1.2.4", "1.3.0-beta.1"], selected: "1.2.4" },
+    { range: ">=1.3.0-beta.1 <1.3.0", versions: ["1.3.0-beta.1", "1.3.0-beta.2", "1.3.0"], selected: "1.3.0-beta.2" },
+    { range: "1.2 - 2.3", versions: ["1.2.0", "2.3.9", "2.4.0"], selected: "2.3.9" },
+    { range: "~1.2.0", versions: ["1.2.1", "1.2.2+release.4", "1.3.0"], selected: "1.2.2" },
+  ])("preserves complete SemVer selection for $range", ({ range, versions, selected }) => {
+    const plan = resolveSharedDependencies({ imports: { shared: range } }, {
+      shared: versions.map((version) => ({ version, url: `./vendor/${version}.js` })),
+    }, "https://apps.example.com/root/");
+
+    expect(plan.selections[0]?.version).toBe(selected);
+  });
+
   const failureCases: Array<{
     name: string;
     requirements: SharedDependencyRequirements;

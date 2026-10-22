@@ -1,4 +1,7 @@
-import valueParser from "postcss-value-parser";
+import { rewriteAssetUrl as rewriteUrl } from "./asset-url";
+import { rewriteCssUrls } from "./css-url-rewriter";
+
+export { rewriteCssUrls };
 
 const singleUrlAttributes = [
   "src",
@@ -17,37 +20,6 @@ const singleUrlAttributes = [
 ] as const;
 const urlListAttributes = ["ping", "archive"] as const;
 const srcsetAttributes = ["srcset", "imagesrcset"] as const;
-
-function isAbsoluteOrOpaqueUrl(value: string): boolean {
-  return /^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(value);
-}
-
-function rewriteUrl(value: string, baseURL: string): string {
-  const url = value.trim();
-  return !url || isAbsoluteOrOpaqueUrl(url) ? value : new URL(url, baseURL).href;
-}
-
-export function rewriteCssUrls(css: string, baseURL: string): string {
-  const parsed = valueParser(css);
-  parsed.walk((node) => {
-    if (node.type !== "function") return;
-    const name = node.value.toLowerCase();
-    if (name === "url") {
-      const meaningful = node.nodes.filter(({ type }) => type !== "space" && type !== "comment");
-      const value = meaningful.length === 1 ? meaningful[0] : undefined;
-      if (value && (value.type === "word" || value.type === "string")) {
-        value.value = rewriteUrl(value.value, baseURL);
-      }
-      return false;
-    }
-    if (name === "image-set" || name === "-webkit-image-set") {
-      for (const candidate of node.nodes) {
-        if (candidate.type === "string") candidate.value = rewriteUrl(candidate.value, baseURL);
-      }
-    }
-  });
-  return parsed.toString();
-}
 
 function isAsciiWhitespace(value: string): boolean {
   return value === " " || value === "\n" || value === "\r" || value === "\t" || value === "\f";

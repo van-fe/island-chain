@@ -1,6 +1,6 @@
 # Implementation status
 
-Only capabilities with source and automated evidence are listed as implemented. Historical test batches describe their own revisions; consult [release readiness](/en/reference/release-readiness) for current publication blockers.
+Updated October 22, 2026. Only capabilities with source and automated evidence are listed as implemented. Historical test batches describe their own revisions; consult [release readiness](/en/reference/release-readiness) for current publication acceptance.
 
 ## Implemented capabilities
 
@@ -63,4 +63,4 @@ Physical iOS/mobile gates, complex real-Safari component combinations, real CDN/
 
 ## Release assessment
 
-The architecture and Runtime MVP are usable for continued internal evaluation, not yet a general production release. The recorded default Runtime after optional-write splitting is 60,383 bytes gzip against a 50,000-byte budget. npm remains unpublished. Historical passes do not waive the current artifact gate; see [release readiness](/en/reference/release-readiness).
+The architecture and Runtime MVP are usable for continued internal evaluation; physical-device, business-specific component, and sustained external-production acceptance remain outstanding. The current complete Runtime production consumer artifact is **49,971 bytes gzip**, passing the unchanged **50,000-byte** budget with all 13 public exports and the full module graph. Baseline `7aa531e` is 54,122 bytes with equivalent production minification and 60,386 bytes in the former ES-library format; those measurements are not combined as source savings. npm publication is undergoing final acceptance; registry version and integrity verification determine the result. See [release readiness](/en/reference/release-readiness).

@@ -89,7 +89,7 @@ bun install
 bun run dev
 ```
 
-1.2.3 is illustrative and must exist in the selected registry. framework-version pins Runtime, adapter, and plugin together. registry requires a version and creates a scope-specific bunfig.toml; other dependencies retain the default registry. Consumers configure authentication separately; credential-bearing URLs are rejected. These packages have not yet been formally published.
+1.2.3 is illustrative and must exist in the selected registry. framework-version pins Runtime, adapter, and plugin together. registry requires a version and creates a scope-specific bunfig.toml; other dependencies retain the default registry. Consumers configure authentication separately; credential-bearing URLs are rejected. Before installation, confirm that the version exists in the target registry and passes the integrity checks in [release acceptance](/en/reference/release-readiness).
 
 In-repository templates default to workspace dependencies. Nonempty targets are rejected; force overwrites only template-owned files and does not delete other content. Targets cannot be the current workspace root or outside it.
 

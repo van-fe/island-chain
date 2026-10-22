@@ -1,6 +1,8 @@
 import { defineConfig } from "vite";
+import { semverResolution } from "./build/semver-resolution";
 
 export default defineConfig({
+  plugins: [semverResolution()],
   build: {
     target: "es2022",
     sourcemap: true,

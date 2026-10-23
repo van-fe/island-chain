@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-[在线文档](https://van-fe.github.io/micro-framework/) · [English docs](https://van-fe.github.io/micro-framework/en/) · [仓库内文档](packages/docs/index.md) · [MIT 许可证](LICENSE)
+[GitHub 仓库](https://github.com/van-fe/island-chain) · [在线文档](https://van-fe.github.io/island-chain/) · [English docs](https://van-fe.github.io/island-chain/en/) · [仓库内文档](packages/docs/index.md) · [MIT 许可证](LICENSE)
 
 在线文档已部署到 GitHub Pages，后续推送到 `main` 会自动更新。
 
@@ -244,4 +244,4 @@ bun run docs:preview
 ```
 
 `docs:build:site` 同时构建宿主与四个微应用到 `/playground/`，供文档演示页直接嵌入。
-GitHub Pages 项目路径使用 `DOCS_BASE=/micro-framework/`；部署工作流会先通过三浏览器演示验收再发布。
+GitHub Pages 项目路径使用 `DOCS_BASE=/island-chain/`；部署工作流会先通过三浏览器演示验收再发布。

@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const base = process.env.DOCS_BASE || "/micro-framework/";
+const base = process.env.DOCS_BASE || "/island-chain/";
 const target = process.env.PAGES_TEST_URL || `http://127.0.0.1:6384${base}`;
 
 export default defineConfig({

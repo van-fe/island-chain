@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-[Documentation](https://van-fe.github.io/micro-framework/en/) · [中文文档](https://van-fe.github.io/micro-framework/) · [Documentation source](packages/docs/en/index.md) · [MIT License](LICENSE)
+[GitHub](https://github.com/van-fe/island-chain) · [Documentation](https://van-fe.github.io/island-chain/en/) · [中文文档](https://van-fe.github.io/island-chain/) · [Documentation source](packages/docs/en/index.md) · [MIT License](LICENSE)
 
 The documentation site is hosted on GitHub Pages and updates automatically after pushes to `main`.
 
@@ -225,4 +225,4 @@ bun run docs:preview
 ```
 
 `docs:build:site` includes the host and all four micro-applications in `/playground/`, embedded in the documentation demo page.
-Set `DOCS_BASE=/micro-framework/` for GitHub Pages project paths; the deployment workflow also runs the three-browser demo checks before publishing.
+Set `DOCS_BASE=/island-chain/` for GitHub Pages project paths; the deployment workflow also runs the three-browser demo checks before publishing.

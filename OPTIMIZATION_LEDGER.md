@@ -9,10 +9,10 @@
 | MFREL-000 | 固定体积口径、模块归因及零外发保护 | 已完成 | `7aa531e` 旧库格式 60,386 B，同等生产产物 54,122 B；13 导出/14 模块及输入 SHA-256 冻结在 `.artifacts/runtime-size/frozen-baseline.json`，预算仍 50,000 B |
 | MFREL-001 | 保持完整语义的体积缩减 | 已完成 | SemVer 子路径、范围复用与 hash 固定的不可达私有方法裁剪；CSS 专用 scanner 与原 parser 96,000 次差分。实际生产产物 49,971 B，相对同口径基线减少 4,151 B；旧库格式另记 55,665 B |
 | MFREL-002 | 功能、隔离及消费者回归 | 已完成 | 204 单元、507 三引擎 Browser Mode、429 E2E（含实际生产产物）通过；四框架新 tarball 安装/类型/构建及 24 模板浏览器通过；移动 4、SSR/Hydration/CSP 12、Angular Vite/Webpack 6 通过。三引擎探针零额外交付/SW=0 证据在 `.artifacts/island-chain-release-validation/`；未运行要求 SW 的离线集成、真实 Safari 或长时 soak |
-| MFREL-003 | 正式发布门禁与全新 tarball 验收 | 进行中 | 冻结安装、架构/类型、完整构建、17 发布测试和原 50,000 B 预算通过，新 tarball 消费者通过；在本次干净最终 commit 重打正式包并再次核对内容和 dry-run |
-| MFREL-004 | 发布全部 npm 包并核验远端内容 | 待启动 | 用户已授权；网页登录完成，`npm whoami` 为 `micro-framework`，`npm org ls island-chain` 确认该账号为 owner。发布时仍可能需要交互 2FA；成功需 30 个版本及 integrity 一致 |
+| MFREL-003 | 正式发布门禁与全新 tarball 验收 | 已完成 | 冻结安装、架构/类型、完整构建、17 发布测试、原 50,000 B 预算和新 tarball 消费者通过；干净 `8b64057` 正式批 30 个包内容审计及 dry-run 通过，manifest 绑定该 commit，保留原始全部 tarball |
+| MFREL-004 | 发布全部 npm 包并核验远端内容 | 进行中 | 2026-10-23 匿名公共 registry 确认 25/30 的 `0.1.0`、latest、SHA-512 一致；Runtime、server-registry、SSR、Vite/Webpack 插件待发布。首轮 npm 返回 E429，退避后的网页验证重试返回 EOTP；不记录为整批完成。进度证据：`.artifacts/island-chain-release-validation/npm-public-progress.json` |
 
-本轮不得将诊断打包或 dry-run 记作真实发布；外部身份验证与发布收据只记录非敏感结果。当前项：MFREL-003/004；下一步：提交后以同一干净 commit 重打正式包、核对内容，再保持同批 tarball 发布并逐项核对公共 registry。
+本轮不得将诊断打包或 dry-run 记作真实发布；外部身份验证与发布收据只记录非敏感结果。当前项：MFREL-004；下一步：在绑定 `8b64057` 的独立发布 worktree 中保留同批 tarball 补发剩余 5 包，随后以匿名 registry 和独立安装验证全部 30 包。GitHub 已改名为 `van-fe/island-chain`；主工作区另行同步 README 与 Pages 地址，不改变已冻结发布批。
 
 ## 历史执行：已完成的 MFOPT-000～006
 

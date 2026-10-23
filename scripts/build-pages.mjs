@@ -6,7 +6,7 @@ import { root } from "./workspace-packages.mjs";
 
 const base = process.env.DOCS_BASE || "/";
 if (!/^\/(?!\/)(?:[\w-]+\/)*$/.test(base)) {
-  throw new Error("DOCS_BASE must be a root-relative directory, such as /micro-framework/.");
+  throw new Error("DOCS_BASE must be a root-relative directory, such as /island-chain/.");
 }
 const demoBase = `${base}playground/`;
 const staging = resolve(root, ".artifacts/pages-demo");

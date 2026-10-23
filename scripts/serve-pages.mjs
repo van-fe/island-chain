@@ -4,7 +4,7 @@ import { extname, resolve, sep } from "node:path";
 import { root } from "./workspace-packages.mjs";
 
 const directory = resolve(root, "packages/docs/.vitepress/dist");
-const base = process.env.DOCS_BASE || "/micro-framework/";
+const base = process.env.DOCS_BASE || "/island-chain/";
 const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css",
   ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
   ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf" };

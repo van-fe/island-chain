@@ -33,7 +33,7 @@ try {
     if (publishable) {
       delete packed.private;
       packed.publishConfig = { access: "public", registry: "https://registry.npmjs.org/" };
-      packed.repository = { type: "git", url: "git+https://github.com/van-fe/micro-framework.git",
+      packed.repository = { type: "git", url: "git+https://github.com/van-fe/island-chain.git",
         directory: `packages/${name}` };
       await cp(resolve(root, "README.md"), resolve(destination, "README.md"));
     }

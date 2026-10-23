@@ -7,7 +7,7 @@
 ### IslandChain 命名
 
 - 项目品牌统一为 IslandChain；根项目、框架库、文档与示例工作区统一使用 `@island-chain/*`，同步内部依赖、源码导入、构建 external、TypeScript 路径、CLI 模板、测试、架构检查和 Bun 锁文件。
-- README、中英文文档、DevTools、示例与构建诊断采用 IslandChain 名称；保留既有 `micro-frame` CLI、运行时协议/API 和真实 GitHub 仓库及文档部署路径。
+- README、中英文文档、DevTools、示例与构建诊断采用 IslandChain 名称；GitHub 仓库统一为 `van-fe/island-chain`，中英文 README、文档链接、Pages 子路径、后续包 metadata 和 Trusted Publisher 说明同步使用新址。保留既有 `micro-frame` CLI 与运行时协议/API。
 - 发布暂存包采用新的 public scope，内部依赖固定为 `0.1.0`；发布说明列出 `@island-chain` 组织权限和本机/CI 授权要求，旧 scope 不再通过发布校验。版本保持 `0.1.0`。
 
 ### Runtime 体积
@@ -24,6 +24,7 @@
 - 检查前先构建框架，确保全新 CI checkout 中 Angular 示例可以解析适配器的声明产物，不依赖本地遗留 `dist`。
 - 实际发布必须指定与根版本匹配的已有 tag；保留整批完整性检查、相同版本重试保护，以及 Node 24 的 OIDC / `NPM_TOKEN` 发布支持。体积检查失败也上传诊断报告，不跳过现有发布门禁。
 - 正式 tarball manifest 绑定源码 commit 与干净状态，发布前及每个写入前重新核对，防止未提交或过期产物发布；诊断 dry-run 明确不代表正式就绪。发布后以无登录凭据的公共 registry 查询逐包核对版本、latest/next 和 tarball SHA-512 完整性，仅整批成功才原子写入验收回执。
+- `0.1.0` 发布批固定为 `8b64057` 的 30 个 tarball；2026-10-23 匿名 registry 核验已有 25 个版本、latest 和完整性一致，剩余 Runtime、server-registry、SSR、Vite/Webpack 插件因 npm 限流及后续发布验证失败尚未发布。仓库与 README 更名独立提交，发布 worktree 保持原始干净源码和全部 tarball，不重新打包已发布版本。
 - 验证：41 个工作区的冻结安装、架构/类型检查与完整构建（含 38 对中英文文档和示例）通过；204 项单元测试、17 项发布脚本测试、三引擎 Browser Mode 507 项及应用 E2E 429 项通过。新增真实生产产物测试直接核对实际文件 SHA-256、全部 API、iframe 全局/原型隔离、Shadow DOM 样式、update 和 destroy；四框架新 tarball 模板的独立安装、类型/构建及 24 项三引擎验收通过，移动模拟 4 项、生产 SSR/Hydration/CSP 12 项与 Angular Vite/Webpack 集成 6 项通过。
 - 浏览器验收先安装网络拦截并阻止 Service Worker，再用本地假接收端验证 fetch、XHR、Beacon、iframe 和 Worker 零额外交付。真实 Safari、生产离线缓存及长时基准不在本次体积发布验证范围内；离线缓存集成要求注册 Service Worker，与本地必须阻止的约束冲突，未放松保护运行。
 

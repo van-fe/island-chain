@@ -43,7 +43,7 @@ Runtime isolation status shows the mounted application count. Inspect a micro-ap
 Build the complete documentation, host, and four applications and test the same project subpath as Pages:
 
 ```bash
-DOCS_BASE=/micro-framework/ bun run docs:build:site
+DOCS_BASE=/island-chain/ bun run docs:build:site
 bun run test:pages
 ```
 

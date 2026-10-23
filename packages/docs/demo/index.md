@@ -51,7 +51,7 @@ JavaScript Realm。
 构建完整站点（文档、宿主及四个微应用），并在本地验证与 GitHub Pages 相同的项目子路径：
 
 ```bash
-DOCS_BASE=/micro-framework/ bun run docs:build:site
+DOCS_BASE=/island-chain/ bun run docs:build:site
 bun run test:pages
 ```
 

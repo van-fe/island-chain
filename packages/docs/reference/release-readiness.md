@@ -2,7 +2,8 @@
 
 IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/runtime`。
 支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功，当前 Runtime 体积门禁已通过；npm 正在最终验收，正式发布结果以 registry 版本与完整性验证为准。
-包名变更不迁移 GitHub 仓库：发布 metadata、Trusted Publisher 和现有文档地址继续对应 `van-fe/micro-framework`。
+GitHub 仓库现为 [`van-fe/island-chain`](https://github.com/van-fe/island-chain)，当前文档与后续版本打包 metadata 使用新址。
+原 `0.1.0` 发布批保留已冻结的 tarball 和 repository metadata；旧仓库地址由 GitHub 重定向到新仓库。
 `@island-chain/cli` 保留现有 `micro-frame` 可执行命令，已有脚本无需因本次包名变更而改写命令。
 
 ## 自动部署文档
@@ -10,7 +11,7 @@ IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/
 在仓库 Settings → Pages → Build and deployment 中将 Source 设为 **GitHub Actions**。
 `docs.yml` 在默认分支每次 push 后构建并部署，也支持在默认分支手动运行；其他分支不覆盖线上文档。
 VitePress 读取 Pages 返回的 base path，兼容项目子路径和自定义域名，本地开发仍使用 `/`。
-在线文档：[中文版](https://van-fe.github.io/micro-framework/) · [English](https://van-fe.github.io/micro-framework/en/)。两种语言支持同篇切换、独立搜索及跟随语言的在线演示。当前公开仓库使用 GitHub Actions 作为 Pages 发布来源，后续推送到 `main` 自动更新。
+在线文档：[中文版](https://van-fe.github.io/island-chain/) · [English](https://van-fe.github.io/island-chain/en/)。两种语言支持同篇切换、独立搜索及跟随语言的在线演示。当前公开仓库使用 GitHub Actions 作为 Pages 发布来源，后续推送到 `main` 自动更新。
 
 工作流运行 `docs:build:site`，将宿主和 Vanilla、React、Vue 3、Vue 2 微应用一起发布到站点的 `/playground/` 目录，
 文档默认直接嵌入它。发布前在 Chromium、Firefox、WebKit 中验证独立窗口和文档内嵌两种形式，覆盖四应用加载、
@@ -27,7 +28,7 @@ VitePress 读取 Pages 返回的 base path，兼容项目子路径和自定义�
 1. 在 npm 中创建或加入 `island-chain` 组织，确认发布账号拥有 `@island-chain/*` 的发布权限。修改仓库包名不会自动注册组织或授予权限；项目已采用 MIT，根 `LICENSE` 会随发布包一起打包。
 2. 本地首次发布可通过 `npm login --auth-type=web --registry=https://registry.npmjs.org/` 完成浏览器登录和 2FA 验证，再用 `npm whoami --registry=https://registry.npmjs.org/` 检查身份，无需向聊天发送 token。
    GitHub CI 发布需建立 `npm` environment。首次发布若使用 `NPM_TOKEN` secret，token 必须对目标包/scope 具备可直接发布的 Read and write (publish and stage) 权限，并满足 npm 的 2FA 策略；仅组织管理权限或 stage-only token 不能运行当前的 `npm publish` 流程。token 直接发布权限正在被弃用，应优先迁移到 Trusted Publisher；详见 [npm access tokens](https://docs.npmjs.com/about-access-tokens/)。
-   已有包推荐逐包配置 npm Trusted Publisher：owner `van-fe`、repository `micro-framework`、workflow `npm.yml`、environment `npm`，允许 publish。
+   已有包推荐逐包配置 npm Trusted Publisher：owner `van-fe`、repository `island-chain`、workflow `npm.yml`、environment `npm`，允许 publish。
    配置后可移除 token，使用工作流的 OIDC 身份。OIDC 要求 npm CLI 至少 `11.5.1`、Node 至少 `22.14.0`，工作流使用 Node 24；详见 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。
 3. 同步根和全部 workspace 的版本并用 Bun 更新锁文件，提交后创建匹配的 tag，例如当前版本 `v0.1.0`。
 4. 先手动运行 **Publish npm packages**，保持 `dry_run` 勾选，可先留空 tag 验证分支，或填写该 tag 验证版本；通过后发布对应 GitHub Release，或手动取消 dry-run。

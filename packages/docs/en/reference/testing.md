@@ -3,7 +3,7 @@
 ## Documentation and live demo
 
 ```bash
-DOCS_BASE=/micro-framework/ bun run docs:build:site
+DOCS_BASE=/island-chain/ bun run docs:build:site
 bun run test:pages
 ```
 

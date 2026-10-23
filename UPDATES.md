@@ -25,9 +25,10 @@
 - npm 发布检查与根 `verify` 均在类型检查前构建产物；`verify` 将原有全工作区构建提前且不增加重复构建，确保全新 CI checkout 中 SemVer 生产产物差分测试及 Angular 示例可解析 JS 与声明，不依赖本地遗留 `dist`，全部既有门禁保留；双语 README 与测试文档同步手动执行顺序。
 - 实际发布必须指定与根版本匹配的已有 tag；保留整批完整性检查、相同版本重试保护，以及 Node 24 的 OIDC / `NPM_TOKEN` 发布支持。体积检查失败也上传诊断报告，不跳过现有发布门禁。
 - 正式 tarball manifest 绑定源码 commit 与干净状态，发布前及每个写入前重新核对，防止未提交或过期产物发布；诊断 dry-run 明确不代表正式就绪。发布后以无登录凭据的公共 registry 查询逐包核对版本、latest/next 和 tarball SHA-512 完整性，仅整批成功才原子写入验收回执。
-- `0.1.0` 发布批固定为 `8b64057` 的 30 个 tarball；2026-10-23 匿名 registry 核验已有 25 个版本、latest 和完整性一致，剩余 Runtime、server-registry、SSR、Vite/Webpack 插件因 npm 限流及后续发布验证失败尚未发布。仓库与 README 更名独立提交，发布 worktree 保持原始干净源码和全部 tarball，不重新打包已发布版本。
+- `0.1.0` 发布批固定为 `8b64057` 的 30 个 tarball；2026-10-23 匿名 registry 核验已有 25 个版本、latest 和完整性一致，剩余 Runtime、server-registry、SSR、Vite/Webpack 插件尚未发布。直接发布先遇 E429，网页验证成功后重放仍返回 401/EOTP；改用官方暂存发布后，不涉及 2FA 的上传同样被 E429 拒绝，退避重试未恢复，未创建待批准版本。已保存脱敏响应与未发送的支持请求草稿，按用户选择等待限流恢复；整批完成仍需 npm 恢复上传及最终匿名验收。仓库与 README 更名独立提交，发布 worktree 保持原始干净源码和全部 tarball，不重新打包已发布版本。
 - 验证：41 个工作区的冻结安装、架构/类型检查与完整构建（含 38 对中英文文档和示例）通过；204 项单元测试、17 项发布脚本测试、三引擎 Browser Mode 507 项及应用 E2E 429 项通过。新增真实生产产物测试直接核对实际文件 SHA-256、全部 API、iframe 全局/原型隔离、Shadow DOM 样式、update 和 destroy；四框架新 tarball 模板的独立安装、类型/构建及 24 项三引擎验收通过，移动模拟 4 项、生产 SSR/Hydration/CSP 12 项与 Angular Vite/Webpack 集成 6 项通过。
 - 浏览器验收先安装网络拦截并阻止 Service Worker，再用本地假接收端验证 fetch、XHR、Beacon、iframe 和 Worker 零额外交付。真实 Safari、生产离线缓存及长时基准不在本次体积发布验证范围内；离线缓存集成要求注册 Service Worker，与本地必须阻止的约束冲突，未放松保护运行。
+- Linux 远端 CI 的构建、类型、49,971 B 体积、204 单元与 507 项 Browser Mode 通过；完整 E2E 为 426 通过、3 失败，涉及 Firefox WebGL 创建及 WebKit 两项动画合同，尚待静态 trace 复核，不能据本地 429 项通过宣称远端全量通过。后续文档工作流在浏览器系统依赖安装期间取消，保留此前已通过 15 项三浏览器验收的在线部署。
 
 ## 0.0.1 — 2026-09-09
 

@@ -8,6 +8,8 @@
 
 当前版本：**0.1.0**。[npm 发布工作流](.github/workflows/npm.yml) 在发布匹配版本的 GitHub Release 后发布 `@island-chain/*`。手动运行默认 dry-run，留空 tag 可验证分支；实际发布前配置 `npm` environment 的 `NPM_TOKEN` 或 Trusted Publisher。详见[发布配置](packages/docs/reference/release-readiness.md)。
 
+首次 npm 发布仍在进行中；[发布状态](packages/docs/reference/release-readiness.md#验收记录与边界)记录已通过公共 registry 核验的包。
+
 一个面向现代浏览器的微前端运行时。每个微应用实例在独立、同源、不可见的 iframe Realm 中执行 JavaScript，并把可视 DOM 与 CSS 渲染到应用自己的 ShadowRoot。
 
 当前安全目标是阻止内部可信应用的意外全局污染，不把同源 iframe 当成恶意代码安全边界。
@@ -198,18 +200,18 @@ bun scripts/upstream-issues.mjs check
 
 ## 当前证据与边界
 
-- Vitest：55 个文件、192/192 条合同/单元与 Node 集成测试通过（2026-09-14 优化验收）。
-- Vitest Browser Mode：可选写入拆包后在 Chromium、Firefox、WebKit 中共 507/507 通过；应用导航前均验证本地
+- 2026-10-22 发布验收：204/204 条合同/单元与 Node 集成测试、17/17 条发布脚本测试通过。
+- Vitest Browser Mode：发布验收在 Chromium、Firefox、WebKit 中共 507/507 通过；应用导航前均验证本地
   Sentry 五传输零外发并阻止 Service Worker。
 - 真实 macOS Safari（历史记录，本轮优化未重跑）：2026-09-08 解锁后复核通过当时的 48/48 条包级合同，React/Ant Design、Vue 3/Element Plus、Vue 2/Element UI
   应用级 Tooltip/Menu 场景通过 3/3；SafariDriver 运行需要 Mac 保持解锁。
-- Playwright：可选写入拆包后的全量 E2E 有 423 项通过；调整旧的默认写入断言后，另外 3 项在三引擎中定向复核通过。
+- Playwright：发布验收全量 E2E 429/429 通过，包含实际生产 Runtime 文件、全部公开导出、iframe 全局/原型隔离、Shadow DOM 样式、update 和 destroy。
   macOS 浏览器按测试文件隔离进程，所有应用 Context 均使用同一零外发保护。
 - Playwright Mobile：2 条触控、视口与清理合同在 Android/Chromium 和 iPhone/WebKit 模拟设备中共 4/4 通过；模拟设备不等于实机 Safari/iOS 证据。
 - Playwright Production：本地保护约束下可执行的 Hydration/SSR/CSP 12/12 通过；offline-cache 用例必须注册
   Service Worker，与本轮必须阻止 Service Worker 的规则冲突，因此没有关闭保护补跑。
 - CLI 模板页面 24/24、Angular AOT/Vite/Webpack 集成 6/6 在同一保护下重跑通过。
-- Playwright Benchmark：最终 43 项通过、2 个非 Chromium 的精确堆测量按设计跳过。HTML Entry 重复挂载 P95
+- Playwright Benchmark（2026-09-14 历史证据，本次发布验收未重跑）：43 项通过、2 个非 Chromium 的精确堆测量按设计跳过。HTML Entry 重复挂载 P95
   相对冻结基线在 Chromium/Firefox/WebKit 改善 27.7%/37.1%/25.8%；三个真实组件会话堆增长约 0.20～0.23MiB，
   Document、host、iframe 与应用资源保持稳定或归零。
 - `benchmark:soak` 历史记录（2026-09-02，本轮未重跑）：在 Chromium、Firefox、WebKit 各连续运行 60 分钟并通过 12/12；按 1Hz 节拍合计完成

@@ -8,6 +8,7 @@
 
 - 项目品牌统一为 IslandChain；根项目、框架库、文档与示例工作区统一使用 `@island-chain/*`，同步内部依赖、源码导入、构建 external、TypeScript 路径、CLI 模板、测试、架构检查和 Bun 锁文件。
 - README、中英文文档、DevTools、示例与构建诊断采用 IslandChain 名称；GitHub 仓库统一为 `van-fe/island-chain`，中英文 README、文档链接、Pages 子路径、后续包 metadata 和 Trusted Publisher 说明同步使用新址。保留既有 `micro-frame` CLI 与运行时协议/API。
+- 双语 README 与发布文档同步当前 204/507/429 项单元/Browser Mode/E2E 验收、Runtime 体积及真实 npm 发布进度，历史 Safari、基准与 soak 证据明确标注日期和未重跑边界。
 - 发布暂存包采用新的 public scope，内部依赖固定为 `0.1.0`；发布说明列出 `@island-chain` 组织权限和本机/CI 授权要求，旧 scope 不再通过发布校验。版本保持 `0.1.0`。
 
 ### Runtime 体积

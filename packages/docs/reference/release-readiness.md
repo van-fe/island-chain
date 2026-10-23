@@ -110,13 +110,21 @@ CSS URL 改写使用专用 scanner，独立保留旧 `postcss-value-parser` 实�
 当时 Runtime 相对拆分前 112,016 字节减少约 46%，这些历史 library 数据不与当前生产消费口径混用。
 可选 `document-write` 包单独记录为 `documentWriteGzipBytes`，本次为 **53,243 字节**；它不计入默认 Runtime，
 但显式启用时仍会下载，其单独 gzip 大小不能与其他包简单相加来推导整体压缩大小。
-下文历史批次的通过记录不适用于当前产物；体积门禁通过也不代表其他发布验收已完成。
+体积门禁通过不代表其他发布验收已完成。
 
-命名迁移批次已通过严格类型、全 workspace 构建、192 项 Node 单元、507 项三引擎 Browser Mode 和 8 项发布脚本测试。
-为核验命名空间单独生成的 30 个 `@island-chain/*@0.1.0` 诊断 tarball 均通过 manifest、同版本依赖、exports、
-声明及 sourcemap、LICENSE、IslandChain README 和真实仓库 metadata 检查，源码与 sourcemap 内容未残留旧 scope。
-四框架 CLI 消费者已完成独立安装、类型及构建验收；30 包 dry-run 使用离线模式、空用户配置和仓库内缓存通过，未使用发布凭据或发布包。
-这些诊断打包记录不代表正式发布已完成；当前优化的完整应用 E2E 与其他门禁结果以根 `UPDATES.md` 为准，npm 最终结果另由 registry 版本与完整性验证确认。
+## 验收记录与边界
+
+2026-10-22 的正式发布批绑定干净源码 `8b64057`：冻结安装、架构与严格类型检查、全 workspace 构建、
+204 项 Node 单元、507 项三引擎 Browser Mode、429 项完整 E2E 和 17 项发布脚本测试通过。
+实际生产 Runtime 文件的全部导出、iframe 全局/原型隔离、Shadow DOM 样式、update 和 destroy 均通过三引擎验证。
+30 个正式 tarball 完成内容审计及离线 dry-run；四框架消费者的独立安装、类型、构建及 24 项浏览器验收通过，
+移动模拟 4 项、可在本地保护下执行的 SSR/Hydration/CSP 12 项及 Angular Vite/Webpack 集成 6 项通过。
+所有浏览器检查均保留假接收端零额外交付、五传输拦截和 Service Worker 阻断；真实 Safari、离线 SW 集成和长时基准未在本轮重跑。
+
+截至 2026-10-23，匿名公共 registry 已确认 **25/30** 个 `0.1.0` 版本、latest 和 tarball SHA-512 一致。
+`runtime`、`server-registry`、`ssr`、`vite-plugin`、`webpack-plugin` 尚未发布；npm 先返回 E429，
+退避后的新网页验证完成，但随后的发布 PUT 仍返回 401/EOTP。原始 tarball 保留不变，当前不能视为整批发布完成。
+完整源码与验证记录见根 `UPDATES.md` 和 `OPTIMIZATION_LEDGER.md`；最终成功须通过 30 包公共 registry 核验及独立安装。
 
 ```bash
 bun run release:prepare

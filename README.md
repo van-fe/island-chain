@@ -8,6 +8,8 @@ The documentation site is hosted on GitHub Pages and updates automatically after
 
 Current version: **0.1.0**. The [npm workflow](.github/workflows/npm.yml) publishes `@island-chain/*` when a matching GitHub Release is published. Manual runs default to dry-run; leave the tag empty to validate a branch. Configure the `npm` environment with `NPM_TOKEN` or trusted publishing before publication. [Release setup](packages/docs/en/reference/release-readiness.md).
 
+The initial npm publication is still in progress. [Publication status](packages/docs/en/reference/release-readiness.md#validation-records-and-boundaries) records the packages verified in the public registry.
+
 A micro-frontend runtime for modern browsers. Each micro-application instance executes JavaScript in its own hidden, same-origin iframe Realm and renders visible DOM and CSS into an application-owned ShadowRoot.
 
 The isolation model prevents accidental global pollution between trusted internal applications. A same-origin iframe is not a security boundary against malicious code.
@@ -193,14 +195,14 @@ bun scripts/upstream-issues.mjs check
 
 ## Verification evidence and limitations
 
-- Vitest: 192/192 contract, unit, and Node integration tests across 55 files passed in the September 14, 2026 optimization acceptance run.
-- Vitest Browser Mode: 507/507 passed across Chromium, Firefox, and WebKit after extracting the optional writer. Before application navigation, each context verified zero outbound Sentry delivery across five transport types using a local receiver and blocked Service Workers.
+- The October 22, 2026 release validation passed 204/204 contract, unit, and Node integration tests and 17/17 release-script tests.
+- Vitest Browser Mode: 507/507 passed across Chromium, Firefox, and WebKit in the release validation. Before application navigation, each context verified zero outbound Sentry delivery across five transport types using a local receiver and blocked Service Workers.
 - Real macOS Safari (historical evidence, not rerun during the optimization work): the September 8, 2026 unlocked-device verification passed all 48 package contracts then present, plus 3/3 application Tooltip/Menu scenarios for React/Ant Design, Vue 3/Element Plus, and Vue 2/Element UI. SafariDriver requires the Mac to remain unlocked.
-- Playwright: the full E2E run after extracting the optional writer passed 423 scenarios. After updating the old default-write assertion, the remaining three scenarios passed a targeted rerun across the three engines. On macOS, browsers run in separate processes per test file; all application contexts use the same outbound-telemetry protection.
+- Playwright: the full release E2E run passed 429/429 scenarios, including tests of the exact production Runtime artifact, all public exports, iframe global/prototype isolation, Shadow DOM styles, update, and destroy. On macOS, browsers run in separate processes per test file; all application contexts use the same outbound-telemetry protection.
 - Playwright Mobile: two touch, viewport, and cleanup contracts passed 4/4 across emulated Android/Chromium and iPhone/WebKit devices. Emulation is not evidence from physical devices or real iOS Safari.
 - Playwright Production: all 12 Hydration/SSR/CSP scenarios compatible with local protection passed. The offline-cache scenario requires Service Worker registration, which conflicts with the mandatory Service Worker block, so protection was not disabled to rerun it.
 - CLI template pages passed 24/24, and Angular AOT/Vite/Webpack integration passed 6/6 under the same protection.
-- Playwright Benchmark: 43 passed, with two non-Chromium precise heap measurements skipped by design. Repeated HTML Entry mount P95 improved by 27.7%/37.1%/25.8% in Chromium/Firefox/WebKit against the frozen baseline. Heap growth in three real component sessions was approximately 0.20–0.23 MiB; Document, host, iframe, and application resource counts remained stable or returned to zero.
+- Playwright Benchmark (September 14, 2026 evidence, not rerun during release validation): 43 passed, with two non-Chromium precise heap measurements skipped by design. Repeated HTML Entry mount P95 improved by 27.7%/37.1%/25.8% in Chromium/Firefox/WebKit against the frozen baseline. Heap growth in three real component sessions was approximately 0.20–0.23 MiB; Document, host, iframe, and application resource counts remained stable or returned to zero.
 - Historical `benchmark:soak` evidence (September 2, 2026, not rerun during the optimization work): 12/12 passed after 60 continuous minutes in each of Chromium, Firefox, and WebKit. At a 1 Hz cadence, 10,784 independent instances completed in total, with zero remaining DOM/iframe instances and no mount/dispose operations exceeding one second in any engine.
 - DevTools includes an inspector for multiple instances sharing a name, a network waterfall, optional telemetry, and a local Chromium extension. The extension passed actual loading and panel interaction tests.
 - Loading cancellation/timeouts, Realm asynchronous error forwarding, and server-side user/tenant rollout are implemented. See [Angular/Webpack integration](packages/docs/reference/angular-webpack.md) for its supported scope.

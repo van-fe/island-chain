@@ -48,12 +48,12 @@ bun run dev
 Fixed ports: host `5173`, Vanilla `5174`, React `5175`, Vue 3 `5176`, compatibility example `5177`, documentation `5178`, Vue 2 `5179`, and component matrix `5180`.
 
 Run `bun run verify` for the combined validation gates, including the core checks below, mobile emulation, artifact size checks, and tarball template acceptance tests.
-See [release readiness and external acceptance](packages/docs/reference/release-readiness.md) for release boundaries. Core checks can also run individually:
+See [release readiness and external acceptance](packages/docs/reference/release-readiness.md) for release boundaries. Core checks can also run individually. On a fresh checkout, build before type checking so production-contract tests and Angular can resolve package artifacts:
 
 ```bash
 bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
-bun run typecheck
 bun run build
+bun run typecheck
 bun run test:unit
 bun run test:browser
 bun run test:e2e

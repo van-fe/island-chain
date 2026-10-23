@@ -50,10 +50,12 @@ bun run dev
 统一门禁为 `bun run verify`，包含下列核心检查及移动模拟、产物体积、tarball 模板验收。
 发布边界见 [发布与外部验收](packages/docs/reference/release-readiness.md)。核心检查也可单独执行：
 
+全新 checkout 须先构建再做类型检查，让生产产物合同测试和 Angular 示例能够解析包的公开产物。
+
 ```bash
 bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
-bun run typecheck
 bun run build
+bun run typecheck
 bun run test:unit
 bun run test:browser
 bun run test:e2e

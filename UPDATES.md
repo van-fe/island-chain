@@ -22,7 +22,7 @@
 
 - 根项目、框架库、文档与示例工作区统一为 `0.1.0`，内部 workspace 依赖在 npm 暂存产物中固定为同批版本。
 - npm Action 分离无发布凭据的检查/打包与 `npm` environment 中的实际发布；GitHub Release 发布后按依赖顺序发布 public `@island-chain/*` 包，手动运行默认 dry-run，未填写 tag 时可验证所选分支的当前版本。
-- 检查前先构建框架，确保全新 CI checkout 中 Angular 示例可以解析适配器的声明产物，不依赖本地遗留 `dist`。
+- npm 发布检查与根 `verify` 均在类型检查前构建产物；`verify` 将原有全工作区构建提前且不增加重复构建，确保全新 CI checkout 中 SemVer 生产产物差分测试及 Angular 示例可解析 JS 与声明，不依赖本地遗留 `dist`，全部既有门禁保留；双语 README 与测试文档同步手动执行顺序。
 - 实际发布必须指定与根版本匹配的已有 tag；保留整批完整性检查、相同版本重试保护，以及 Node 24 的 OIDC / `NPM_TOKEN` 发布支持。体积检查失败也上传诊断报告，不跳过现有发布门禁。
 - 正式 tarball manifest 绑定源码 commit 与干净状态，发布前及每个写入前重新核对，防止未提交或过期产物发布；诊断 dry-run 明确不代表正式就绪。发布后以无登录凭据的公共 registry 查询逐包核对版本、latest/next 和 tarball SHA-512 完整性，仅整批成功才原子写入验收回执。
 - `0.1.0` 发布批固定为 `8b64057` 的 30 个 tarball；2026-10-23 匿名 registry 核验已有 25 个版本、latest 和完整性一致，剩余 Runtime、server-registry、SSR、Vite/Webpack 插件因 npm 限流及后续发布验证失败尚未发布。仓库与 README 更名独立提交，发布 worktree 保持原始干净源码和全部 tarball，不重新打包已发布版本。

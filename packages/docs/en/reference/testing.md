@@ -24,11 +24,13 @@ node scripts/diagnose-webkit-context-navigation.mjs --plain --no-route --batch-s
 
 ## Complete gate
 
+On a fresh checkout, build before type checking so production-contract tests and Angular examples can resolve public package JS and declarations.
+
 ```bash
 bun install --frozen-lockfile
 bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
-bun run typecheck
 bun run build
+bun run typecheck
 bun run test:unit
 bun run test:browser
 bun run test:e2e

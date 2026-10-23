@@ -36,12 +36,13 @@ node scripts/diagnose-webkit-context-navigation.mjs --plain --no-route --batch-s
 
 日常统一入口为 `bun run verify`；它也包含产物/体积检查和 tarball 模板验收。
 当前 Runtime 体积门禁已通过，但单项通过不代表完整 `verify` 通过；CI、发布验证及实机要求见[发布与外部验收](/reference/release-readiness)。
+全新 checkout 须先构建再做类型检查，让生产产物合同测试和 Angular 示例能够解析包的公开 JS 与声明。
 
 ```bash
 bun install --frozen-lockfile
 bun run .agents/skills/micro-framework-engineering/scripts/check-architecture.ts
-bun run typecheck
 bun run build
+bun run typecheck
 bun run test:unit
 bun run test:browser
 bun run test:e2e

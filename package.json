@@ -42,7 +42,7 @@
     "check:artifacts": "node scripts/check-artifacts.mjs",
     "release:prepare": "bun run build:framework && bun run check:artifacts && node scripts/prepare-release.mjs",
     "test:templates": "bun run release:prepare && node scripts/prepare-template-tests.mjs && playwright test --config playwright.templates.config.ts",
-    "verify": "bun run check:architecture && bun run test:release && bun run typecheck && bun run build && bun run check:artifacts && bun run test && bun run test:templates && bun run test:integrations",
+    "verify": "bun run check:architecture && bun run test:release && bun run build && bun run typecheck && bun run check:artifacts && bun run test && bun run test:templates && bun run test:integrations",
     "test:integrations": "bun run build:framework && bun run --filter @island-chain/example-angular build && bun run --filter @island-chain/example-angular build:webpack && playwright test --config playwright.integrations.config.ts",
     "test:extension": "node scripts/test-devtools-extension.mjs",
     "release:prepare:npm": "bun run build:framework && bun run check:artifacts && node scripts/prepare-release.mjs --publishable",

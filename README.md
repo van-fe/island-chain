@@ -8,7 +8,7 @@ The documentation site is hosted on GitHub Pages and updates automatically after
 
 Current version: **0.1.0**. The [npm workflow](.github/workflows/npm.yml) publishes `@island-chain/*` when a matching GitHub Release is published. Manual runs default to dry-run; leave the tag empty to validate a branch. Configure the `npm` environment with `NPM_TOKEN` or trusted publishing before publication. [Release setup](packages/docs/en/reference/release-readiness.md).
 
-The initial npm publication is still in progress. [Publication status](packages/docs/en/reference/release-readiness.md#validation-records-and-boundaries) records the packages verified in the public registry.
+All 30 `@island-chain/*` packages at `0.1.0` are published. Anonymous public-registry checks on October 26, 2026 confirmed every version, latest tag, and original tarball integrity. [Publication status](packages/docs/en/reference/release-readiness.md#validation-records-and-boundaries).
 
 A micro-frontend runtime for modern browsers. Each micro-application instance executes JavaScript in its own hidden, same-origin iframe Realm and renders visible DOM and CSS into an application-owned ShadowRoot.
 

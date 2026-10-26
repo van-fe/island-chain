@@ -1,7 +1,7 @@
 # 发布与外部验收
 
 IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/runtime`。
-支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功，当前 Runtime 体积门禁已通过；npm 正在最终验收，正式发布结果以 registry 版本与完整性验证为准。
+支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功，当前 Runtime 体积门禁已通过；全部 30 个 npm 包的 `0.1.0` 已发布，并通过匿名 registry 的版本、latest 标签和完整性核验。
 GitHub 仓库现为 [`van-fe/island-chain`](https://github.com/van-fe/island-chain)，当前文档与后续版本打包 metadata 使用新址。
 原 `0.1.0` 发布批保留已冻结的 tarball 和 repository metadata；旧仓库地址由 GitHub 重定向到新仓库。
 `@island-chain/cli` 保留现有 `micro-frame` 可执行命令，已有脚本无需因本次包名变更而改写命令。
@@ -121,10 +121,14 @@ CSS URL 改写使用专用 scanner，独立保留旧 `postcss-value-parser` 实�
 移动模拟 4 项、可在本地保护下执行的 SSR/Hydration/CSP 12 项及 Angular Vite/Webpack 集成 6 项通过。
 所有浏览器检查均保留假接收端零额外交付、五传输拦截和 Service Worker 阻断；真实 Safari、离线 SW 集成和长时基准未在本轮重跑。
 
-截至 2026-10-23，匿名公共 registry 已确认 **25/30** 个 `0.1.0` 版本、latest 和 tarball SHA-512 一致。
-`runtime`、`server-registry`、`ssr`、`vite-plugin`、`webpack-plugin` 尚未发布；npm 先返回 E429，
-退避后的新网页验证完成，但随后的发布 PUT 仍返回 401/EOTP。原始 tarball 保留不变，当前不能视为整批发布完成。
-完整源码与验证记录见根 `UPDATES.md` 和 `OPTIMIZATION_LEDGER.md`；最终成功须通过 30 包公共 registry 核验及独立安装。
+2026-10-26 使用原始干净源码 `8b64057` 和原始 tarball，跳过已发布且内容一致的 25 包，
+成功补发 `runtime`、`server-registry`、`ssr`、`vite-plugin` 和 `webpack-plugin`。
+匿名公共 registry 已确认 **30/30** 个 `0.1.0` 版本、latest 和 tarball SHA-512 一致；
+完整发布回执保存在 `.artifacts/npm-retry-20261026/publication-verification.json`。
+六个按 peer dependency 隔离的消费者已从公共 registry 无凭据安装全部 30 包，锁文件完整性、实际版本、
+ESM 入口和声明文件核对通过；本次补发的 5 包均可在 Node 中导入。证据为同目录的 `consumer-verification.json`。
+本次重试的 17 项发布脚本测试和 30 包离线 dry-run 通过；未重新构建或修改发布产物，也未重跑浏览器验收。
+完整源码与验证边界见根 `UPDATES.md` 和 `OPTIMIZATION_LEDGER.md`；npm 发布完成不代表待复核的 Linux CI 差异已解决。
 
 ```bash
 bun run release:prepare

@@ -8,7 +8,7 @@
 
 当前版本：**0.1.0**。[npm 发布工作流](.github/workflows/npm.yml) 在发布匹配版本的 GitHub Release 后发布 `@island-chain/*`。手动运行默认 dry-run，留空 tag 可验证分支；实际发布前配置 `npm` environment 的 `NPM_TOKEN` 或 Trusted Publisher。详见[发布配置](packages/docs/reference/release-readiness.md)。
 
-首次 npm 发布仍在进行中；[发布状态](packages/docs/reference/release-readiness.md#验收记录与边界)记录已通过公共 registry 核验的包。
+全部 30 个 `@island-chain/*` 包的 `0.1.0` 已发布；2026-10-26 匿名公共 registry 核验确认所有版本、latest 标签及原始 tarball 完整性一致。详见[发布状态](packages/docs/reference/release-readiness.md#验收记录与边界)。
 
 一个面向现代浏览器的微前端运行时。每个微应用实例在独立、同源、不可见的 iframe Realm 中执行 JavaScript，并把可视 DOM 与 CSS 渲染到应用自己的 ShadowRoot。
 

@@ -2,13 +2,13 @@
 
 > 状态：Phase 0–6 核心能力已实现，进入真实设备与外部生产验证  
 > 文档版本：0.5  
-> 更新日期：2026-10-22
+> 更新日期：2026-10-26
 
 ## 0. 当前执行状态
 
 - 2026-10-22：完整 Runtime 生产消费产物为 49,971 B gzip，保留全部 13 个公开导出和完整模块图，已通过原 50,000 B 体积门禁。
   `7aa531e` 基线按同等生产压缩口径为 54,122 B，旧 ES library 口径为 60,386 B，两种口径不混作源码收益。
-  npm 正在最终验收，正式发布结果以 registry 版本与完整性验证为准；详见 `packages/docs/reference/release-readiness.md`。
+  2026-10-26 已使用原始产物补发剩余 5 包，全部 30 个 npm 包的 `0.1.0`、latest 与完整性通过匿名 registry 核验；详见 `packages/docs/reference/release-readiness.md`。
   以下带日期批次描述各自历史版本的结果，旧体积失败不代表当前产物。
 
 - 2026-09-09 第四批上游采集：新增 qiankun/wujie 各10条无标签补充报告，累计140条；本批2条修复、8条所列范围回归通过、10条部分覆盖。单测174、三引擎Browser Mode 483、E2E 423、生产/SSR/离线18通过，真实Safari未运行。Runtime gzip 110138字节超过50000字节预算，发布门禁仍失败；挂起CSS恢复等剩余条件见 `tests/upstream-issues/README.md`。

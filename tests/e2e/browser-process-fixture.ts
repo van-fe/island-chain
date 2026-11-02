@@ -17,7 +17,7 @@ const fakeReceiverOrigin = "http://sentry-guard.invalid";
 export const test = base.extend<SentryGuardFixtures, WorkerFixtures>({
   browserProcessFile: ["shared", { scope: "worker", option: true }],
   guardProbeBrowser: [async ({ browser }, use) => {
-    const probeBrowser = await browser.browserType().launch();
+    const probeBrowser = await browser.browserType().launch({ headless: true });
     try { await use(probeBrowser); }
     finally { await probeBrowser.close(); }
   }, { scope: "worker" }],

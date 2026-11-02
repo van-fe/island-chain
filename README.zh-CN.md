@@ -145,6 +145,8 @@ HTML Entry 可以包含模板、样式以及一个外部 ESM 生命周期入口�
 
 React、Vue 3、Vue 2、Vanilla 的适配器分别位于 `@island-chain/adapter-react`、`@island-chain/adapter-vue`、`@island-chain/adapter-vue2`、`@island-chain/adapter-vanilla`。Portal、Teleport 和 `append-to-body` 默认通过桥接后的 `document.body` 覆盖宿主视口，同时 DOM 与样式仍归当前 ShadowRoot 所有；开发者显式传入容器时，弹层按该容器定位。示例矩阵覆盖 Ant Design、Element Plus、Element UI、Quill、Monaco Editor、Apache ECharts、Leaflet 与 MapLibre GL。
 
+React 18/19 使用 React 适配器主入口；React 17 使用 `@island-chain/adapter-react/legacy` 的 `createLegacyReactLifecycle`。原生 Umi 4 插件保留 Umi 路由与 DVA，面向 React 17 + Ant Design 4 + antd-mobile 5 技术栈；迁移步骤、可选本地私有组件探针及验收边界见 [Offer 技术栈接入](packages/docs/reference/offer-stack.md)。
+
 ## 兼容 API
 
 主包同时导出熟悉的注册与控制函数：
@@ -202,6 +204,7 @@ bun scripts/upstream-issues.mjs check
 
 ## 当前证据与边界
 
+- 2026-11-02 源码验收：228 项单测、507 项浏览器合同、429 项既有 E2E、48 项新增 React/Umi/组件库场景、3 项真实私有组件探针及 6 项既有框架 Hydration 通过；React 17/18/19 消费者声明、全工作区构建及类型检查通过。新适配尚未发布，见 [Offer/Umi 接入](packages/docs/reference/offer-stack.md)。
 - 2026-10-22 发布验收：204/204 条合同/单元与 Node 集成测试、17/17 条发布脚本测试通过。
 - Vitest Browser Mode：发布验收在 Chromium、Firefox、WebKit 中共 507/507 通过；应用导航前均验证本地
   Sentry 五传输零外发并阻止 Service Worker。

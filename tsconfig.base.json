@@ -13,6 +13,18 @@
       "@island-chain/adapter-react": [
         "./packages/adapter-react/src/index.ts"
       ],
+      "@island-chain/adapter-react/legacy": [
+        "./packages/adapter-react/src/legacy.ts"
+      ],
+      "@island-chain/adapter-react/renderer": [
+        "./packages/adapter-react/src/renderer.ts"
+      ],
+      "@island-chain/umi-plugin": [
+        "./packages/umi-plugin/src/index.ts"
+      ],
+      "@island-chain/umi-plugin/runtime": [
+        "./packages/umi-plugin/src/runtime.ts"
+      ],
       "@island-chain/adapter-vanilla": [
         "./packages/adapter-vanilla/src/index.ts"
       ],

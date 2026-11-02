@@ -9,6 +9,7 @@ export default defineConfig({
   outputDir: "test-results/production",
   reporter: "line",
   use: {
+    headless: true,
     baseURL: "http://127.0.0.1:4273",
     proxy: { server: "http://127.0.0.1:4399", bypass: "127.0.0.1,localhost,[::1]" },
     serviceWorkers: "block",

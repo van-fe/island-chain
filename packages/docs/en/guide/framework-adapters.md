@@ -4,6 +4,8 @@ Adapters connect framework renderers to `props.container`; they do not change th
 
 ## React
 
+React 18 and React 19 use `createReactLifecycle` from the main entry. Keep React and React DOM on the same version.
+
 ```tsx
 import { createReactLifecycle } from "@island-chain/adapter-react";
 import type { AppProps } from "@island-chain/runtime";
@@ -32,6 +34,27 @@ export const unmount = lifecycle.unmount;
 The React root is created on the current ShadowRoot's body surface. Ant Design Modal and `createPortal(..., document.body)` cover the host viewport by default while keeping DOM and CSS inside the application ShadowRoot. For an explicit `getContainer`, give the target a positioning context.
 
 Components do not need special modal open/unmount logic for ShadowRoot. DOM Bridge handles cross-Realm brand checks; Surface normalizes global modal roots and restores stacking after close.
+
+### React 17
+
+React 17 uses a separate legacy subpath so its consumers never resolve the unavailable `react-dom/client` entry:
+
+```tsx
+import { createLegacyReactLifecycle } from "@island-chain/adapter-react/legacy";
+import { App } from "./App";
+
+const lifecycle = createLegacyReactLifecycle<{ title: string }>({
+  render: (props) => <App title={props.title} />,
+});
+
+export const { mount, update, unmount, hydrate } = lifecycle;
+```
+
+This entry connects React 17 through `render`, `hydrate`, and `unmountComponentAtNode`, releasing adapter-owned Document listeners on unmount. Prefer the main entry for React 18. Both entries preserve Runtime props, iframe Realm execution, and ShadowRoot rendering.
+
+### Umi 4
+
+`@island-chain/umi-plugin` lets existing Umi 4 applications retain their routing, DVA, models, and component tree. See [Offer stack and Umi 4](../reference/offer-stack) for configuration, mounting paths, private-component checks, and migration boundaries.
 
 ## Vue
 

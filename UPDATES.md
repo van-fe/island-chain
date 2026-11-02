@@ -8,8 +8,16 @@
 
 - 项目品牌统一为 IslandChain；根项目、框架库、文档与示例工作区统一使用 `@island-chain/*`，同步内部依赖、源码导入、构建 external、TypeScript 路径、CLI 模板、测试、架构检查和 Bun 锁文件。
 - README、中英文文档、DevTools、示例与构建诊断采用 IslandChain 名称；GitHub 仓库统一为 `van-fe/island-chain`，中英文 README、文档链接、Pages 子路径、后续包 metadata 和 Trusted Publisher 说明同步使用新址。保留既有 `micro-frame` CLI 与运行时协议/API。
-- 双语 README 与发布文档同步当前 204/507/429 项单元/Browser Mode/E2E 验收、Runtime 体积及真实 npm 发布进度，历史 Safari、基准与 soak 证据明确标注日期和未重跑边界。
+- 双语 README 与发布文档同步发布基线 204/507/429 项单元/Browser Mode/E2E 验收、Runtime 体积及真实 npm 发布进度，历史 Safari、基准与 soak 证据明确标注日期和未重跑边界。
 - 发布暂存包采用新的 public scope，内部依赖固定为 `0.1.0`；发布说明列出 `@island-chain` 组织权限和本机/CI 授权要求，旧 scope 不再通过发布校验。版本保持 `0.1.0`。
+
+### React 与 Offer 技术栈
+
+- React 主入口覆盖 18/19，新增 `@island-chain/adapter-react/legacy` 为 React 17 提供独立的 render/hydrate/unmount 入口与声明；React 18 Hydration 的致命渲染错误会拒绝生命周期，立即更新保留已复用节点和交互状态，中止与卸载释放根监听。
+- 新增 `@island-chain/umi-plugin`，通过 Umi 4 原生编译/运行时钩子接入既有渲染器、路由与 DVA，提供 HTML 生命周期发现、业务 props 订阅、base/history 配置及独立运行构建，继续使用同一 Runtime 状态机、iframe Realm 和 ShadowRoot。
+- 增加对齐 Offer 实际依赖的 React 17/Umi 4/Ant Design 4/antd-mobile 5 生产示例与 React 18 示例，覆盖 React Quill、虚拟列表、自定义滚动条及 Portal/动画；内部组件通过显式本地安装目录验收，不复制私有实现或连接业务后端。
+- 冻结安装、全工作区类型检查与构建、React 17/18/19 严格消费者声明、228 项单测、三引擎 507 项 Browser Mode、429 项既有 E2E、48 项新增公共专项、3 项真实内部组件和 6 项既有 React/Vue SSR 回归通过；Runtime 体积仍为 49,971 B gzip。
+- 中英文接入文档列明旧入口迁移、验证范围与实际浏览器边界；这些适配能力尚未发布到 npm，完整 Offer 业务、SSO/API、Chrome 87、物理 iOS 和本轮真实 Safari 仍需单独验收。
 
 ### Runtime 体积
 

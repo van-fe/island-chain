@@ -4,6 +4,8 @@
 
 ## React
 
+React 18 与 React 19 使用主入口的 `createReactLifecycle`，React 与 React DOM 应保持同一版本。
+
 ```tsx
 import { createReactLifecycle } from "@island-chain/adapter-react";
 import type { AppProps } from "@island-chain/runtime";
@@ -34,6 +36,29 @@ React root 创建在当前 ShadowRoot 的 body surface。Ant Design Modal 或 `c
 应让目标容器建立定位上下文，弹层随后按该容器布局。
 组件不需要为 ShadowRoot 改写 Modal 的 `open`/卸载逻辑；DOM Bridge 会处理组件库依赖的
 跨 Realm DOM 品牌检查，Surface 会处理全局模态根和关闭后的堆叠恢复。
+
+### React 17
+
+React 17 使用独立的 legacy 子路径，避免解析该版本不存在的 `react-dom/client`：
+
+```tsx
+import { createLegacyReactLifecycle } from "@island-chain/adapter-react/legacy";
+import { App } from "./App";
+
+const lifecycle = createLegacyReactLifecycle<{ title: string }>({
+  render: (props) => <App title={props.title} />,
+});
+
+export const { mount, update, unmount, hydrate } = lifecycle;
+```
+
+该入口通过 `render`、`hydrate` 与 `unmountComponentAtNode` 连接 React 17，并在卸载时释放适配器持有的 Document 监听。
+React 18 项目优先使用主入口。两个入口都保持相同的 Runtime props、iframe Realm 与 ShadowRoot 隔离协议。
+
+### Umi 4
+
+已有 Umi 4 应用可以通过 `@island-chain/umi-plugin` 复用 Umi 的路由、DVA、模型和组件树，无需重写成 Vite 应用。
+配置、挂载路径、私有组件验证及迁移边界见 [Offer 技术栈与 Umi 4](../reference/offer-stack)。
 
 ## Vue
 

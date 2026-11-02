@@ -16,3 +16,6 @@ bun-error.log*
 
 .compiled/
 dist-webpack/
+.umi/
+.umi-production/
+dist-standalone/

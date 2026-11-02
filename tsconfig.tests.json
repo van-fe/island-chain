@@ -27,6 +27,8 @@
     "tests/mobile/**/*.ts",
     "tests/**/*.d.ts",
     "playwright.integrations.config.ts",
-    "tests/integrations/**/*.ts"
+    "tests/integrations/**/*.ts",
+    "playwright.offer-stack.config.ts",
+    "tests/offer-stack/**/*.ts"
   ]
 }

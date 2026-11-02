@@ -143,6 +143,8 @@ An HTML Entry can contain a template, styles, and an external ESM lifecycle entr
 
 React, Vue 3, Vue 2, and Vanilla adapters are available in `@island-chain/adapter-react`, `@island-chain/adapter-vue`, `@island-chain/adapter-vue2`, and `@island-chain/adapter-vanilla`, respectively. Portal, Teleport, and `append-to-body` overlays use the bridged `document.body` to cover the host viewport by default, while their DOM and styles remain owned by the current ShadowRoot. When a developer supplies an explicit container, overlays position relative to that container. The example matrix covers Ant Design, Element Plus, Element UI, Quill, Monaco Editor, Apache ECharts, Leaflet, and MapLibre GL.
 
+React 18/19 use the main React adapter; React 17 uses `createLegacyReactLifecycle` from `@island-chain/adapter-react/legacy`. The native Umi 4 plugin retains Umi routing and DVA for the React 17 + Ant Design 4 + antd-mobile 5 stack. See [Offer stack integration](packages/docs/en/reference/offer-stack.md) for migration steps, the optional local private-component probe, and acceptance limits.
+
 ## Compatibility API
 
 The main package also exports familiar registration and control functions:
@@ -195,6 +197,7 @@ bun scripts/upstream-issues.mjs check
 
 ## Verification evidence and limitations
 
+- November 2, 2026 source validation: 228 unit tests, 507 browser contracts, 429 existing E2E scenarios, 48 new React/Umi/library scenarios, 3 actual private-component probes, and 6 existing framework Hydration scenarios passed. React 17/18/19 consumer declarations, workspace builds, and typechecks passed. The new integrations are not yet published; see [Offer/Umi integration](packages/docs/en/reference/offer-stack.md).
 - The October 22, 2026 release validation passed 204/204 contract, unit, and Node integration tests and 17/17 release-script tests.
 - Vitest Browser Mode: 507/507 passed across Chromium, Firefox, and WebKit in the release validation. Before application navigation, each context verified zero outbound Sentry delivery across five transport types using a local receiver and blocked Service Workers.
 - Real macOS Safari (historical evidence, not rerun during the optimization work): the September 8, 2026 unlocked-device verification passed all 48 package contracts then present, plus 3/3 application Tooltip/Menu scenarios for React/Ant Design, Vue 3/Element Plus, and Vue 2/Element UI. SafariDriver requires the Mac to remain unlocked.

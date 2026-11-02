@@ -1,0 +1,30 @@
+.offer-library-probe {
+  margin-block: 20px;
+  max-width: 640px;
+
+  output { display: block; }
+  .ql-editor { min-height: 120px; }
+}
+
+.offer-scroll-row {
+  height: 32px;
+  margin: 0;
+  padding-inline: 8px;
+  line-height: 32px;
+}
+
+.offer-library-portal {
+  position: fixed;
+  inset: 24% auto auto 30%;
+  z-index: 3000;
+  width: 320px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #1664ff;
+  box-shadow: 0 8px 32px #0003;
+}
+
+.offer-library-motion-enter { opacity: 0; }
+.offer-library-motion-enter-active { opacity: 1; transition: opacity 160ms linear; }
+.offer-library-motion-exit { opacity: 1; }
+.offer-library-motion-exit-active { opacity: 0; transition: opacity 160ms linear; }

@@ -26,6 +26,7 @@ contracts + runtime-core + compat-api ──────► runtime
 contracts ──────────────────────────────────► adapter-react / adapter-vue / adapter-vue2 / adapter-vanilla
 runtime + adapters ─────────────────────────► examples
 realm-host + offline-cache ─────────────────► vite-plugin ──► Vite host/application builds
+contracts + adapter-react ──────────────────► umi-plugin ──► Umi application builds
 dom-surface ────────────────────────────────► ssr ──► server rendering integrations
 contracts ─────────────────────────────────► server-registry ──► server application catalogs
 docs ──────────────────────────────────────► VitePress documentation site
@@ -59,12 +60,13 @@ An arrow points from a dependency toward a consumer. Lower layers never import a
 | `compat-api` | Stable familiar API mapping to a default Runtime | alternate state machines or isolation behavior |
 | `runtime` | Public exports and construction wiring | feature implementation |
 | `vite-plugin` | Application manifests and host Realm bootstrap asset emission for Vite builds | Runtime state or browser lifecycle orchestration |
+| `umi-plugin` | Build-time Umi 4 lifecycle exports and connection to Umi's existing renderer, models and routing | Runtime state machines, host routing or business services |
 | adapters | Framework renderer-to-container lifecycle mapping | Runtime orchestration or entry parsing |
 | `docs` | VitePress information architecture, guides, reference and status pages | Runtime implementation or browser behavior |
 
 ## Boundary rules
 
-- Cross-package imports use only `@island-chain/package-name`, never file paths below the export root.
+- Cross-package imports use a package's public export, including an explicitly declared subpath such as `@island-chain/adapter-react/legacy`; never import package-private source paths.
 - Shared types belong in `contracts`; shared stateful utilities belong in the package that owns their lifecycle. Do not create a miscellaneous dumping-ground package.
 - Browser globals must be obtained from the relevant Document/Window, not assumed from the module's ambient Realm.
 - Package-private helpers stay private until two independent consumers need a stable contract.

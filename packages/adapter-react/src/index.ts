@@ -1,1 +1,1 @@
-export { createReactLifecycle, type ReactLifecycleOptions } from "./react-lifecycle";
+export { createReactLifecycle, type ReactHydrationOptions, type ReactLifecycleOptions } from "./react-lifecycle";

@@ -1,0 +1,39 @@
+{
+  "name": "@island-chain/example-offer-stack",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "OFFER_STACK_STANDALONE=1 umi dev --port 6396",
+    "build": "UMI_TELEMETRY=none umi build && OFFER_STACK_STANDALONE=1 UMI_TELEMETRY=none umi build",
+    "typecheck": "UMI_TELEMETRY=none umi setup && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@island-chain/umi-plugin": "workspace:*",
+    "antd": "4.23.5",
+    "antd-mobile": "5.34.0",
+    "dva": "2.4.1",
+    "history": "5.3.0",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "react-quill": "2.0.0",
+    "react-virtualized": "9.22.6",
+    "react-custom-scrollbars": "4.2.1",
+    "react-portal": "4.2.2",
+    "react-transition-group": "4.4.5",
+    "react-router-dom": "6.30.3",
+    "umi": "4.7.25"
+  },
+  "devDependencies": {
+    "@types/react": "17.0.93",
+    "@types/react-dom": "17.0.26",
+    "@types/react-virtualized": "9.22.2",
+    "@types/react-custom-scrollbars": "4.0.10",
+    "@types/react-portal": "4.0.7",
+    "@types/react-transition-group": "4.4.10",
+    "@umijs/plugins": "4.7.25",
+    "less": "4.4.2",
+    "typescript": "6.0.3"
+  }
+}

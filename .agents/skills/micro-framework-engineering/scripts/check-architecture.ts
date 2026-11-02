@@ -6,6 +6,7 @@ interface PackageManifest {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
+  exports?: Record<string, unknown>;
 }
 
 const root = process.cwd();
@@ -52,7 +53,13 @@ for (const [name, { directory, manifest }] of manifests) {
       const specifier = match[1]!;
       const parts = specifier.split("/");
       const importedPackage = parts.slice(0, 2).join("/");
-      if (parts.length > 2) errors.push(`${relative(root, file)} deep-imports ${specifier}.`);
+      if (parts.length > 2) {
+        const subpath = `./${parts.slice(2).join("/")}`;
+        const exports = manifests.get(importedPackage)?.manifest.exports;
+        if (!exports || !(subpath in exports)) {
+          errors.push(`${relative(root, file)} deep-imports non-public path ${specifier}.`);
+        }
+      }
       if (importedPackage !== name && !declared[importedPackage]) {
         errors.push(`${relative(root, file)} imports undeclared workspace dependency ${importedPackage}.`);
       }

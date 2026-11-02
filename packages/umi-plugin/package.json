@@ -1,0 +1,29 @@
+{
+  "name": "@island-chain/umi-plugin",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./runtime": { "types": "./dist/runtime.d.ts", "import": "./dist/runtime.js" }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@island-chain/contracts": "workspace:*",
+    "@island-chain/adapter-react": "workspace:*",
+    "@umijs/bundler-utils": "4.7.25"
+  },
+  "peerDependencies": { "umi": "^4.7.25" },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}

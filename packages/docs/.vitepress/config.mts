@@ -39,6 +39,7 @@ const documentationSidebar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: "Runtime API", link: "/reference/runtime-api" },
       { text: "Angular 与 Webpack", link: "/reference/angular-webpack" },
+      { text: "Offer 技术栈与 Umi 4", link: "/reference/offer-stack" },
       { text: "共享依赖与 Import Map", link: "/reference/shared-dependencies" },
       { text: "AppProps 与能力", link: "/reference/app-props" },
       { text: "Document Bridge", link: "/reference/document-bridge" },
@@ -95,6 +96,7 @@ const englishLabels: Record<string, string> = {
   "迁移工具": "Migration tools",
   "API 参考": "API reference",
   "Angular 与 Webpack": "Angular and Webpack",
+  "Offer 技术栈与 Umi 4": "Offer stack and Umi 4",
   "共享依赖与 Import Map": "Shared dependencies",
   "AppProps 与能力": "AppProps and capabilities",
   "Vite 插件": "Vite plugin",

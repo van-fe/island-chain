@@ -1,0 +1,19 @@
+[
+  { "id": "vite-5-low", "tool": "vite", "version": "5.0.0", "alias": "vite-5-low" },
+  { "id": "vite-5-high", "tool": "vite", "version": "5.4.21", "alias": "vite-5-high" },
+  { "id": "vite-6-low", "tool": "vite", "version": "6.0.0", "alias": "vite-6-low" },
+  { "id": "vite-6-high", "tool": "vite", "version": "6.4.5", "alias": "vite-6-high" },
+  { "id": "vite-7-low", "tool": "vite", "version": "7.0.0", "alias": "vite-7-low" },
+  { "id": "vite-7-high", "tool": "vite", "version": "7.3.7", "alias": "vite-7-high" },
+  { "id": "vite-8-low", "tool": "vite", "version": "8.0.0", "alias": "vite-8-low" },
+  { "id": "vite-8-baseline", "tool": "vite", "version": "8.2.2", "alias": "vite", "workspace": "packages/vite-plugin" },
+  { "id": "vite-8-high", "tool": "vite", "version": "8.3.5", "alias": "vite-8-high" },
+  { "id": "webpack-4", "tool": "webpack", "version": "4.47.0", "alias": "webpack-4" },
+  { "id": "webpack-5-low", "tool": "webpack", "version": "5.0.0", "alias": "webpack-5-low" },
+  { "id": "webpack-5-baseline", "tool": "webpack", "version": "5.110.3", "alias": "webpack", "workspace": "packages/webpack-plugin" },
+  { "id": "webpack-5-high", "tool": "webpack", "version": "5.112.2", "alias": "webpack-5-high" },
+  { "id": "umi-4-low", "tool": "umi", "version": "4.0.50", "alias": "umi-4-low", "nodeMajor": 18 },
+  { "id": "umi-4-middle", "tool": "umi", "version": "4.3.0", "alias": "umi-4-middle", "nodeMajor": 18 },
+  { "id": "umi-4-baseline", "tool": "umi", "version": "4.7.25", "alias": "umi", "workspace": "examples/offer-stack-app" },
+  { "id": "umi-4-high", "tool": "umi", "version": "4.7.29", "alias": "umi-4-high" }
+]

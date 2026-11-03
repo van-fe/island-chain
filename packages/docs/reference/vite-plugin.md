@@ -1,6 +1,7 @@
 # Vite 插件
 
 `@island-chain/vite-plugin` 同时处理宿主 Realm bootstrap 产物和微应用资源描述。
+消费者 Vite 5–8 的实际配置矩阵与边界见 [构建器多版本兼容](./builder-compatibility)；框架工作区自身仍固定 Vite 8.2.2。
 
 ## 宿主配置
 
@@ -59,14 +60,15 @@ export default defineConfig({
 });
 ```
 
-如果项目没有自定义 `build.rolldownOptions.input`，插件会同时加入：
+Vite 5–7 的配置键为 `build.rollupOptions`，Vite 8 为 `build.rolldownOptions`。
+如果项目没有自定义对应的 `input`，插件会同时加入：
 
 - `index.html`：独立开发入口；
 - `src/lifecycle.ts`：微应用生命周期入口。
 
 如果项目已经自定义 inputs，需要自行包含生命周期 entry；否则插件在构建阶段明确报错。
-插件始终把 `preserveEntrySignatures` 设为 `exports-only`，防止 Vite 应用构建把 `mount/unmount` 等生命周期
-导出当作未使用代码裁掉。
+插件默认使用 `preserveEntrySignatures: "exports-only"`，保留已有的 `strict` 或 `exports-only` 配置；显式关闭入口签名保留时，构建会报错，避免生命周期导出被裁掉。
+library 模式复用 `build.lib.entry`，默认保留严格入口导出，不要求补一个 HTML 页面。
 
 ## 产物
 
@@ -89,11 +91,18 @@ export default defineConfig({
   "assets": [
     { "file": "assets/orders.css", "integrity": "sha384-..." }
   ],
+  "styles": [
+    { "file": "assets/orders.css", "integrity": "sha384-..." }
+  ],
   "sharedDependencies": {
     "imports": { "react": "^19.0.0" }
   }
 }
 ```
+
+`styles` 记录初始 CSS 的实际级联顺序，Runtime 在入口模块执行前将其加载到应用 ShadowRoot，SRI 由原生 stylesheet link 验证。
+`assets` 保留完整资源图；其中的独立懒加载 CSS 不会仅因列入资源图就提前激活。
+原生 CSS 缓存与完整性校验的浏览器边界见 [构建器多版本兼容](./builder-compatibility#初始-css-与资源完整性)。
 
 ## 可选 Ed25519 签名
 

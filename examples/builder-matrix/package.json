@@ -1,0 +1,33 @@
+{
+  "name": "@island-chain/builder-version-matrix",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vite-5-low": "npm:vite@5.0.0",
+    "vite-5-high": "npm:vite@5.4.21",
+    "vite-6-low": "npm:vite@6.0.0",
+    "vite-6-high": "npm:vite@6.4.5",
+    "vite-7-low": "npm:vite@7.0.0",
+    "vite-7-high": "npm:vite@7.3.7",
+    "vite-8-low": "npm:vite@8.0.0",
+    "vite-8-high": "npm:vite@8.3.5",
+    "webpack-4": "npm:webpack@4.47.0",
+    "webpack-5-low": "npm:webpack@5.0.0",
+    "webpack-5-high": "npm:webpack@5.112.2",
+    "umi-4-low": "npm:umi@4.0.50",
+    "umi-4-middle": "npm:umi@4.3.0",
+    "umi-4-high": "npm:umi@4.7.29",
+    "mini-css-extract-plugin": "1.6.2",
+    "css-loader": "5.2.7",
+    "file-loader": "6.2.0",
+    "less": "4.4.2",
+    "tslib": "2.8.1",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "@types/react": "17.0.93",
+    "@types/react-dom": "17.0.26",
+    "@types/webpack": "4.41.40"
+  }
+}

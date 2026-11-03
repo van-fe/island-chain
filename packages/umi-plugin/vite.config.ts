@@ -8,6 +8,6 @@ export default defineConfig({
       entry: { index: "src/index.ts", runtime: "src/runtime.ts" }, formats: ["es", "cjs"],
       fileName: (format, name) => `${name}.${format === "es" ? "js" : "cjs"}`,
     },
-    rolldownOptions: { external: ["umi", "@umijs/bundler-utils", /^node:/, /^@island-chain\//] },
+    rolldownOptions: { external: ["umi", /^node:/, /^@island-chain\//] },
   },
 });

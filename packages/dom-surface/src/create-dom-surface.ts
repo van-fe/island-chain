@@ -24,28 +24,8 @@ export interface DomSurfaceOptions {
   };
 }
 
-export const domSurfaceStyleText = `
-    :where(:host) { display: block; min-width: 0; }
-    :host([hidden]) { display: none !important; }
-    :host([data-micro-global-overlay]) { position: relative; z-index: 2147483000; }
-    [data-micro-global-overlay-root] {
-      position: fixed !important;
-      left: var(--micro-global-overlay-left, 0px) !important;
-      top: var(--micro-global-overlay-top, 0px) !important;
-      right: auto !important;
-      bottom: auto !important;
-      width: 100vw !important;
-      height: 100vh !important;
-    }
-    [data-micro-global-overlay-measuring] { transform: none !important; }
-    :where([data-micro-viewport-overlay]) {
-      margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
-      width: auto; height: auto; inset: auto; overflow: visible;
-    }
-    :where(micro-app-head) { display: none; }
-    :where(micro-app-body) { display: block; min-height: 100%; outline: none; }
-    :where(micro-app-overlay) { position: relative; z-index: 0; }
-  `;
+// Library minifiers preserve CSS string contents; keep the generated surface CSS compact.
+export const domSurfaceStyleText = `:where(:host){display:block;min-width:0}:host([hidden]){display:none!important}:host([data-micro-global-overlay]){position:relative;z-index:2147483000}[data-micro-global-overlay-root]{position:fixed!important;inset:var(--micro-global-overlay-top,0) auto auto var(--micro-global-overlay-left,0)!important;width:100vw!important;height:100vh!important}[data-micro-global-overlay-measuring]{transform:none!important}:where([data-micro-viewport-overlay]){margin:0;padding:0;border:0;background:#0000;color:inherit;width:auto;height:auto;inset:auto;overflow:visible}:where(micro-app-head){display:none}:where(micro-app-body){display:block;min-height:100%;outline:none}:where(micro-app-overlay){position:relative;z-index:0}`;
 
 export function resolveContainer(
   value: string | HTMLElement | (() => HTMLElement),

@@ -40,8 +40,9 @@ export default {
 宿主通过 `createRuntime({ bootstrapUrl: new URL("/realm-bootstrap.js", location.href).href })` 显式配置部署 URL。
 宿主插件不负责自动注入 HTML 或路由；应用插件不把 CommonJS/JSONP bundle 自动转换为 ESM。
 
-Webpack 版本固定为 5.110.3，按[官方 outputModule 说明](https://webpack.js.org/configuration/experiments/#experimentsoutputmodule)
-显式启用 ESM 输出。Webpack manifest 当前不提供签名配置；需要签名的流水线可继续使用现有 Vite 插件。
+该 Angular 示例继续固定 Webpack 5.110.3，并显式启用 ESM 输出。
+通用插件另有 Webpack 4/5 classic HTML 与 Webpack 5 原生 ESM 路径；具体版本及早期 5.0.0 的 module library 限制见 [构建器多版本兼容](./builder-compatibility)。
+Webpack manifest 当前不提供签名配置；需要签名的流水线可继续使用现有 Vite 插件。
 
 ```bash
 bun run test:integrations

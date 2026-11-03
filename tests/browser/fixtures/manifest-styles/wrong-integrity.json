@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "application": "manifest-style-contract",
+  "entry": "entry.js",
+  "chunks": [
+    {
+      "file": "entry.js",
+      "integrity": "sha384-5LiOtiwltVMndhcoYDVGnKV8B9wQtpY69N+exs5hdsa5+9TOLpRfzhJj7Y22JddX",
+      "entry": true,
+      "imports": [],
+      "dynamicImports": []
+    }
+  ],
+  "assets": [
+    {
+      "file": "tampered.css",
+      "integrity": "sha384-Q8CFsckMO6FTZWC4bFpC6KywymAqRlb8JP0lH/qpi69Cln424yD5t32LXP9r3Ehv"
+    }
+  ],
+  "styles": [
+    {
+      "file": "tampered.css",
+      "integrity": "sha384-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "application": "manifest-style-contract",
+  "entry": "entry.js",
+  "chunks": [
+    {
+      "file": "entry.js",
+      "integrity": "sha384-5LiOtiwltVMndhcoYDVGnKV8B9wQtpY69N+exs5hdsa5+9TOLpRfzhJj7Y22JddX",
+      "entry": true,
+      "imports": [],
+      "dynamicImports": []
+    }
+  ],
+  "assets": [
+    {
+      "file": "abort.css",
+      "integrity": "sha384-BqA9JP/t49a2aWmMM9JhywcY9x/uSQAoTO8Wu50c+z00P3nMGJlWpAcgvoBv/gaM"
+    }
+  ],
+  "styles": [
+    {
+      "file": "abort.css",
+      "integrity": "sha384-BqA9JP/t49a2aWmMM9JhywcY9x/uSQAoTO8Wu50c+z00P3nMGJlWpAcgvoBv/gaM"
+    }
+  ]
+}

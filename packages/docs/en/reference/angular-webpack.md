@@ -32,7 +32,7 @@ export default {
 
 The application plugin emits schema v2 entry/initial/lazy chunk/asset metadata with SHA-384 of final bytes. entryName defaults to micro-entry; manifest filenames and shared requirements are configurable. The host plugin emits realm-bootstrap.js; explicitly configure its public Runtime bootstrapUrl. It does not inject HTML or routing, and the application plugin does not convert arbitrary CommonJS/JSONP into ESM.
 
-Webpack is pinned to 5.110.3 with explicit [outputModule](https://webpack.js.org/configuration/experiments/#experimentsoutputmodule). Its manifest plugin currently lacks signing configuration; use the Vite plugin for signed pipelines.
+This Angular example remains pinned to Webpack 5.110.3 with explicit ESM output. The general plugin also provides Webpack 4/5 classic HTML and Webpack 5 native ESM paths; see [builder version compatibility](./builder-compatibility) for exact versions and the early 5.0.0 module-library limit. Its manifest plugin currently lacks signing configuration; use the Vite plugin for signed pipelines.
 
 ```bash
 bun run test:integrations

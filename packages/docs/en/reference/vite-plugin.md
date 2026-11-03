@@ -1,6 +1,7 @@
 # Vite plugin
 
 `@island-chain/vite-plugin` builds host Realm bootstrap artifacts and application resource metadata.
+See [builder version compatibility](./builder-compatibility) for actual Vite 5–8 consumer configurations and limits. The framework workspace itself remains pinned to Vite 8.2.2.
 
 ## Host configuration
 
@@ -45,7 +46,9 @@ export default defineConfig({
 });
 ```
 
-Without custom `build.rolldownOptions.input`, it adds both `index.html` for standalone usage and `src/lifecycle.ts` for host loading. Custom inputs must explicitly include the lifecycle entry or the build fails. `preserveEntrySignatures: "exports-only"` prevents mount/unmount exports from being eliminated as unused.
+The configuration key is `build.rollupOptions` on Vite 5–7 and `build.rolldownOptions` on Vite 8. Without a custom `input`, the plugin adds both `index.html` for standalone usage and `src/lifecycle.ts` for host loading. Custom inputs must explicitly include the lifecycle entry or the build fails.
+
+The default `preserveEntrySignatures: "exports-only"` retains lifecycle exports, while existing `strict` or `exports-only` settings are preserved. Explicitly disabling entry signatures fails the build instead of silently removing exports. Library mode reuses `build.lib.entry`, defaults to strict signatures, and does not require an HTML page.
 
 ## Output
 
@@ -68,11 +71,16 @@ Default manifest: `micro-frame-manifest.json`.
   "assets": [
     { "file": "assets/orders.css", "integrity": "sha384-..." }
   ],
+  "styles": [
+    { "file": "assets/orders.css", "integrity": "sha384-..." }
+  ],
   "sharedDependencies": {
     "imports": { "react": "^19.0.0" }
   }
 }
 ```
+
+`styles` records initial CSS in actual cascade order. Runtime loads it into the application ShadowRoot before entry-module execution, with SRI enforced by the native stylesheet link. `assets` retains the full resource graph; listing separately split lazy CSS does not activate it early. See [native CSS cache and integrity limits](./builder-compatibility#initial-css-and-integrity).
 
 ## Optional Ed25519 signatures
 

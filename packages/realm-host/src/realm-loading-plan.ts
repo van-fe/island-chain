@@ -8,6 +8,7 @@ import {
   resolveSharedDependencies,
   type ResolvedModulePreload,
 } from "@island-chain/shared-resolver";
+import { applyResourceAttributes } from "./resource-attributes";
 
 export interface RealmLoadingPlan {
   readonly importMap: ResolvedHtmlImportMap;
@@ -105,7 +106,7 @@ export function installRealmLoadingPlan(
     }
     const importMap = nativeCreateElement("script");
     importMap.type = "importmap";
-    if (plan.importMap.nonce) importMap.nonce = plan.importMap.nonce;
+    applyResourceAttributes(importMap, plan.importMap);
     importMap.textContent = JSON.stringify({
       ...(hasImports ? { imports: plan.importMap.imports } : {}),
       ...(hasScopes ? { scopes: plan.importMap.scopes } : {}),
@@ -117,8 +118,7 @@ export function installRealmLoadingPlan(
     const link = nativeCreateElement("link");
     link.rel = "modulepreload";
     link.href = preload.href;
-    if (preload.integrity) link.integrity = preload.integrity;
-    if (preload.crossOrigin) link.crossOrigin = preload.crossOrigin;
+    applyResourceAttributes(link, preload);
     nativeHead.append(link);
   }
 }

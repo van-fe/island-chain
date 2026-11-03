@@ -61,6 +61,8 @@ bun run test:production
 bun run benchmark
 ```
 
+The November 3, 2026 builder matrix passed **111/111** browser cases across 17 actual Vite/Webpack/Umi versions and 37 application variants, plus 13 consumer type checks. Run `bun run test:builders`; see [builder compatibility](packages/docs/en/reference/builder-compatibility.md) for exact versions, declaration-check settings, legacy Umi's separate Node 18 CLI, and native CSS integrity limits. The workspace build remains pinned to Vite 8.2.2.
+
 ## Native Runtime API
 
 ```ts
@@ -197,6 +199,8 @@ bun scripts/upstream-issues.mjs check
 
 ## Verification evidence and limitations
 
+- November 3, 2026 source validation: 275 unit tests, 522 three-engine Browser Mode contracts, and all 111 builder-matrix cases passed (17 versions, 37 variants). The CSS contracts include loading a module beside already loaded SSR-like stylesheets and images without waiting for old events. All 13 builder type consumers and the separate React 17/18/19 declaration consumers passed; the React checks use `skipLibCheck: false`. These source changes are not yet published; see [builder compatibility](packages/docs/en/reference/builder-compatibility.md).
+- The same source validation passed all 429 existing E2E cases without failures or retries, 51 Offer public/private-component cases, 6 production SSR/CSP cases, and 6 Angular Vite/Webpack integration cases.
 - November 2, 2026 source validation: 228 unit tests, 507 browser contracts, 429 existing E2E scenarios, 48 new React/Umi/library scenarios, 3 actual private-component probes, and 6 existing framework Hydration scenarios passed. React 17/18/19 consumer declarations, workspace builds, and typechecks passed. The new integrations are not yet published; see [Offer/Umi integration](packages/docs/en/reference/offer-stack.md).
 - The October 22, 2026 release validation passed 204/204 contract, unit, and Node integration tests and 17/17 release-script tests.
 - Vitest Browser Mode: 507/507 passed across Chromium, Firefox, and WebKit in the release validation. Before application navigation, each context verified zero outbound Sentry delivery across five transport types using a local receiver and blocked Service Workers.
@@ -212,7 +216,7 @@ bun scripts/upstream-issues.mjs check
 - Historical Safari Vitest/WebdriverIO gates passed 48/48 package contracts and 3/3 application scenarios. Real-browser testing uncovered and led to fixes for a Channel subscription readiness race, the DevTools network-clear watermark, and prefetch fallback when IntersectionObserver missed visibility changes caused by `style/class/hidden`.
 - Verified behavior includes global variable, prototype, module instance, DOM query, and CSS isolation; React Portal and Vue Teleport; React/Vue 3/Vue 2 component-library Tooltip/Menu behavior; dual instances; rapid route cancellation; and destruction cleanup.
 - Playwright WebKit is not real Safari. The repository keeps separate three-engine headless and macOS SafariDriver gates. iOS Safari and physical mobile devices still require external verification.
-- The complete default Runtime production consumer artifact is `49,971 B gzip`, passing the `50,000 B` gate with all 13 public exports and the full module graph. Baseline `7aa531e` measured `60,386 B` using the former ES-library format and `54,122 B` with equivalent complete production minification; source improvements should be compared with the latter. Runtime Core is `9,145 B`, bootstrap `304 B`, and the separate optional `document-write` package `53,243 B`. Measurement sums gzip across every JS chunk and includes actual sourcemap URLs. See [release acceptance](packages/docs/en/reference/release-readiness.md).
+- The complete default Runtime production consumer artifact is `49,994 B gzip`, passing the `50,000 B` gate with all 13 public exports and the complete 14-module graph. Baseline `7aa531e` measured `60,386 B` using the former ES-library format and `54,122 B` with equivalent complete production minification; source improvements save `4,128 B` against the latter. Runtime Core is `9,145 B`, bootstrap `304 B`, and the separate optional `document-write` package `53,243 B`. Measurement sums gzip across every JS chunk and includes actual sourcemap URLs. See [release acceptance](packages/docs/en/reference/release-readiness.md).
 
 See [implementation status](packages/docs/reference/implementation-status.md) for the full status and [browser support](packages/docs/reference/browser-support.md) for capabilities and hard limits. The overall plan is maintained in [RODEMAP.md](RODEMAP.md).
 

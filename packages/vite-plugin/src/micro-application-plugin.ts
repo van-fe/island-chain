@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { SharedDependencyRequirements } from "@island-chain/contracts";
-import type { Plugin } from "vite";
+import { normalizePath, type Plugin } from "vite";
+import { applicationBuildConfiguration, bundlerOptionsKey } from "./build-configuration";
 import {
   createBuildManifest,
   type BuildAssetInput,
@@ -19,31 +20,19 @@ export interface MicroApplicationPluginOptions {
 
 export function microApplication(options: MicroApplicationPluginOptions): Plugin {
   if (!options.name.trim()) throw new Error("The micro application plugin requires a non-empty name.");
+  let cssCodeSplit = true;
+  let resolvedEntry = options.entry;
 
   return {
     name: "micro-frame:application-manifest",
     apply: "build",
     enforce: "post",
     config(config) {
-      const input = config.build?.rolldownOptions?.input;
-      if (!options.entry || input) {
-        return {
-          build: {
-            rolldownOptions: { preserveEntrySignatures: "exports-only" },
-          },
-        };
-      }
-      return {
-        build: {
-          rolldownOptions: {
-            preserveEntrySignatures: "exports-only",
-            input: {
-              index: "index.html",
-              "micro-entry": options.entry,
-            },
-          },
-        },
-      };
+      return applicationBuildConfiguration(config, options.entry);
+    },
+    configResolved(config) {
+      cssCodeSplit = config.build.cssCodeSplit;
+      resolvedEntry = options.entry ? normalizePath(resolve(config.root, options.entry)) : undefined;
     },
     generateBundle: { order: "post", handler(_outputOptions, bundle) {
       const chunks: BuildChunkInput[] = [];
@@ -56,20 +45,22 @@ export function microApplication(options: MicroApplicationPluginOptions): Plugin
             facadeModuleId: output.facadeModuleId,
             imports: output.imports,
             dynamicImports: output.dynamicImports,
+            styles: [...(output.viteMetadata?.importedCss ?? [])],
             code: output.code,
           });
         } else {
           assets.push({ fileName: output.fileName, source: output.source });
         }
       }
-      const manifest = createBuildManifest(options.name, chunks, assets, options.entry, {
+      const manifest = createBuildManifest(options.name, chunks, assets, resolvedEntry, {
         sharedDependencies: options.sharedDependencies,
         signing: options.signing,
+        styles: cssCodeSplit ? undefined : assets.filter((asset) => asset.fileName.endsWith(".css")).map((asset) => asset.fileName),
       });
       if (options.entry && !manifest.entry) {
         this.error(
           `The configured micro application entry was not emitted: ${options.entry}. ` +
-          "Add it to build.rolldownOptions.input when the project already defines custom inputs.",
+          `Add it to build.${bundlerOptionsKey()}.input (or build.lib.entry) when the project already defines custom inputs.`,
         );
       }
       this.emitFile({
@@ -88,14 +79,16 @@ export function microApplication(options: MicroApplicationPluginOptions): Plugin
         if (output.type === "chunk") {
           chunks.push({ fileName: output.fileName, isEntry: output.isEntry, facadeModuleId: output.facadeModuleId,
             imports: output.imports, dynamicImports: output.dynamicImports,
+            styles: [...(output.viteMetadata?.importedCss ?? [])],
             code: await readFile(resolve(directory, output.fileName), "utf8"),
           });
         } else {
           assets.push({ fileName: output.fileName, source: await readFile(resolve(directory, output.fileName)) });
         }
       }
-      const manifest = createBuildManifest(options.name, chunks, assets, options.entry, {
+      const manifest = createBuildManifest(options.name, chunks, assets, resolvedEntry, {
         sharedDependencies: options.sharedDependencies, signing: options.signing,
+        styles: cssCodeSplit ? undefined : assets.filter((asset) => asset.fileName.endsWith(".css")).map((asset) => asset.fileName),
       });
       await writeFile(resolve(directory, options.manifestFile ?? "micro-frame-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
     },

@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { IApi } from "umi";
-import { parseModule } from "@umijs/bundler-utils";
+import type { UmiToolchain } from "./umi-toolchain";
 
 /** Wrap only Umi's synchronous renderer call, so no host Document override survives an await. */
-export async function writeRendererFacade(api: IApi, original: string): Promise<string> {
+export async function writeRendererFacade(api: IApi, original: string, toolchain: UmiToolchain): Promise<string> {
   const index = join(original, "dist/index.js");
-  const [, members] = await parseModule({ content: await readFile(index, "utf8"), path: index });
+  const members = await toolchain.parseExports({ content: await readFile(index, "utf8"), path: index });
   if (!members.includes("renderClient") || !members.includes("__getRoot")) {
-    throw new Error("The installed Umi renderer does not expose the supported renderClient/root contract.");
+    throw new Error(`Umi ${toolchain.version} does not expose the supported renderClient/__getRoot renderer contract.`);
   }
   const prefix = "plugin-island-chain/renderer";
   const write = (path: string, content: string) => api.writeTmpFile({ noPluginDir: true, path: `${prefix}/${path}`, content });

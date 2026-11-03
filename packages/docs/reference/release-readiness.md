@@ -4,6 +4,7 @@ IslandChain 的包命名空间统一为 `@island-chain`，例如 `@island-chain/
 支持内部 tarball 验证、GitHub Pages 文档部署和 npm 发布。文档已通过 GitHub Actions 部署成功，当前 Runtime 体积门禁已通过；全部 30 个 npm 包的 `0.1.0` 已发布，并通过匿名 registry 的版本、latest 标签和完整性核验。
 GitHub 仓库现为 [`van-fe/island-chain`](https://github.com/van-fe/island-chain)，当前文档与后续版本打包 metadata 使用新址。
 原 `0.1.0` 发布批保留已冻结的 tarball 和 repository metadata；旧仓库地址由 GitHub 重定向到新仓库。
+2026-11-03 的 React/Umi 与构建器多版本兼容属于当前工作区源码变更，尚未发布到 npm；现有 `0.1.0` 不包含这些新增能力，可使用 workspace 或本地打包产物验证。
 `@island-chain/cli` 保留现有 `micro-frame` 可执行命令，已有脚本无需因本次包名变更而改写命令。
 
 ## 自动部署文档
@@ -89,15 +90,15 @@ GitHub Actions 的 `validate.yml` 在 push/PR 或手动触发时执行此门禁�
 
 这些是回归预算，不是对外性能承诺。变更预算应附带测量结果与原因，不能仅为消除失败而上调。
 
-当前测量为 Runtime Core **9,145 字节**、完整 Runtime 生产消费产物 **49,971 字节**、bootstrap **304 字节**，
-均通过原有上限。对同一源码，消费构建保留全部 **13 个公开导出**，并断言与旧打包方式的完整模块图一致；
+2026-11-03 当前源码测量为 Runtime Core **9,145 字节**、完整 Runtime 生产消费产物 **49,994 字节**、bootstrap **304 字节**，
+均通过原有上限。对同一源码，消费构建保留全部 **13 个公开导出、14 个模块**，并断言与旧打包方式的完整模块图一致；
 生成实际可执行 ESM 与 sourcemap，按写出的所有 JS chunk（包含 `sourceMappingURL`）分别 gzip 后求和。
 `.artifacts/runtime-production/manifest.json` 记录导出、输入模块、chunk 和 SHA-256；
 库包仍将 workspace 依赖 externalize，不在各库内重复打包 Runtime Core。
 
 `7aa531e` 基线按旧 ES library 口径为 **60,386 字节**；同一基线按当前完整生产压缩口径为 **54,122 字节**。
 旧 library 输出为后续消费构建保留空白与注解；当前门禁显式生成完整压缩的生产消费产物，仍使用原 50,000 字节上限。
-源码优化的同口径对比为 **54,122 → 49,971 字节**，不能将 60,386 → 49,971 全部归为源码收益；
+源码优化的同口径对比为 **54,122 → 49,994 字节**，节省 **4,128 字节**，不能将 60,386 → 49,994 全部归为源码收益；
 报告同时保留 `legacyLibraryRuntimeGzipBytes` 供复核。
 
 源码优化保留固定版本 SemVer 的解析与匹配语义：仅引用所需公共子路径、复用已解析 Range，
@@ -113,6 +114,10 @@ CSS URL 改写使用专用 scanner，独立保留旧 `postcss-value-parser` 实�
 体积门禁通过不代表其他发布验收已完成。
 
 ## 验收记录与边界
+
+2026-11-03 的未发布源码通过 275 项单测、522 项三引擎 Browser Mode 合同及 111 项构建器矩阵场景（17 个版本、37 种变体）；Browser Mode 合同包括已加载 SSR 式样式表和图片不阻塞新模块加载的三引擎场景。
+同一最终产物的 429 项既有应用 E2E 全部通过，无失败或重试；同轮另通过 51 项 Offer 公共/私有组件场景、6 项生产 SSR/CSP 场景及 6 项 Angular Vite/Webpack 集成场景。
+13 个构建器类型消费者及独立 React 17/18/19 声明消费者通过，声明检查配置和构建器边界见[构建器多版本兼容](./builder-compatibility)。这些结果不改写下列已发布批次和远端 CI 的历史记录。
 
 2026-10-22 的正式发布批绑定干净源码 `8b64057`：冻结安装、架构与严格类型检查、全 workspace 构建、
 204 项 Node 单元、507 项三引擎 Browser Mode、429 项完整 E2E 和 17 项发布脚本测试通过。

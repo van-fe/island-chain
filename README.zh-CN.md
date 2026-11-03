@@ -63,6 +63,8 @@ bun run test:production
 bun run benchmark
 ```
 
+2026-11-03 的构建器矩阵覆盖 17 个实际 Vite/Webpack/Umi 版本、37 种应用变体，三引擎浏览器 **111/111** 通过，另有 13 项消费端类型检查。运行 `bun run test:builders`；精确版本、声明检查配置、旧 Umi 独立 Node 18 CLI 及原生 CSS 完整性边界见 [构建器多版本兼容](packages/docs/reference/builder-compatibility.md)。工作区构建基线仍为 Vite 8.2.2。
+
 ## 原生 Runtime API
 
 ```ts
@@ -204,6 +206,8 @@ bun scripts/upstream-issues.mjs check
 
 ## 当前证据与边界
 
+- 2026-11-03 源码验收：275 项单测、522 项三引擎 Browser Mode 合同及全部 111 项构建器矩阵场景通过（17 个版本、37 种变体）。CSS 合同包含在已有加载完成的 SSR 式样式表和图片旁加载模块，不等待旧资源事件。13 个构建器类型消费者及独立的 React 17/18/19 声明消费者通过，React 检查使用 `skipLibCheck: false`。这些源码变更尚未发布，见[构建器多版本兼容](packages/docs/reference/builder-compatibility.md)。
+- 同轮源码验收的 429 项既有 E2E 全部通过，无失败或重试；另通过 51 项 Offer 公共/私有组件场景、6 项生产 SSR/CSP 场景及 6 项 Angular Vite/Webpack 集成场景。
 - 2026-11-02 源码验收：228 项单测、507 项浏览器合同、429 项既有 E2E、48 项新增 React/Umi/组件库场景、3 项真实私有组件探针及 6 项既有框架 Hydration 通过；React 17/18/19 消费者声明、全工作区构建及类型检查通过。新适配尚未发布，见 [Offer/Umi 接入](packages/docs/reference/offer-stack.md)。
 - 2026-10-22 发布验收：204/204 条合同/单元与 Node 集成测试、17/17 条发布脚本测试通过。
 - Vitest Browser Mode：发布验收在 Chromium、Firefox、WebKit 中共 507/507 通过；应用导航前均验证本地
@@ -228,8 +232,8 @@ bun scripts/upstream-issues.mjs check
   预取兜底问题。
 - 已验证全局变量、原型、模块实例、DOM 查询和 CSS 隔离，React Portal、Vue Teleport、React/Vue 3/Vue 2 组件库 Tooltip/Menu、双实例、快速路由取消和销毁清理。
 - Playwright WebKit 不等于真实 Safari；仓库分别保留三引擎无头门禁与 macOS SafariDriver 门禁。iOS Safari 和物理移动设备仍需外部设备验证。
-- 完整默认 Runtime 生产消费产物为 `49,971 B gzip`，已通过 `50,000 B` 体积门禁，保留全部 13 个公开导出和完整模块图。
-  `7aa531e` 基线按旧 ES library 口径为 `60,386 B`，按同等完整生产压缩口径为 `54,122 B`；源码优化应与后者比较。
+- 完整默认 Runtime 生产消费产物为 `49,994 B gzip`，已通过 `50,000 B` 体积门禁，保留全部 13 个公开导出和完整的 14 模块图。
+  `7aa531e` 基线按旧 ES library 口径为 `60,386 B`，按同等完整生产压缩口径为 `54,122 B`；源码优化相对后者节省 `4,128 B`。
   Runtime Core 为 `9,145 B`、bootstrap 为 `304 B`，独立可选 `document-write` 为 `53,243 B`。
   测量包含所有 JS chunk 的 gzip 总和与实际 sourcemap URL，详见[发布验收](packages/docs/reference/release-readiness.md)。
 

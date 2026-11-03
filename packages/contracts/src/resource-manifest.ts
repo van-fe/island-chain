@@ -23,6 +23,8 @@ export interface ApplicationResourceManifest {
   readonly entry?: string;
   readonly chunks: readonly ManifestChunk[];
   readonly assets: readonly ManifestResource[];
+  /** Initial extracted styles, in cascade order. Lazy-chunk styles remain owned by the bundler. */
+  readonly styles?: readonly ManifestResource[];
   readonly sharedDependencies?: SharedDependencyRequirements;
   readonly signature?: ManifestSignature;
 }

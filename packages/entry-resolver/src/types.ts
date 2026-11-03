@@ -12,6 +12,7 @@ export interface ResolvedModuleEntry {
   credentials?: AppRequestCredentials;
   modulePreloads: ResolvedModulePreload[];
   resourceManifest?: ResolvedResourceManifest;
+  styles?: ResolvedStyle[];
 }
 
 export interface ResolvedModulePreload {

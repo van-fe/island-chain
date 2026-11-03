@@ -21,8 +21,8 @@ import {
   rewriteTemplateAssets,
   type ResolvedEntryCache,
 } from "@island-chain/entry-resolver";
-import { loadHtmlEntry } from "./html-entry-loader";
-import { loadLifecycleModule, loadRealmModule, type RealmWindow } from "./module-loader";
+import { loadEntry } from "./entry-loader";
+import { loadRealmModule, type RealmWindow } from "./module-loader";
 import { createRealmLoadingPlan, installRealmLoadingPlan } from "./realm-loading-plan";
 
 import { observeRealmErrors, type RealmErrorKind } from "./realm-errors";
@@ -204,28 +204,24 @@ export class RealmHost {
         : resolvedEntry.credentials === "same-origin" ? "anonymous" : undefined),
       signal,
     });
-    const loadModule = (moduleEntry: string) => loadLifecycleModule(moduleLoaderOptions(moduleEntry));
     const importModule = (moduleEntry: string, crossOrigin?: string) => loadRealmModule(moduleLoaderOptions(moduleEntry, crossOrigin));
     const bridge = this.#bridge;
     const beforeExecute = () => beforeEntryExecution(this.#options.beforeExecute, signal);
-    if (resolvedEntry.type === "module") await beforeExecute();
-    const lifecycle = resolvedEntry.type === "module"
-      ? await loadModule(resolvedEntry.url)
-      : await loadHtmlEntry({
-          entry: resolvedEntry,
-          surface: this.#surface,
-          frameWindow,
-          hostWindow,
-          nativeHead,
-          nativeCreateElement,
-          importModule,
-          documentWrite: bridge.documentWrite,
-          completeParsing: () => bridge.completeParsing(),
-          completeDeferred: () => bridge.completeDeferred(),
-          beforeExecute,
-          prepareSubtree: (root) => bridge.prepareSubtree(root),
-          signal,
-        });
+    const lifecycle = await loadEntry({
+      entry: resolvedEntry,
+      surface: this.#surface,
+      frameWindow,
+      hostWindow,
+      nativeHead,
+      nativeCreateElement,
+      importModule,
+      documentWrite: bridge.documentWrite,
+      completeParsing: () => bridge.completeParsing(),
+      completeDeferred: () => bridge.completeDeferred(),
+      beforeExecute,
+      prepareSubtree: (root) => bridge.prepareSubtree(root),
+      signal,
+    });
     await bridge.documentWrite.flush();
     signal.throwIfAborted();
     this.#lifecycle = lifecycle;

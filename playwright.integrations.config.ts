@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/integrations", workers: 1, timeout: 30_000,
   use: {
+    headless: true,
     baseURL: "http://127.0.0.1:6392",
     proxy: { server: "http://127.0.0.1:4399", bypass: "127.0.0.1,localhost,[::1]" },
     serviceWorkers: "block",

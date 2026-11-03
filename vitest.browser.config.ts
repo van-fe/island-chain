@@ -6,13 +6,14 @@ import { upstreamBatch02EntryFixture } from "./tests/browser/server/upstream-bat
 import { upstreamBatch03EntryFixture } from "./tests/browser/server/upstream-batch03-entry-fixture.ts";
 import { upstreamBatch03DomFixture } from "./tests/browser/upstream-batch03-dom-server.ts";
 import { sentryGuardedPlaywright } from "./tests/browser/sentry-guarded-playwright-provider.ts";
+import { manifestStylesFixture } from "./tests/browser/server/manifest-styles-fixture.ts";
 
 function workspaceSource(path: string): string {
   return decodeURIComponent(new URL(path, import.meta.url).pathname);
 }
 
 export default defineConfig({
-  plugins: [upstreamOrderFixture(), upstreamCredentialsFixture(), upstreamReadinessFixture(), upstreamBatch02EntryFixture(), upstreamBatch03EntryFixture(), upstreamBatch03DomFixture()],
+  plugins: [upstreamOrderFixture(), upstreamCredentialsFixture(), upstreamReadinessFixture(), upstreamBatch02EntryFixture(), upstreamBatch03EntryFixture(), upstreamBatch03DomFixture(), manifestStylesFixture()],
   publicDir: "tests/browser/fixtures",
   resolve: {
     alias: {

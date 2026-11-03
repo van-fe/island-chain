@@ -25,16 +25,12 @@ export class ResourceManifestError extends Error {
 
 function isManifest(value: unknown): value is ApplicationResourceManifest {
   if (!value || typeof value !== "object") return false;
-  const manifest = value as Partial<ApplicationResourceManifest>;
-  return manifest.schemaVersion === 2
-    && typeof manifest.application === "string"
-    && Array.isArray(manifest.chunks)
-    && Array.isArray(manifest.assets)
-    && manifest.chunks.every((chunk) =>
-      chunk && typeof chunk.file === "string" && Array.isArray(chunk.imports)
-        && Array.isArray(chunk.dynamicImports),
-    )
-    && manifest.assets.every((asset) => asset && typeof asset.file === "string");
+  const { schemaVersion, application, chunks, assets, styles = [] } = value as Partial<ApplicationResourceManifest>;
+  return schemaVersion === 2
+    && typeof application === "string"
+    && [chunks, assets, styles].every((resources) => Array.isArray(resources)
+      && resources.every((resource) => typeof resource?.file === "string"))
+    && chunks!.every((chunk) => Array.isArray(chunk.imports) && Array.isArray(chunk.dynamicImports));
 }
 
 function decodeBase64(hostWindow: Window, value: string): Uint8Array<ArrayBuffer> {
@@ -103,11 +99,8 @@ export async function resolveResourceManifest(
   let response: Response;
   try {
     response = await hostWindow.fetch(url, {
-      mode: "cors",
-      credentials,
-      integrity: reference.integrity,
-      headers: { Accept: "application/json" },
-      signal,
+      mode: "cors", credentials, integrity: reference.integrity,
+      headers: { Accept: "application/json" }, signal,
     });
   } catch (error) {
     throw new ResourceManifestError(
@@ -157,38 +150,31 @@ export async function prefetchManifestResources(
   for (const resource of [
     ...resolved.manifest.chunks,
     ...resolved.manifest.assets,
+    ...resolved.manifest.styles ?? [],
   ]) {
-    resources.set(new URL(resource.file, resolved.url).href, resource.integrity);
+    const url = new URL(resource.file, resolved.url).href;
+    resources.set(url, resource.integrity ?? resources.get(url));
   }
   const queue = [...resources];
   let index = 0;
   const loaded: string[] = [];
   const worker = async (): Promise<void> => {
     while (index < queue.length) {
-      const resource = queue[index++];
-      if (!resource) return;
-      const [url, integrity] = resource;
+      const [url, integrity] = queue[index++]!;
       let response: Response;
       try {
         response = await hostWindow.fetch(url, {
-          mode: "cors",
-          credentials,
-          cache: "force-cache",
-          integrity,
-          signal,
+          mode: "cors", credentials, cache: "force-cache", integrity, signal,
         });
       } catch (error) {
         throw new ResourceManifestError(
-          "resource-fetch",
-          url,
-          `Unable to prefetch ${url}. Check CORS, CSP, network access, and SRI metadata.`,
-          error,
+          "resource-fetch", url,
+          `Unable to prefetch ${url}. Check CORS, CSP, network access, and SRI metadata.`, error,
         );
       }
       if (!response.ok) {
         throw new ResourceManifestError(
-          "resource-http",
-          url,
+          "resource-http", url,
           `Unable to prefetch ${url}: ${response.status} ${response.statusText}`,
         );
       }

@@ -1,21 +1,21 @@
 import type { IApi } from "umi";
 import { createClientBridgeSource, createClientRuntimeSource, type UmiPluginOptions } from "./client-runtime-source";
 import { writeRendererFacade } from "./renderer-facade";
+import { createUmiPluginSchema } from "./plugin-config";
+import { createUmiToolchain } from "./umi-toolchain";
 
 /** Preserves Umi's generated router, models and renderer inside the application's iframe Realm. */
 export default function umiPlugin(api: IApi): void {
+  const toolchain = createUmiToolchain(api.cwd);
   api.describe({
     key: "islandChain",
     config: {
-      schema: ({ zod }) => zod.object({
-        globalName: zod.string().regex(/^[A-Za-z_$][\w$]*$/, "islandChain.globalName must be a simple identifier without dots.").optional(),
-        standalone: zod.boolean().optional(),
-      }),
+      schema: createUmiPluginSchema,
     },
     enableBy: api.EnableBy.config,
   });
   api.addRuntimePluginKey(() => ["islandChain"]);
-  api.modifyRendererPath((original) => writeRendererFacade(api, original));
+  api.modifyRendererPath((original) => writeRendererFacade(api, original, toolchain));
   api.addRuntimePlugin(() => "../plugin-island-chain/runtime");
   api.addEntryImportsAhead(() => ({ source: "./plugin-island-chain/bridge", specifier: "{ bridge as islandChainBridge }" }));
   api.addEntryCodeAhead(() => `Reflect.set(window, ${JSON.stringify((api.config.islandChain as Partial<UmiPluginOptions>).globalName ?? "islandChainApp")}, islandChainBridge.lifecycle);`);

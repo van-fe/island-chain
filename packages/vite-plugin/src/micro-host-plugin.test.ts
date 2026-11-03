@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { build } from "vite";
+import { build, createServer } from "vite";
 import { microHost } from "./micro-host-plugin";
 
 const directories: string[] = [];
@@ -14,6 +14,25 @@ afterEach(async () => {
 });
 
 describe("microHost", () => {
+  it("serves the Realm document under a non-root development base", async () => {
+    const root = await mkdtemp(join(tmpdir(), "micro-frame-host-base-"));
+    directories.push(root);
+    const server = await createServer({
+      root, configFile: false, base: "/shell/", logLevel: "silent",
+      server: { host: "127.0.0.1", port: 0, strictPort: true },
+      plugins: [microHost()],
+    });
+    try {
+      await server.listen();
+      const address = server.httpServer?.address();
+      if (!address || typeof address === "string") throw new Error("Expected a local development server.");
+      const response = await fetch(`http://127.0.0.1:${address.port}/shell/__micro_frame__/realm.html?instance=test`);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe("text/html; charset=utf-8");
+      expect(await response.text()).toContain("<title>IslandChain Realm</title>");
+    } finally { await server.close(); }
+  });
+
   it("emits the Realm bootstrap beside host chunks in the configured assets directory", async () => {
     const root = await mkdtemp(join(tmpdir(), "micro-frame-host-plugin-"));
     directories.push(root);

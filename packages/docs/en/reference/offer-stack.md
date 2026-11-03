@@ -2,6 +2,7 @@
 
 The current Offer application uses React 17, Umi 4, Webpack 5, DVA, Ant Design 4, and antd-mobile 5.
 `@island-chain/umi-plugin` connects Umi's generated renderer, router, and models to the regular Runtime. Application code executes in its own iframe Realm, while its ShadowRoot owns visible DOM and overlays.
+See [builder version compatibility](./builder-compatibility) for other Umi 4 minor versions and their actual build environments. This page retains the current Offer business-stack and component acceptance scope.
 
 The new Umi plugin and React 17/18 adapters are current workspace source changes and have not been published to npm.
 Previously published `0.1.0` artifacts retain their original React peer ranges; reinstalling that registry version does not provide these capabilities.
@@ -126,7 +127,9 @@ It includes React 17 legacy, React 18 native-adapter, and Umi 4 fixtures. The Um
 
 Tests explicitly use headless mode and verify the Sentry blocking proxy against a local fake receiver before loading applications, with Service Workers blocked. Obtain explicit headless-test authorization before running them.
 
-Current source validation on November 2, 2026:
+The November 3, 2026 rerun against the final Runtime artifact passed **51/51** cases: 48 public-matrix cases and 3 actual private-component probes. Private coverage remains limited to the four components and Ant Design Form integration described below.
+
+Source validation recorded on November 2, 2026:
 
 | Validation | Result |
 | --- | --- |

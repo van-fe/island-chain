@@ -24,13 +24,15 @@ function bootstrapFileIn(assetsDir: string): string {
 export function microHost(options: MicroHostPluginOptions = {}): Plugin {
   let assetsDir = "assets";
   let building = false;
+  let basePath = "/";
   const realmDocumentFile = options.realmDocumentFile ?? "__micro_frame__/realm.html";
   const realmDocument = '<!doctype html><html><head><meta charset="utf-8"><title>IslandChain Realm</title></head><body></body></html>';
   return {
     name: "micro-frame:host-bootstrap",
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
-        if (request.url?.split("?")[0] !== `/${realmDocumentFile}`) return next();
+        const path = request.url?.split("?")[0];
+        if (path !== `/${realmDocumentFile}` && path !== `${basePath}${realmDocumentFile}`) return next();
         response.setHeader("Content-Type", "text/html; charset=utf-8");
         response.end(realmDocument);
       });
@@ -38,6 +40,7 @@ export function microHost(options: MicroHostPluginOptions = {}): Plugin {
     configResolved(config) {
       assetsDir = config.build.assetsDir;
       building = config.command === "build";
+      basePath = new URL(config.base, "http://micro-frame.invalid/").pathname;
     },
     async buildStart() {
       if (!building) return;

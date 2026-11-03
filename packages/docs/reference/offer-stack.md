@@ -2,6 +2,7 @@
 
 当前 Offer 项目的技术栈包含 React 17、Umi 4、Webpack 5、DVA、Ant Design 4 和 antd-mobile 5。
 `@island-chain/umi-plugin` 将 Umi 生成的渲染器、路由和模型接入正式 Runtime，应用代码在独立 iframe Realm 执行，页面和弹层由应用 ShadowRoot 承载。
+Umi 4 其他小版本及其真实构建环境见 [构建器多版本兼容](./builder-compatibility)；本页保留 Offer 当前业务栈与组件验收范围。
 
 本页新增的 Umi 插件及 React 17/18 适配属于当前 workspace 源码改动，尚未发布到 npm。
 此前发布的 `0.1.0` 包仍保留原有 React peer 范围；重新安装该注册表版本不会获得本页能力。
@@ -135,7 +136,9 @@ Umi 示例涵盖 DVA、带前缀的路由和懒加载、Ant Design 4 表单与�
 React Quill 探针通过实际 contenteditable 编辑验证内容同步；虚拟列表滚动到远处并选择记录，自定义滚动条验证原生滚动与动画帧位置回调，Portal 与过渡组件验证进入、退出及应用内 DOM 所有权。
 测试显式使用无头模式，并在打开应用前校验 Sentry 拦截代理的本地假接收端及 Service Worker 阻断；运行前须已有明确的无头测试授权。
 
-2026-11-02 的当前源码验证结果：
+2026-11-03 使用最终 Runtime 产物重跑，公共矩阵 48 项与实际私有组件探针 3 项合计 **51/51** 通过；私有组件范围仍限于下述四个组件与 Ant Design Form 的集成。
+
+2026-11-02 的源码验证记录：
 
 | 验证 | 结果 |
 | --- | --- |

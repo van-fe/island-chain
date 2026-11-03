@@ -8,7 +8,11 @@ export const bridge = createUmiLifecycleBridge({
   unmount(container) {
     const root = __getRoot();
     if (root && typeof root.unmount === 'function') root.unmount();
-    else ReactDOM.unmountComponentAtNode(container);
+    else {
+      const unmount = Reflect.get(ReactDOM, 'unmountComponentAtNode');
+      if (typeof unmount !== 'function') throw new Error('The Umi renderer did not expose an unmountable React root.');
+      unmount(container);
+    }
   },
   getHooks() {
     return getPluginManager().applyPlugins({ key: 'islandChain', type: ApplyPluginsType.modify, initialValue: {}, async: true });

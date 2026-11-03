@@ -133,19 +133,24 @@ export async function resolveEntry(
   const manifestEntry = resourceManifest?.manifest.entry
     ? new URL(resourceManifest.manifest.entry, resourceManifest.url).href
     : undefined;
-  const manifestEntryIntegrity = resourceManifest?.manifest.chunks.find((chunk) =>
-    new URL(chunk.file, resourceManifest.url).href === descriptor.url
-      || new URL(chunk.file, resourceManifest.url).href === manifestEntry,
+  const manifestEntryIntegrity = manifestPreloads.find((resource) =>
+    resource.href === descriptor.url || resource.href === manifestEntry,
   )?.integrity;
+  const moduleEntry = (url: string, integrity?: string): ResolvedEntry => ({
+    type: "module",
+    url,
+    integrity,
+    modulePreloads: manifestPreloads,
+    resourceManifest,
+    styles: resourceManifest?.manifest.styles?.map(({ file, integrity }) => ({
+      type: "link", href: new URL(file, resourceManifest.url).href, integrity,
+      crossOrigin: descriptor.credentials === "include" ? "use-credentials"
+        : descriptor.credentials || integrity ? "anonymous" : undefined,
+    })),
+    credentials: descriptor.credentials,
+  });
   if (descriptor.type === "module" || (descriptor.type !== "html" && MODULE_EXTENSION.test(descriptor.url))) {
-    return {
-      type: "module",
-      url: descriptor.url,
-      integrity: descriptor.integrity ?? manifestEntryIntegrity,
-      modulePreloads: manifestPreloads,
-      resourceManifest,
-      credentials: descriptor.credentials,
-    };
+    return moduleEntry(descriptor.url, descriptor.integrity ?? manifestEntryIntegrity);
   }
 
   const cacheKey = JSON.stringify([
@@ -173,14 +178,7 @@ export async function resolveEntry(
   }
   const contentType = response.headers.get("content-type") ?? "";
   if (descriptor.type === "auto" && !contentType.includes("html")) {
-    return {
-      type: "module",
-      url: response.url || descriptor.url,
-      integrity: descriptor.integrity,
-      modulePreloads: manifestPreloads,
-      resourceManifest,
-      credentials: descriptor.credentials,
-    };
+    return moduleEntry(response.url || descriptor.url, descriptor.integrity);
   }
 
   const responseURL = response.url || descriptor.url;

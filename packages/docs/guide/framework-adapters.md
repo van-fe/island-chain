@@ -59,6 +59,7 @@ React 18 项目优先使用主入口。两个入口都保持相同的 Runtime pr
 
 已有 Umi 4 应用可以通过 `@island-chain/umi-plugin` 复用 Umi 的路由、DVA、模型和组件树，无需重写成 Vite 应用。
 配置、挂载路径、私有组件验证及迁移边界见 [Offer 技术栈与 Umi 4](../reference/offer-stack)。
+Umi 4 小版本、Vite 5–8 与 Webpack 4/5 的实际构建入口及限制见 [构建器多版本兼容](../reference/builder-compatibility)。
 
 ## Vue
 

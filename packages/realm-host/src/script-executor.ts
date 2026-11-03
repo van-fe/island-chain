@@ -1,4 +1,5 @@
 import type { ResolvedScript } from "@island-chain/entry-resolver";
+import { applyResourceAttributes } from "./resource-attributes";
 
 export async function executeScript(
   descriptor: ResolvedScript,
@@ -13,10 +14,7 @@ export async function executeScript(
   script.async = descriptor.async;
   script.defer = false;
   script.noModule = descriptor.noModule;
-  if (descriptor.crossOrigin) script.crossOrigin = descriptor.crossOrigin;
-  if (descriptor.integrity) script.integrity = descriptor.integrity;
-  if (descriptor.nonce) script.nonce = descriptor.nonce;
-  if (descriptor.referrerPolicy) script.referrerPolicy = descriptor.referrerPolicy;
+  applyResourceAttributes(script, descriptor);
   if (descriptor.src) script.src = descriptor.src;
   else script.textContent = descriptor.content ?? "";
 

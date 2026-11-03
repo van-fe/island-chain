@@ -16,15 +16,24 @@
 - React 主入口覆盖 18/19，新增 `@island-chain/adapter-react/legacy` 为 React 17 提供独立的 render/hydrate/unmount 入口与声明；React 18 Hydration 的致命渲染错误会拒绝生命周期，立即更新保留已复用节点和交互状态，中止与卸载释放根监听。
 - 新增 `@island-chain/umi-plugin`，通过 Umi 4 原生编译/运行时钩子接入既有渲染器、路由与 DVA，提供 HTML 生命周期发现、业务 props 订阅、base/history 配置及独立运行构建，继续使用同一 Runtime 状态机、iframe Realm 和 ShadowRoot。
 - 增加对齐 Offer 实际依赖的 React 17/Umi 4/Ant Design 4/antd-mobile 5 生产示例与 React 18 示例，覆盖 React Quill、虚拟列表、自定义滚动条及 Portal/动画；内部组件通过显式本地安装目录验收，不复制私有实现或连接业务后端。
-- 冻结安装、全工作区类型检查与构建、React 17/18/19 严格消费者声明、228 项单测、三引擎 507 项 Browser Mode、429 项既有 E2E、48 项新增公共专项、3 项真实内部组件和 6 项既有 React/Vue SSR 回归通过；Runtime 体积仍为 49,971 B gzip。
+- React 17/18/19 严格消费者声明、48 项公共专项、3 项真实内部组件和既有 React/Vue SSR 有独立验收；完整工作区与构建器回归范围见下节。
 - 中英文接入文档列明旧入口迁移、验证范围与实际浏览器边界；这些适配能力尚未发布到 npm，完整 Offer 业务、SSO/API、Chrome 87、物理 iOS 和本轮真实 Safari 仍需单独验收。
+
+### 构建器多版本与初始样式
+
+- Vite 消费者覆盖 5–8：按实际 peer 选择 Rollup/Rolldown 配置接口，保留自定义输入、library 模式与入口导出；修正相对 `root`、`./entry` 和宿主部署子路径的解析。根项目构建基线仍固定为 Vite 8.2.2。
+- Webpack 覆盖 4.47.0 与 5 的早期、基线及当前版本，适配 `emit`/`processAssets`、初始与异步 chunk 图、资源字节与声明差异；经典全局库通过 HTML Entry 接入，支持原生模块库的版本走 ESM Entry。Webpack 5.0.0 未实现原生生命周期导出时返回明确的类型化构建错误，不生成成功 manifest；该版本保留 classic 路径。
+- Umi 覆盖 4.0.50、4.3.0、4.7.25、4.7.29 的真实工具链，兼容 Joi/Zod、旧 CJS 插件加载器与新 ESM exports；解析器跟随消费应用自身的 Umi/preset，不固定开发版本。早期 Umi CLI 使用独立 Node 18 子进程；早期 Webpack 的 OpenSSL 兼容标志只在相应构建子进程需要时启用，不改变主项目 Node 或全局设置。
+- schema v2 manifest 新增可选的有序初始 CSS 与 SRI 信息；ESM 入口在执行前等待本次安装的样式，失败、中止和卸载均沿用同一 Runtime 清理。已加载 SSR 样式和图片不被重复等待，懒加载 CSS 保持由构建器控制；资源预取覆盖样式并按 URL 去重，缺失 hash 不会覆盖已有 SRI。脚本/样式请求属性与 HTML 占位锚点共用底层实现，生成的 Surface CSS 使用等价紧凑表示。
+- 增加独立消费目录、锁定真实 peer 的 17 版本/37 应用变体矩阵，覆盖 111 项 Chromium/Firefox/WebKit 应用验收，以及 13 个实际 Vite/Webpack 版本的严格 TypeScript 消费。声明消费沿用 Bundler 解析与 `skipLibCheck`，明确排除固定 DOM/Node 标准库声明冲突；业务消费者的插件与 Compiler 参数继续严格检查。CI 保留现有门禁并增加多版本验证和版本/产物/类型/浏览器证据。
+- 本地冻结安装、架构/类型检查、完整构建、275 项单测、522 项三引擎 Browser Mode、429 项完整 E2E、111 项多版本 E2E、51 项 React/Offer（含真实私有组件）专项、6 项生产 SSR/CSP、6 项 Angular Vite/Webpack 集成和 49,994 B Runtime 体积门禁通过。原生 CSS SRI 保留 Firefox 同 URL 已缓存样式的浏览器边界，不宣称框架额外计算内容 hash；Umi 3、所有历史小版本组合、完整 Offer 业务与本轮真实 Safari/物理设备不在本矩阵承诺内。适配扩展尚未发布到 npm。
 
 ### Runtime 体积
 
 - CSS 地址重写采用专用词法扫描器，只记录 URL/image-set 候选与函数边界，保留转义、注释、大小写及未闭合内容的原有解析语义；原 `postcss-value-parser` 保留为测试 oracle，96,000 次确定性随机输出/异常对比及固定边界语料通过。
 - SemVer 仅引入验证、Range 和最大兼容版本选择；校验与选择复用已编译范围。构建时以完整上游源码 SHA-256 固定，只移除未对外暴露且解析/选择闭包不可达的私有类方法；依赖变化、缺失或重复方法均停止构建，并以完整上游实现差分验证严格/宽松、预发布、build metadata、组合区间和诊断。
 - Runtime 预算继续为 50,000 B gzip。检查生成实际可消费的完整生产 ESM、源码映射和 SHA-256 manifest，保留全部 13 个公开导出，核对完整模块图、拒绝未打包依赖并累计全部 JS 分块；库包仍外部化工作区依赖，原生与兼容 API 共用同一个 Core。
-- 修正 Vite ESM 库输出保留空白造成的口径差异，旧库格式指标仍单独记录。`7aa531e` 的旧指标为 60,386 B，同等完整生产压缩基线为 54,122 B；当前生产 Runtime 为 **49,971 B**，同口径减少 4,151 B，正式体积门禁通过。Core 为 9,145 B、bootstrap 为 304 B，可选 document-write 为 53,243 B，未进入默认 Runtime。
+- 修正 Vite ESM 库输出保留空白造成的口径差异，旧库格式指标仍单独记录。`7aa531e` 的旧指标为 60,386 B，同等完整生产压缩基线为 54,122 B；当前生产 Runtime 为 **49,994 B**，同口径减少 4,128 B，正式体积门禁通过。Core 为 9,145 B、bootstrap 为 304 B，可选 document-write 为 53,243 B，未进入默认 Runtime。
 
 ### 发布流程
 

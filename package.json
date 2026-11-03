@@ -45,6 +45,8 @@
     "verify": "bun run check:architecture && bun run test:release && bun run build && bun run typecheck && bun run check:artifacts && bun run test && bun run test:templates && bun run test:integrations && bun run test:offer-stack",
     "test:integrations": "bun run build:framework && bun run --filter @island-chain/example-angular build && bun run --filter @island-chain/example-angular build:webpack && playwright test --config playwright.integrations.config.ts",
     "test:react:consumers": "node scripts/check-react-consumers.mjs",
+    "test:builders:prepare": "bun run build:framework && bun run build:runtime:consumer && node scripts/prepare-builder-versions.mjs",
+    "test:builders": "bun run test:builders:prepare && playwright test --config playwright.builders.config.ts",
     "test:offer-stack": "bun run build:framework && bun run --filter @island-chain/example-react17 build && bun run --filter @island-chain/example-react18 build && bun run --filter @island-chain/example-offer-stack build && bun run test:react:consumers && playwright test --config playwright.offer-stack.config.ts",
     "test:offer-stack:private": "bun run build:framework && bun run --filter @island-chain/example-offer-stack build && playwright test --config playwright.offer-stack.config.ts --grep 'private components'",
     "test:extension": "node scripts/test-devtools-extension.mjs",

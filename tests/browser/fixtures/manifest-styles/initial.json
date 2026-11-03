@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "application": "manifest-style-contract",
+  "entry": "entry.js",
+  "chunks": [
+    {
+      "file": "entry.js",
+      "integrity": "sha384-5LiOtiwltVMndhcoYDVGnKV8B9wQtpY69N+exs5hdsa5+9TOLpRfzhJj7Y22JddX",
+      "entry": true,
+      "imports": [],
+      "dynamicImports": []
+    }
+  ],
+  "assets": [
+    {
+      "file": "base.css",
+      "integrity": "sha384-NpIhFMaMZ1C71k5yI2PynZElTElfx6iARSyvZ7VRANCwUh/3mBySeCee4SAtmYES"
+    },
+    {
+      "file": "initial.css",
+      "integrity": "sha384-Q8CFsckMO6FTZWC4bFpC6KywymAqRlb8JP0lH/qpi69Cln424yD5t32LXP9r3Ehv"
+    },
+    {
+      "file": "lazy.css",
+      "integrity": "sha384-GfpvetLlwShvZz36U42sDr6NWu0iJP+PMhjoOqRBMwphbqwBjz30SwHfO2y6Rw+s"
+    }
+  ],
+  "styles": [
+    {
+      "file": "base.css",
+      "integrity": "sha384-NpIhFMaMZ1C71k5yI2PynZElTElfx6iARSyvZ7VRANCwUh/3mBySeCee4SAtmYES"
+    },
+    {
+      "file": "initial.css",
+      "integrity": "sha384-Q8CFsckMO6FTZWC4bFpC6KywymAqRlb8JP0lH/qpi69Cln424yD5t32LXP9r3Ehv"
+    }
+  ]
+}

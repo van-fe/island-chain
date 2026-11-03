@@ -1,16 +1,17 @@
 import type { AppLifecycle } from "@island-chain/contracts";
 import type { DocumentWriteController } from "@island-chain/dom-bridge";
 import type { DomSurface } from "@island-chain/dom-surface";
-import type { ResolvedHtmlEntry } from "@island-chain/entry-resolver";
-import { discoverGlobalLifecycle } from "./lifecycle-discovery";
+import type { ResolvedEntry } from "@island-chain/entry-resolver";
+import { discoverGlobalLifecycle, normalizeLifecycle } from "./lifecycle-discovery";
 import type { RealmWindow } from "./module-loader";
 import { executeScript } from "./script-executor";
 import { scheduleHtmlEntryScripts } from "./script-scheduler";
 import { installHtmlEntryStyles, observeHtmlEntryResources } from "./html-entry-styles";
 import { applyHtmlRootAttributes } from "./html-root-attributes";
+import { collectCommentAnchors } from "./comment-anchors";
 
-export interface HtmlEntryLoaderOptions {
-  entry: ResolvedHtmlEntry;
+export interface EntryLoaderOptions {
+  entry: ResolvedEntry;
   signal?: AbortSignal;
   surface: DomSurface;
   frameWindow: RealmWindow;
@@ -25,27 +26,29 @@ export interface HtmlEntryLoaderOptions {
   prepareSubtree?(root: ParentNode): void;
 }
 
-export async function loadHtmlEntry(options: HtmlEntryLoaderOptions): Promise<AppLifecycle> {
+export async function loadEntry(options: EntryLoaderOptions): Promise<AppLifecycle> {
   const resources = observeHtmlEntryResources(options.surface, options.signal);
   try {
-    applyHtmlRootAttributes(options.entry, options.surface);
-    if (options.entry.headTemplate) {
-      const metadata = options.hostWindow.document.createElement("template");
-      metadata.innerHTML = options.entry.headTemplate;
-      const content = options.hostWindow.document.adoptNode(metadata.content);
-      options.prepareSubtree?.(content);
-      options.surface.head.append(content);
+    if (options.entry.type === "html") {
+      applyHtmlRootAttributes(options.entry, options.surface);
+      if (options.entry.headTemplate) {
+        const metadata = options.hostWindow.document.createElement("template");
+        metadata.innerHTML = options.entry.headTemplate;
+        const content = options.hostWindow.document.adoptNode(metadata.content);
+        options.prepareSubtree?.(content);
+        options.surface.head.append(content);
+      }
+      options.surface.body.innerHTML = options.entry.template;
     }
-    options.surface.body.innerHTML = options.entry.template;
-    installHtmlEntryStyles(options.entry, options.surface);
+    const styles = installHtmlEntryStyles({ styles: options.entry.styles ?? [] }, options.surface);
+    if (options.entry.type === "module") {
+      if (styles.length) await resources.wait(styles);
+      await options.beforeExecute?.();
+      options.signal?.throwIfAborted();
+      return normalizeLifecycle(await options.importModule(options.entry.url));
+    }
     options.prepareSubtree?.(options.surface.body);
-    const anchors = new Map<string, Comment>();
-    const markerNames = new Set(options.entry.scripts.map((script) => script.documentWriteAnchor));
-    const walker = options.hostWindow.document.createTreeWalker(options.surface.body, 128);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const comment = node as Comment;
-      if (markerNames.has(comment.data)) anchors.set(comment.data, comment);
-    }
+    const anchors = collectCommentAnchors(options.surface.body);
     const scripts = options.entry.scripts.filter(
       (script) => !script.noModule
         && !(script.type === "module" && script.src?.includes("/@vite/client")),
@@ -69,7 +72,9 @@ export async function loadHtmlEntry(options: HtmlEntryLoaderOptions): Promise<Ap
       options.signal?.throwIfAborted();
       return result;
     }, { beforeDeferred: options.completeParsing, afterDeferred: options.completeDeferred });
-    for (const anchor of anchors.values()) anchor.remove();
+    for (const script of options.entry.scripts) {
+      if (script.documentWriteAnchor) anchors.get(script.documentWriteAnchor)?.remove();
+    }
     await resources.wait();
     return discoverGlobalLifecycle(
       options.frameWindow,

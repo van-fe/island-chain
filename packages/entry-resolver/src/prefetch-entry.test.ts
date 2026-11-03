@@ -38,6 +38,31 @@ describe("prefetchEntryResources", () => {
     );
   });
 
+  it("prefetches styles outside assets and deduplicates URLs without dropping existing integrity", async () => {
+    const base = "https://cdn.example.com/apps/orders/";
+    const fetch = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => String(input).endsWith("manifest.json")
+      ? Response.json({
+        schemaVersion: 2, application: "orders",
+        chunks: [{ file: "entry.js", imports: [], dynamicImports: [] }],
+        assets: [{ file: "theme.css", integrity: "sha384-theme" }],
+        styles: [{ file: "./theme.css" }, { file: "initial.css", integrity: "sha384-initial" }],
+      })
+      : new Response("resource", { status: 200 }));
+
+    const loaded = await prefetchEntryResources({
+      url: "./entry.js", credentials: "include", manifest: { url: "./manifest.json" },
+    }, base, windowWithFetch(fetch));
+
+    expect(loaded).toEqual([`${base}entry.js`, `${base}initial.css`, `${base}theme.css`]);
+    expect(fetch).toHaveBeenCalledTimes(4);
+    expect(fetch.mock.calls.filter(([url]) => String(url) === `${base}theme.css`)).toHaveLength(1);
+    for (const [file, integrity] of [["theme.css", "sha384-theme"], ["initial.css", "sha384-initial"]]) {
+      expect(fetch).toHaveBeenCalledWith(`${base}${file}`, expect.objectContaining({
+        integrity, credentials: "include", mode: "cors", cache: "force-cache",
+      }));
+    }
+  });
+
   it("forwards cancellation to the browser fetch", async () => {
     const controller = new AbortController();
     const fetch = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {

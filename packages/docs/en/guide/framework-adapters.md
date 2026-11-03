@@ -55,6 +55,7 @@ This entry connects React 17 through `render`, `hydrate`, and `unmountComponentA
 ### Umi 4
 
 `@island-chain/umi-plugin` lets existing Umi 4 applications retain their routing, DVA, models, and component tree. See [Offer stack and Umi 4](../reference/offer-stack) for configuration, mounting paths, private-component checks, and migration boundaries.
+See [builder version compatibility](../reference/builder-compatibility) for Umi 4 minor versions, Vite 5–8, Webpack 4/5, and their actual entry formats and limits.
 
 ## Vue
 

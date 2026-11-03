@@ -29,6 +29,8 @@
     "playwright.integrations.config.ts",
     "tests/integrations/**/*.ts",
     "playwright.offer-stack.config.ts",
-    "tests/offer-stack/**/*.ts"
+    "tests/offer-stack/**/*.ts",
+    "playwright.builders.config.ts",
+    "tests/builder-versions/**/*.ts"
   ]
 }

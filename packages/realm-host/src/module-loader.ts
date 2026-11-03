@@ -1,5 +1,4 @@
-import type { AppLifecycle } from "@island-chain/contracts";
-import { normalizeLifecycle } from "./lifecycle-discovery";
+import { applyResourceAttributes } from "./resource-attributes";
 
 export interface RealmBootstrapRequest {
   entry: string;
@@ -24,29 +23,21 @@ export interface ModuleLoaderOptions {
 
 const moduleRequestSequences = new WeakMap<RealmWindow, number>();
 
-function nextModuleRequestId(frameWindow: RealmWindow): string {
-  const sequence = (moduleRequestSequences.get(frameWindow) ?? 0) + 1;
-  moduleRequestSequences.set(frameWindow, sequence);
-  return `module-${sequence}`;
-}
-
-function requestBootstrapUrl(url: string, requestId: string): string {
-  const bootstrap = new URL(url);
-  bootstrap.searchParams.set("micro-frame-request", requestId);
-  return bootstrap.href;
-}
-
 export function loadRealmModule(options: ModuleLoaderOptions): Promise<unknown> {
   return new Promise((resolve, reject) => {
     if (options.signal?.aborted) { reject(options.signal.reason); return; }
-    const requestId = nextModuleRequestId(options.frameWindow);
+    const sequence = (moduleRequestSequences.get(options.frameWindow) ?? 0) + 1;
+    moduleRequestSequences.set(options.frameWindow, sequence);
+    const requestId = `module-${sequence}`;
     const registry = options.frameWindow.__MICRO_FRAME_BOOTSTRAP__
       ?? Object.create(null) as RealmBootstrapRegistry;
     options.frameWindow.__MICRO_FRAME_BOOTSTRAP__ = registry;
     const bootstrap = options.nativeCreateElement("script");
     bootstrap.type = "module";
-    if (options.crossOrigin) bootstrap.crossOrigin = options.crossOrigin;
-    bootstrap.src = requestBootstrapUrl(options.bootstrapUrl, requestId);
+    applyResourceAttributes(bootstrap, options);
+    const bootstrapUrl = new URL(options.bootstrapUrl);
+    bootstrapUrl.searchParams.set("micro-frame-request", requestId);
+    bootstrap.src = bootstrapUrl.href;
     let settled = false;
     const finish = (action: () => void) => {
       if (settled) return;
@@ -79,8 +70,4 @@ export function loadRealmModule(options: ModuleLoaderOptions): Promise<unknown> 
     )), { once: true });
     options.nativeHead.append(bootstrap);
   });
-}
-
-export async function loadLifecycleModule(options: ModuleLoaderOptions): Promise<AppLifecycle> {
-  return normalizeLifecycle(await loadRealmModule(options));
 }

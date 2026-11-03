@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "application": "manifest-style-contract",
+  "entry": "entry.js",
+  "chunks": [
+    {
+      "file": "entry.js",
+      "integrity": "sha384-5LiOtiwltVMndhcoYDVGnKV8B9wQtpY69N+exs5hdsa5+9TOLpRfzhJj7Y22JddX",
+      "entry": true,
+      "imports": [],
+      "dynamicImports": []
+    }
+  ],
+  "assets": [
+    {
+      "file": "missing.css"
+    }
+  ],
+  "styles": [
+    {
+      "file": "missing.css"
+    }
+  ]
+}

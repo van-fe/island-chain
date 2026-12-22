@@ -1,4 +1,5 @@
-import { expect, test } from "../e2e/browser-process-fixture";
+import { expect } from "../e2e/browser-process-fixture";
+import { offlineHostOrigin, resourceOrigin, test } from "./offline-cache/fixture";
 import type { MicroRuntime } from "@island-chain/runtime";
 import { collectBuiltModuleGraph } from "./built-module-graph";
 
@@ -25,15 +26,14 @@ declare global {
   }
 }
 
-const resource = "http://127.0.0.1:4275/offline-fixture.js";
-const fixtureControl = "http://127.0.0.1:4275/control";
-const offlineHostOrigin = "http://127.0.0.1:4277";
+const resource = `${resourceOrigin}/offline-fixture.js`;
+const fixtureControl = `${resourceOrigin}/control`;
 
 test.beforeEach(async ({ request }) => {
   await request.get(`${fixtureControl}?available=1&network=1`);
 });
 
-test.afterEach(async ({ page, request }) => {
+test.afterEach(async ({ offlinePage: page, request }) => {
   await request.get(`${fixtureControl}?available=1&network=1`);
   await page.evaluate(async () => {
     await Promise.all((await navigator.serviceWorker.getRegistrations()).map((registration) =>
@@ -42,10 +42,10 @@ test.afterEach(async ({ page, request }) => {
     await Promise.all((await caches.keys())
       .filter((name) => name.startsWith("micro-frame-offline"))
       .map((name) => caches.delete(name)));
-  }).catch(() => undefined);
+  });
 });
 
-test("atomically activates a host-owned application cache and serves it offline", async ({ page, request }) => {
+test("atomically activates a host-owned application cache and serves it offline", async ({ offlinePage: page, request }) => {
   await page.goto("/benchmark.html");
   await page.waitForFunction(() => typeof window.__createMicroFrameOfflineCacheManager__ === "function");
   const state = await page.evaluate(async (resourceUrl) => {
@@ -63,7 +63,7 @@ test("atomically activates a host-owned application cache and serves it offline"
       await manager.cacheApplication({
         name: "offline-orders",
         version: "v2",
-        resources: [resourceUrl, "http://127.0.0.1:4275/missing-offline.js"],
+        resources: [resourceUrl, new URL("./missing-offline.js", resourceUrl).href],
       });
     } catch (error) {
       failedUpdate = error instanceof Error ? error.message : String(error);
@@ -94,8 +94,8 @@ test("atomically activates a host-owned application cache and serves it offline"
   })).toEqual({ removed: true, remaining: ["micro-frame-offline-control-v1"] });
 });
 
-test("creates a new native Realm and mounts the complete cached module graph while offline", async ({ page, request }) => {
-  await page.goto(`${offlineHostOrigin}/benchmark.html`);
+test("creates a new native Realm and mounts the complete cached module graph while offline", async ({ offlinePage: page, request }) => {
+  await page.goto("/benchmark.html");
   await page.waitForFunction(() => typeof window.__createMicroFrameOfflineCacheManager__ === "function");
   const bootstrapGraph = await collectBuiltModuleGraph(
     `${offlineHostOrigin}/assets/realm-bootstrap.js?micro-frame-request=module-1`,
